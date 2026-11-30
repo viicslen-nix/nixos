@@ -23,6 +23,8 @@ in {
     extraUpFlags = ["--ssh"];
   };
 
+  modules.programs.mkcert.domains = ["*.agents.mylisterhub.test"];
+
   # The T3 Code server is a user unit; it must run with nobody logged in.
   users.users.neoscode.linger = true;
 

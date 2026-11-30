@@ -58,6 +58,9 @@ with lib; {
       extraUpFlags = ["--ssh"];
     };
 
+    # Literal tailnet IP: dnsmasq cannot alias to a MagicDNS name.
+    dnsmasq.settings.address = ["/agents.mylisterhub.test/100.124.134.7"];
+
     displayManager = {
       defaultSession = "niri";
       gdm.enable = false;
