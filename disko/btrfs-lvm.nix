@@ -1,4 +1,7 @@
 {device}: {
+  # Holds agenix's ~/.ssh/agenix identity; without it boot-time decryption fails.
+  fileSystems."/home".neededForBoot = true;
+
   disko.devices = {
     disk.main = {
       inherit device;

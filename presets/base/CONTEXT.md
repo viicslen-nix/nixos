@@ -54,6 +54,12 @@ Every secret is encrypted to one portable key the user carries
 host zero-setup: drop the key in and every secret decrypts, with no
 re-encryption round trip to add the machine as a recipient.
 
+The catch: system agenix decrypts during stage-2 activation, before systemd
+mounts ordinary filesystems. On a host where `/home` is its own subvolume
+(`disko/btrfs-lvm.nix`) the key is not there yet, so every system secret
+(signing key, nix token, mkcert CA key) silently fails on each boot and only
+appears after the next `switch`. Hence `/home` is `neededForBoot` in that layout.
+
 `secrets/github/nix-token.age` holds just the PAT — no trailing newline and no
 surrounding syntax. Nix needs it in two different file formats; both are shaped
 from this one secret by the activation script below, so a rotation is
