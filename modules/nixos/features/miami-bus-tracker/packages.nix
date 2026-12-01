@@ -24,35 +24,37 @@
   notifyMinutes,
   activeTimeStart,
   activeTimeEnd,
-  apiKey,
+  apiKeyFile,
 }: let
-  api = "https://www.miamidade.gov/apps/dtpw/transitapps/api/bus";
-
   env = ''
-    export MIAMI_BUS_API="${api}" MIAMI_BUS_KEY="${apiKey}"
     export ROUTE_ID="${routeId}" DIR="${direction}" STOP_ID="${stopId}" NOTIFY_MINUTES="${toString notifyMinutes}"
     PATH=${lib.makeBinPath [curl jq coreutils systemd sudo gawk libnotify getent]}:$PATH
-    api() { curl -sSf -H "x-api-key: $MIAMI_BUS_KEY" "$MIAMI_BUS_API/$1"; }
-    tracker() { api "tracker?routeID=$ROUTE_ID&directionId=$DIR&stopID=$STOP_ID&track=NO"; }
-    stops() { api "routestops?routeID=$ROUTE_ID&directionId=$DIR"; }
+    # Assign before use: a failed read inside the curl argument would not trip set -e.
+    key=$(<"${apiKeyFile}")
+    api() { curl -sSf -H "Authorization: $key" "https://api.goswift.ly/$1"; }
+    tracker() {
+      api "real-time/miami/predictions?route=$ROUTE_ID&stop=$STOP_ID" | jq --arg d "$DIR" \
+        '[.data.predictionsData[].destinations[] | select(.directionId == $d) | .headsign as $h | .predictions[] | . + {headsign: $h}] | sort_by(.time)'
+    }
+    directions() { api "info/miami/routes?route=$ROUTE_ID&verbose=true" | jq '.data.routes[0].directions[]'; }
   '';
 in {
   tracker = writeShellScriptBin "miami-bus-tracker" ''
     set -euo pipefail
     ${env}
     echo "=== Miami-Dade Transit Bus Tracker ==="
-    echo "Route: $ROUTE_ID $DIR   Stop: $STOP_ID   $(date)"
+    echo "Route: $ROUTE_ID $(directions | jq -r --arg d "$DIR" 'select(.id == $d) | .title')   Stop: $STOP_ID   $(date)"
     echo
     data=$(tracker)
     [ "''${1:-}" = -v ] && jq . <<<"$data"
     jq -r 'if length == 0 then "No buses predicted" else
-      to_entries[] | "\(.key + 1). \(.value.Estimate) min (\(.value.ArrivalTime[11:16]))  bus \(.value.VehicleName)  → \(.value.Headsign)  [\(.value.EstType)]" end' <<<"$data"
+      to_entries[] | "\(.key + 1). \(.value.min) min (\(.value.time | localtime | strftime("%H:%M")))  bus \(.value.vehicleId)  → \(.value.headsign)" end' <<<"$data"
   '';
 
   findStop = writeShellScriptBin "miami-find-stop" ''
     set -euo pipefail
     ${env}
-    stops | jq -r '.[] | "StopID: \(.StopID) | \(.StopName) | Seq: \(.Sequence)"' | grep -i -- "''${1:-}"
+    directions | jq -r '.id as $d | .title as $t | .stops[] | "StopID: \(.id) | \(.name) | direction \($d) (\($t))"' | grep -i -- "''${1:-}"
   '';
 
   notify = writeShellScriptBin "miami-bus-notify" ''
@@ -71,10 +73,11 @@ in {
     in_window || exit 0
     next=$(tracker | jq -c '.[0] // empty')
     [ -n "$next" ] || exit 0
-    mins=$(jq -r '.TimeEst / 60 | floor' <<<"$next")
+    mins=$(jq -r .min <<<"$next")
     [ "$mins" -le "$NOTIFY_MINUTES" ] || exit 0
-    bus=$(jq -r .VehicleName <<<"$next")
-    stop=$(stops | jq -r --argjson s "$STOP_ID" '.[] | select(.StopID == $s) | .StopName' || echo "stop $STOP_ID")
+    bus=$(jq -r .vehicleId <<<"$next")
+    headsign=$(jq -r .headsign <<<"$next")
+    stop=$(directions | jq -r --arg s "$STOP_ID" '.stops[] | select(.id == $s) | .name' | head -n1 || echo "stop $STOP_ID")
 
     for uid in $(loginctl list-users --no-legend | awk '{print $1}'); do
       user=$(loginctl show-user "$uid" -p Name --value)
@@ -87,7 +90,7 @@ in {
       as_user systemctl --user start miami-bus-overlay.service
       # notify-send blocks until the notification closes; the timeout guards servers that ignore -t.
       action=$(as_user timeout 60 notify-send -u normal -t 10000 -A skip="Not today" \
-        "🚌 Bus $ROUTE_ID $DIR approaching" "Bus $bus arriving in $mins min at $stop")
+        "🚌 $headsign approaching" "Bus $bus arriving in $mins min at $stop")
       if [ "$action" = skip ]; then
         as_user sh -c "mkdir -p '$(dirname "$skip")' && date +%F > '$skip'"
         as_user systemctl --user stop miami-bus-overlay.service
@@ -109,7 +112,7 @@ in {
       gappsWrapperArgs+=(
         --prefix LD_PRELOAD : ${gtk4-layer-shell}/lib/libgtk4-layer-shell.so
         --set-default SSL_CERT_FILE ${cacert}/etc/ssl/certs/ca-bundle.crt
-        --set MIAMI_BUS_API "${api}" --set MIAMI_BUS_KEY "${apiKey}"
+        --set MIAMI_BUS_KEY_FILE "${apiKeyFile}"
         --set-default ROUTE_ID "${routeId}" --set-default DIR "${direction}"
         --set-default STOP_ID "${stopId}" --set-default NOTIFY_MINUTES "${toString notifyMinutes}"
       )

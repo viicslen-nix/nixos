@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   pkgs,
   nixosModules,
@@ -19,6 +20,13 @@ with lib; {
   ];
 
   boot.loader.efi.canTouchEfiVariables = true;
+
+  # Group-readable: the bus overlay reads it as whichever user is logged in.
+  age.secrets.swiftly-api-key = {
+    file = ../../secrets/swiftly/api-key.age;
+    group = "users";
+    mode = "0440";
+  };
 
   networking = {
     hostName = "dostov-dev";
@@ -70,7 +78,8 @@ with lib; {
       enable = true;
       stopId = "590"; # SE 1 ST & 1 AV
       routeId = "836";
-      direction = "Westbound";
+      direction = "1"; # to Dolphin Park & Ride
+      apiKeyFile = config.age.secrets.swiftly-api-key.path;
       notification = true;
       notifyMinutes = 10;
       activeTimeStart = "16:30";

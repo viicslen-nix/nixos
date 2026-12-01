@@ -1,36 +1,34 @@
 # Miami bus tracker
 
-## The API moved
+## Swiftly, not the county API
 
 The original XML feed at `miamidade.gov/transit/WebServices/BusTracker/` was
-archived and now 404s; the `/transit/mobile/xml/` variant redirects to the app
-landing page, and the Swiftly transitime feed the community docs list loops on
-a 301. What still works is what the county's own tracker page calls: a JSON
-API under `https://www.miamidade.gov/apps/dtpw/transitapps/api/bus`, found by
-reading `js/bus_tracker_component.js` and `js/transit_map_component.js` from
-that page.
+archived and 404s. The module then ran on the JSON API behind the county's own
+tracker page (`miamidade.gov/apps/dtpw/transitapps/api/bus`), which worked with
+the public key embedded in that page but was undocumented, sat behind a WAF
+that 403'd Python-urllib's User-Agent, and named directions by string
+(`Westbound`) while silently returning `[]` for the numeric ID. Its vehicles
+feed was also not a superset of its predictions.
 
-- `routedirections?routeID=` — direction names.
-- `routestops?routeID=&directionId=` — stops with `Lat`/`Long`.
-- `tracker?routeID=&directionId=&stopID=&track=NO` — predictions:
-  `Estimate` (minutes, string), `TimeEst` (seconds), `ArrivalTime`,
-  `VehicleID`, `VehicleName`, `Headsign`, `EstType`.
-- `vehicles?routeId=&mapMode=bus&track=NO&curLatitude=0&curLongitude=0` —
-  every bus on the route in both directions, `ID`/`Latitude`/`Longitude`.
+It now uses Swiftly, the county's AVL vendor, at `https://api.goswift.ly` with
+agency key `miami` (the ID transitland lists for the county's feeds). The key
+goes in a bare `Authorization` header and is per-agency: a Swiftly key that
+passes `/test-key` can still 403 every `/info/miami` call, and the 403 is the
+same for an agency that does not exist, so it cannot tell you the agency name
+is wrong. The key is private, so it is an agenix secret read at runtime
+(`apiKeyFile`), never interpolated into a store path.
 
-Two traps. `directionId` is the direction *name* (`Westbound`); the numeric
-`DirectionID` that `routedirections` also returns yields an empty array, not an
-error. And the key is mandatory (500 without it) but is the public one embedded
-as `apikey=` in the county page's `<bus-tracker>` element; it is an option so it
-can be swapped when they rotate it. The county WAF also 403s Python-urllib's
-default User-Agent while accepting curl's, hence the browser UA in `overlay.py`.
+- `info/miami/routes?route=<shortName>&verbose=true` — `directions[]`
+  (`id` `"0"`/`"1"`, `title`, `stops[]` with `id`/`name`/`lat`/`lon`) and
+  `shapes[]` already tagged with `directionId`.
+- `real-time/miami/predictions?route=&stop=` — `predictionsData[].destinations[]`
+  per `directionId`, each `predictions[]` with `time` (epoch), `sec`, `min`,
+  `vehicleId`. No real-time/scheduled flag.
+- `real-time/miami/vehicles?route=` — `id`, `loc.lat`/`loc.lon`, `directionId`.
 
-Buses on the map are matched by `tracker.VehicleID == vehicles.ID` to get an
-ETA label. That is not enough on its own: the vehicles feed is not a superset
-of the predictions (a bus predicted 14 min out as `RealTime` was missing from
-it while one 76 min out was listed), and `curLatitude`/`curLongitude`/`track`
-change nothing. So every same-direction bus is drawn too, dimmer, with the
-direction read from `RouteImage`'s `TextStr=WB`-style parameter.
+Stop IDs are the same numbers the county API used. Buses on the map are matched
+by `vehicleId == id`, and every same-direction bus is still drawn dimmer in
+case a predicted one is missing from the vehicles feed.
 
 ## Why the overlay is a user unit started by a root timer
 

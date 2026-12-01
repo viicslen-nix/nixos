@@ -21,8 +21,9 @@ next bus is close, and pops up a small corner map with the live bus position.
     enable = true;
 
     routeId = "836";         # default "836"
-    direction = "Westbound"; # direction name as the API spells it
-    stopId = "3096";         # use miami-find-stop
+    direction = "1";         # Swiftly directionId; miami-find-stop shows it
+    stopId = "590";          # use miami-find-stop
+    apiKeyFile = config.age.secrets.swiftly-api-key.path;  # bare key, readable by every overlay user
 
     interval = "5min";       # systemd timer interval
 
@@ -39,8 +40,8 @@ next bus is close, and pops up a small corner map with the live bus position.
 ## Finding the stop ID
 
 ```bash
-miami-find-stop "SW 1"     # searches the configured route/direction
-miami-find-stop            # lists every stop
+miami-find-stop "SW 1"     # searches both directions of the configured route
+miami-find-stop            # lists every stop with its direction ID
 ```
 
 ## Usage
@@ -53,11 +54,10 @@ miami-bus-overlay          # preview the overlay by hand
 
 ```
 === Miami-Dade Transit Bus Tracker ===
-Route: 836 Westbound   Stop: 1340   Thu Sep 17 04:49:43 PM EDT 2026
+Route: 836 To 836 - Dolphin Park & Ride   Stop: 590   Thu Sep 17 04:49:43 PM EDT 2026
 
-1. 8 min (16:58)  bus 18158  → 836 - Dolphin Park & Ride  [RealTime]
-2. 18 min (17:08)  bus 18136  → 836 - Dolphin Park & Ride  [RealTime]
-3. 49 min (17:38)  bus 20210  → 836 - Dolphin Park & Ride  [RealTime]
+1. 8 min (16:58)  bus 18158  → 836 - Dolphin Park & Ride
+2. 18 min (17:08)  bus 18136  → 836 - Dolphin Park & Ride
 ```
 
 Manual runs ignore the active-time window and never notify.
@@ -82,22 +82,22 @@ systemctl --user status miami-bus-overlay.service
 
 ## API
 
-The JSON API behind the county's own tracker page:
+[Swiftly](https://www.goswift.ly/realtime-api-key), agency `miami`:
 
-- **Base URL**: `https://www.miamidade.gov/apps/dtpw/transitapps/api/bus`
-- **Auth**: `x-api-key` header; the default `apiKey` is the public key the
-  county page ships, override it if they rotate it
-- **Endpoints**: `tracker` (predictions for a stop), `routestops` (stops with
-  coordinates), `vehicles` (live positions)
-- `directionId` is the direction *name* (`Westbound`), not a number
+- **Base URL**: `https://api.goswift.ly`
+- **Auth**: the key in a bare `Authorization` header; it must be granted for
+  agency `miami` (`/test-key` passing is not enough)
+- **Endpoints**: `info/miami/routes?verbose=true` (directions, stops, shapes),
+  `real-time/miami/predictions`, `real-time/miami/vehicles`
+- `direction` is Swiftly's `directionId` (`"0"`/`"1"`)
 
-See `CONTEXT.md` for how this was found and the traps around it.
+See `CONTEXT.md` for the history and the traps.
 
 ## Troubleshooting
 
 - **Nothing happens during the day** — `activeTimeStart` gates the timer;
   `miami-bus-tracker` always runs.
-- **No data** — check the stop with `miami-find-stop` and the raw response with
+- **No data / 403** — a 403 means the key is not granted for `miami`; check the stop with `miami-find-stop` and the raw response with
   `miami-bus-tracker -v`.
 - **No notification / overlay** — `notification = true`, a Wayland session
   (`WAYLAND_DISPLAY` must be set in the user manager), D-Bus in the session.

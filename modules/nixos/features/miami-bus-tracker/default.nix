@@ -7,7 +7,7 @@
   }:
     with lib; let
       cfg = config.services.miami-bus-tracker;
-      bins = pkgs.callPackage ./packages.nix {inherit (cfg) routeId direction stopId notifyMinutes activeTimeStart activeTimeEnd apiKey;};
+      bins = pkgs.callPackage ./packages.nix {inherit (cfg) routeId direction stopId notifyMinutes activeTimeStart activeTimeEnd apiKeyFile;};
     in {
       options.services.miami-bus-tracker = {
         enable = mkEnabledOption "Miami-Dade Transit Bus Tracker";
@@ -20,9 +20,9 @@
 
         direction = mkOption {
           type = types.str;
-          default = "Westbound";
-          example = "Eastbound";
-          description = "Direction name as the API spells it (Northbound, Southbound, Eastbound, Westbound).";
+          default = "1";
+          example = "0";
+          description = "Swiftly directionId of the route (\"0\" or \"1\"); miami-find-stop prints it next to each stop.";
         };
 
         stopId = mkOption {
@@ -31,10 +31,10 @@
           description = "The Stop ID to track; discover it with miami-find-stop.";
         };
 
-        apiKey = mkOption {
+        apiKeyFile = mkOption {
           type = types.str;
-          default = "P98EG7NGA9A02NAE00Y";
-          description = "x-api-key for the county transit API; the default is the public key embedded in miamidade.gov's own tracker page.";
+          example = literalExpression "config.age.secrets.swiftly-api-key.path";
+          description = "File holding the Swiftly API key (bare, read at runtime); every user who gets the overlay must be able to read it.";
         };
 
         interval = mkOption {
@@ -81,7 +81,7 @@
 
         systemd = {
           services.miami-bus-notify = mkIf cfg.notification {
-            description = "Send notification for approaching ${cfg.routeId} ${cfg.direction} bus";
+            description = "Send notification for approaching route ${cfg.routeId} bus";
             serviceConfig = {
               Type = "oneshot";
               ExecStart = "${bins.notify}/bin/miami-bus-notify";
@@ -100,7 +100,7 @@
 
           # Started by miami-bus-notify inside each user's session; it exits on its own once the bus is gone.
           user.services.miami-bus-overlay = mkIf (cfg.notification && cfg.overlay) {
-            description = "Live map overlay for the approaching ${cfg.routeId} ${cfg.direction} bus";
+            description = "Live map overlay for the approaching route ${cfg.routeId} bus";
             unitConfig.ConditionEnvironment = "WAYLAND_DISPLAY";
             serviceConfig.ExecStart = "${bins.overlay}/bin/miami-bus-overlay";
           };

@@ -16,13 +16,11 @@ gi.require_version("Shumate", "1.0")
 gi.require_version("Gtk4LayerShell", "1.0")
 from gi.repository import Gdk, GLib, Gtk, Gtk4LayerShell as LayerShell, Pango, Shumate  # noqa: E402
 
-API = os.environ["MIAMI_BUS_API"]
-KEY = os.environ["MIAMI_BUS_KEY"]
+KEY = pathlib.Path(os.environ["MIAMI_BUS_KEY_FILE"]).read_text().strip()
 ROUTE = os.environ["ROUTE_ID"]
 DIR = os.environ["DIR"]
-STOP = int(os.environ["STOP_ID"])
+STOP = os.environ["STOP_ID"]
 NOTIFY_MIN = int(os.environ.get("NOTIFY_MINUTES", "10"))
-VEHICLES = f"vehicles?routeId={ROUTE}&mapMode=bus&track=NO&curLatitude=0&curLongitude=0"
 POLL = 10
 # Shared with miami-bus-notify: today's date here means "not riding today".
 SKIP = pathlib.Path.home() / ".local/state/miami-bus-tracker/skip"
@@ -40,15 +38,19 @@ CSS = b"""
 
 
 def api(path):
-    # the county WAF 403s Python-urllib's default User-Agent
-    req = urllib.request.Request(f"{API}/{path}", headers={"x-api-key": KEY, "User-Agent": "Mozilla/5.0"})
+    req = urllib.request.Request(f"https://api.goswift.ly/{path}", headers={"Authorization": KEY})
     with urllib.request.urlopen(req, timeout=20) as r:
-        return json.load(r)
+        return json.load(r)["data"]
 
 
-def stop_info():
-    stops = api(f"routestops?routeID={ROUTE}&directionId={DIR}")
-    return next(s for s in stops if s["StopID"] == STOP)
+def predictions():
+    data = api(f"real-time/miami/predictions?route={ROUTE}&stop={STOP}")["predictionsData"]
+    dests = [d for p in data for d in p["destinations"] if d["directionId"] == DIR]
+    return sorted(({**p, "headsign": d["headsign"]} for d in dests for p in d["predictions"]), key=lambda p: p["time"])
+
+
+def vehicles():
+    return {v["id"]: v for v in api(f"real-time/miami/vehicles?route={ROUTE}")["vehicles"]}
 
 
 class Overlay(Gtk.Application):
@@ -62,7 +64,8 @@ class Overlay(Gtk.Application):
         css.load_from_data(CSS)
         Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), css, 800)
 
-        self.stop = stop_info()
+        route = api(f"info/miami/routes?route={ROUTE}&verbose=true")["routes"][0]
+        self.stop = next(s for d in route["directions"] if d["id"] == DIR for s in d["stops"] if s["id"] == STOP)
         win = Gtk.ApplicationWindow(application=self, default_width=420, default_height=320)
         win.add_css_class("bus-overlay")
         LayerShell.init_for_window(win)
@@ -73,7 +76,7 @@ class Overlay(Gtk.Application):
 
         header = Gtk.Box()
         title = Gtk.Label(xalign=0, hexpand=True, use_markup=True)
-        title.set_markup(f"🚌 {ROUTE} {DIR} · {GLib.markup_escape_text(self.stop['StopName'])}")
+        title.set_markup(f"🚌 {ROUTE} · {GLib.markup_escape_text(self.stop['name'])}")
         title.add_css_class("bus-header")
         title.set_ellipsize(Pango.EllipsizeMode.END)
         close = Gtk.Button(icon_name="window-close-symbolic", has_frame=False)
@@ -104,24 +107,21 @@ class Overlay(Gtk.Application):
         self.map.get_license().set_visible(False)
         viewport = self.map.get_viewport()
         viewport.set_zoom_level(15)
-        viewport.set_location(self.stop["Lat"], self.stop["Long"])
+        viewport.set_location(self.stop["lat"], self.stop["lon"])
         self.map.add_overlay_layer(Shumate.MapLayer.new(esri("Reference"), viewport))
         color = Gdk.RGBA()
         color.parse("#fe640b")
-        shapes = api(f"shape?routeId={ROUTE}&mapMode=bus")
-        # Shapes carry no direction; keep the ones same-direction buses are on, all of them if none is out.
-        active = {v["ShapeID"] for v in api(VEHICLES) if f"TextStr={DIR[0]}B" in v["RouteImage"]}
-        for shape in [s for s in shapes if s["Id"] in active] or shapes:
+        for shape in (s for s in route["shapes"] if s["directionId"] == DIR):
             path = Shumate.PathLayer.new(viewport)
             path.set_stroke_width(4)
             path.set_stroke_color(color)
-            for p in shape["Shapes"]:
-                path.add_node(Shumate.Coordinate.new_full(p["Latitude"], p["Longitude"]))
+            for p in shape["locs"]:
+                path.add_node(Shumate.Coordinate.new_full(p["lat"], p["lon"]))
             self.map.add_overlay_layer(path)
 
         self.markers = Shumate.MarkerLayer.new(viewport)
         self.map.add_overlay_layer(self.markers)
-        self.markers.add_marker(self._marker("marker-stop", "", f"Stop {STOP}: {self.stop['StopName']}", self.stop["Lat"], self.stop["Long"]))
+        self.markers.add_marker(self._marker("marker-stop", "", f"Stop {STOP}: {self.stop['name']}", self.stop["lat"], self.stop["lon"]))
 
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         box.append(header)
@@ -153,37 +153,35 @@ class Overlay(Gtk.Application):
     def _poll(self):
         while True:
             try:
-                arrivals = api(f"tracker?routeID={ROUTE}&directionId={DIR}&stopID={STOP}&track=NO")
-                vehicles = {v["ID"]: v for v in api(VEHICLES)}
+                arrivals, buses = predictions(), vehicles()
             except Exception as e:  # ponytail: transient API errors just skip a tick
                 GLib.idle_add(self.eta.set_text, f"API error: {e}")
-                arrivals, vehicles = [], {}
-            GLib.idle_add(self._render, arrivals, vehicles)
+                arrivals, buses = [], {}
+            GLib.idle_add(self._render, arrivals, buses)
             time.sleep(POLL)
 
-    def _render(self, arrivals, vehicles):
-        imminent = any(a["TimeEst"] <= NOTIFY_MIN * 60 for a in arrivals)
+    def _render(self, arrivals, buses):
+        imminent = any(a["sec"] <= NOTIFY_MIN * 60 for a in arrivals)
         self.misses = 0 if imminent else self.misses + 1
         if self.misses >= MAX_MISSES or time.monotonic() - self.started > MAX_AGE:
             self.quit()
             return False
 
         lines = [
-            f"{a['Estimate']:>3} min  {a['ArrivalTime'][11:16]}  bus {a['VehicleName']}{'' if a['EstType'] == 'RealTime' else '  sched'}"
+            f"{a['min']:>3} min  {datetime.datetime.fromtimestamp(a['time']):%H:%M}  bus {a['vehicleId']}"
             for a in arrivals[:3]
         ] or ["no buses predicted"]
         self.eta.set_text("\n".join(lines))
 
         for m in list(self.markers.get_markers())[1:]:
             self.markers.remove_marker(m)
-        eta = {str(a["VehicleID"]): a for a in arrivals}
-        # The vehicles feed is not a superset of the predictions, so also draw every same-direction bus.
-        for vid, v in vehicles.items():
+        eta = {a["vehicleId"]: a for a in arrivals}
+        for vid, v in buses.items():
             a = eta.get(vid)
             if a:
-                self.markers.add_marker(self._marker("marker-bus", f"🚌 {a['Estimate']}m", f"Bus {a['VehicleName']} → {a['Headsign']}", v["Latitude"], v["Longitude"]))
-            elif f"TextStr={DIR[0]}B" in v["RouteImage"]:
-                self.markers.add_marker(self._marker("marker-bus-other", "🚌", f"Bus {vid}", v["Latitude"], v["Longitude"]))
+                self.markers.add_marker(self._marker("marker-bus", f"🚌 {a['min']}m", f"Bus {vid} → {a['headsign']}", v["loc"]["lat"], v["loc"]["lon"]))
+            elif v.get("directionId") == DIR:
+                self.markers.add_marker(self._marker("marker-bus-other", "🚌", f"Bus {vid}", v["loc"]["lat"], v["loc"]["lon"]))
         return False
 
 
