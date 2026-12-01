@@ -12,6 +12,7 @@ with lib; {
     (diskoLayouts.btrfs-lvm {device = "/dev/disk/by-uuid/2da72401-b2b8-4a0d-8324-fd474124f51e";})
     ./hardware.nix
 
+    nixosModules.boot.refind
     nixosModules.hardware.intel
     nixosModules.hardware.nvidia
     nixosModules.hardware.razer
@@ -43,6 +44,7 @@ with lib; {
   users.users.neoscode.extraGroups = ["dialout"];
 
   modules = {
+    boot.refind.enable = true;
     hardware.nvidia.latest = true;
 
     desktop = {

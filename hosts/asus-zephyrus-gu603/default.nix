@@ -12,8 +12,8 @@ with lib; {
     inputs.disko.nixosModules.disko
     (diskoLayouts.btrfs-lvm {device = "/dev/disk/by-id/nvme-WD_BLACK_SN770_1TB_223766801969";})
     ./hardware.nix
-    ./refind.nix
 
+    nixosModules.boot.refind
     nixosModules.hardware.asus
     nixosModules.hardware.intel
     nixosModules.hardware.nvidia
@@ -54,6 +54,7 @@ with lib; {
   };
 
   modules = {
+    boot.refind.enable = true;
     hardware = {
       nvidia = {
         modern = true;
