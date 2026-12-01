@@ -13,13 +13,15 @@
 
       # Runner 1 keeps the unsuffixed names so its existing registration survives.
       suffix = i: optionalString (i > 1) "-${toString i}";
-      runners = genList (i: let
-        n = i + 1;
-      in {
-        name = "${name}${suffix n}";
-        runnerName = "${config.networking.hostName}${suffix n}";
-        dataDir = "/var/lib/${name}${suffix n}";
-      }) cfg.count;
+      runners =
+        genList (i: let
+          n = i + 1;
+        in {
+          name = "${name}${suffix n}";
+          runnerName = "${config.networking.hostName}${suffix n}";
+          dataDir = "/var/lib/${name}${suffix n}";
+        })
+        cfg.count;
 
       image = "localhost/actions-runner:mlh";
       # Jobs call these from the runner container itself, unlike the hosted runners that ship them.
@@ -54,12 +56,13 @@
 
       config = mkIf cfg.enable {
         systemd = {
-          tmpfiles.rules = concatMap (r: [
-            "d ${r.dataDir} 0700 root root -"
-            "d ${r.dataDir}/config 0700 root root -"
-            "d ${r.dataDir}/work 0755 root root -"
-          ])
-          runners;
+          tmpfiles.rules =
+            concatMap (r: [
+              "d ${r.dataDir} 0700 root root -"
+              "d ${r.dataDir}/config 0700 root root -"
+              "d ${r.dataDir}/work 0755 root root -"
+            ])
+            runners;
 
           services =
             {
