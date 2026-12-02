@@ -8,7 +8,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 
 ## System
 
-### Packages (300)
+### Packages (299)
 
 | Package | Version | Source |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | bluez | 5.87 | `presets/desktop` |
 | bluez-tools | 0-unstable-2020-10-24 | `presets/desktop` |
 | cava | 1.0.0 | `presets/desktop` |
-| dms-shell | 2.0.0+date=2026-10-26_d60fa2c | `presets/desktop` |
+| dms-shell | 2.2-beta+date=2026-11-30_f1cb534 | `presets/desktop` |
 | glib | 2.88.3 | `presets/desktop` |
 | hunspell | 1.7.3 | `presets/desktop` |
 | hunspell-dict-en-us-wordlist | 2026.02.25 | `presets/desktop` |
@@ -53,7 +53,6 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | libinput | 1.31.3 | `presets/desktop` |
 | matugen | 4.2.0 | `presets/desktop` |
 | networkmanager | 1.58.1 | `presets/desktop` |
-| quickshell-wrapped | 0.3.2 | `presets/desktop` |
 | wl-clipboard | +5ec4f89 | `presets/desktop` |
 | wmctrl | 1.07 | `presets/desktop` |
 | maliit-framework | 2.3.0-unstable-2024-06-24 | `hosts/lenovo-legion-go` |
@@ -400,12 +399,12 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 
 ## User `neoscode`
 
-### Packages (80)
+### Packages (79)
 
 | Package | Version | Source |
 | --- | --- | --- |
 | cava | 1.0.0 | `presets/desktop` |
-| dms-shell | 2.0.0+date=2026-10-26_d60fa2c | `presets/desktop` |
+| dms-shell | 2.2-beta+date=2026-11-30_f1cb534 | `presets/desktop` |
 | ffmpeg | 9.0.2 | `presets/desktop` |
 | file | 5.48 | `presets/desktop` |
 | glib | 2.88.3 | `presets/desktop` |
@@ -420,12 +419,12 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | ghostty | 1.4.1-dev+03bd7e7-nix | `modules/home-manager/functionality/defaults` |
 | nautilus | 50.2.2 | `modules/home-manager/functionality/defaults` |
 | showtime | 50.0 | `modules/home-manager/functionality/defaults` |
-| vivaldi-custom-ui | 8.3.4191.23 | `modules/home-manager/functionality/defaults` |
+| vivaldi-custom-ui | 8.4.4241.3 | `modules/home-manager/functionality/defaults` |
 | vscode | 1.144.0 | `modules/home-manager/functionality/defaults` |
 | eza | 0.23.5 | `modules/home-manager/programs/sesh` |
 | sesh | 2.34.0 | `modules/home-manager/programs/sesh` |
 | sesh-list |  | `modules/home-manager/programs/sesh` |
-| vivaldi-custom-ui | 8.3.4191.23 | `modules/home-manager/programs/vivaldi` |
+| vivaldi-custom-ui | 8.4.4241.3 | `modules/home-manager/programs/vivaldi` |
 | wt-dashboard |  | `modules/home-manager/programs/worktrunk` |
 | 1password-cli | 2.41.1 | `modules/nixos/programs/one-password` |
 | jujutsu | 0.46.0 | `flakes/home/modules/jujutsu` |
@@ -459,7 +458,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | bash-interactive | 5.3p20 | `modules/programs/bash.nix` |
 | btop | 1.4.8 | `modules/programs/btop.nix` |
 | carapace | 1.8.1 | `modules/programs/carapace.nix` |
-| vivaldi-custom-ui | 8.3.4191.23 | `modules/programs/chromium.nix` |
+| vivaldi-custom-ui | 8.4.4241.3 | `modules/programs/chromium.nix` |
 | direnv | 2.38.2 | `modules/programs/direnv.nix` |
 | fish | 4.9.3 | `modules/programs/fish.nix` |
 | hm-session-vars.fish |  | `modules/programs/fish.nix` |
@@ -474,12 +473,11 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | kitty | 0.49.2 | `modules/programs/kitty.nix` |
 | nerd-fonts-fira-code | 3.5.0+6.2 | `modules/programs/kitty.nix` |
 | nushell | 0.116.1 | `modules/programs/nushell.nix` |
-| quickshell | 0.3.2 | `modules/programs/quickshell.nix` |
 | starship | 1.27.0 | `modules/programs/starship.nix` |
 | tmux | 3.8 | `modules/programs/tmux.nix` |
 | tmuxinator | 3.4.2 | `modules/programs/tmuxinator.nix` |
 | wezterm | 0-unstable-2026-10-26 | `modules/programs/wezterm.nix` |
-| worktrunk | 0.81.0 | `modules/programs/worktrunk.nix` |
+| worktrunk | 0.83.0 | `modules/programs/worktrunk.nix` |
 | zoxide | 0.10.0 | `modules/programs/zoxide.nix` |
 | nix-zsh-completions | 0.5.1-unstable-2025-12-12 | `modules/programs/zsh` |
 | zsh | 5.9.2 | `modules/programs/zsh` |
@@ -510,7 +508,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | `modules.programs.worktrunk` | `modules/home-manager/programs/worktrunk` |
 | `modules.programs.zsh` | `flakes/home/modules/zsh` |
 
-### Programs (28)
+### Programs (27)
 
 | Option | Enabled by |
 | --- | --- |
@@ -534,7 +532,6 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | `programs.jujutsu` | `flakes/home/modules/jujutsu` |
 | `programs.kitty` | `modules/home-manager/programs/kitty` |
 | `programs.nushell` | `flakes/home/modules/nushell` |
-| `programs.quickshell` | `presets/desktop` |
 | `programs.ssh` | `flakes/home/modules/ssh` |
 | `programs.starship` | `flakes/home/modules/starship` |
 | `programs.tmux` | `flakes/home/modules/tmux` |
