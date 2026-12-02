@@ -1746,11 +1746,11 @@
     "mattpocock-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1796046519,
-        "narHash": "sha256-d9dKRmnaJzyaeEU32gMf2VgZtfTu6vJ75nUtrxmxaLE=",
+        "lastModified": 1796078521,
+        "narHash": "sha256-iN7Ynrt9tr+unpt0f1/hgc09jt/Ob0TnVFA+NRUkIKY=",
         "owner": "mattpocock",
         "repo": "skills",
-        "rev": "adadb05629fd2a12717e1db6b4aa698116b6c3c9",
+        "rev": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
         "type": "github"
       },
       "original": {
@@ -2401,11 +2401,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796046545,
-        "narHash": "sha256-g0/tE7F+BS1g3XWmTeVJJnLqJE379R8v99kwFUifbvM=",
+        "lastModified": 1796132822,
+        "narHash": "sha256-nKblA5t5GLAN+Vg0N+neDK12OPHPTTgy6OD+D2bxXu8=",
         "owner": "anomalyco",
         "repo": "opencode",
-        "rev": "6612fe207cc1cfc89ac2df5a6337b0b07f9e99a0",
+        "rev": "dd6800dfd565ca371bdf5e206cedc868a462da66",
         "type": "github"
       },
       "original": {
@@ -2465,11 +2465,11 @@
         "nixpkgs-x86_64-darwin": "nixpkgs-x86_64-darwin"
       },
       "locked": {
-        "lastModified": 1795971665,
-        "narHash": "sha256-fqJGOITbt8M1TaszSCbxJVrGcd0Cx7xERAtFqn+zKGc=",
+        "lastModified": 1796074342,
+        "narHash": "sha256-4atz58SjkwqEzKqfI1SV3c27/Kwag9hv5hZw4g0KOn0=",
         "owner": "lukasl-dev",
         "repo": "pi.nix",
-        "rev": "6636e0e64db359db4d5454a93d816a2eb1acdac1",
+        "rev": "502d64f7d4492c87d562e0cf8bb615d3e858f51d",
         "type": "github"
       },
       "original": {
