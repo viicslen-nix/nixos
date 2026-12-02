@@ -2559,6 +2559,23 @@
         "url": "https://git.outfoxxed.me/outfoxxed/quickshell"
       }
     },
+    "rex": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796160584,
+        "narHash": "sha256-FNoeLvuq8uCOg+qIsPBUkjZ4+y1x/r82Z/bnY2PhQco=",
+        "type": "tarball",
+        "url": "https://pkgs.superlogical.com/rex/nix/preview/0.1.0-preview.27.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://pkgs.superlogical.com/rex/nix/preview.tar.gz"
+      }
+    },
     "root": {
       "inputs": {
         "ai": "ai",
@@ -2587,6 +2604,7 @@
         "omniflake": "omniflake",
         "one-password-shell-plugins": "one-password-shell-plugins",
         "packages": "packages",
+        "rex": "rex",
         "systems-linux": "systems-linux",
         "treefmt-nix": "treefmt-nix_4",
         "tt-schemes": "tt-schemes",
