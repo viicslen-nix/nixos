@@ -347,7 +347,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 
 ## User `neoscode`
 
-### Packages (204)
+### Packages (205)
 
 | Package | Version | Source |
 | --- | --- | --- |
@@ -388,7 +388,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | gitbutler | 0.19.9 | `presets/dev/home.nix` |
 | github-copilot-desktop | 1.5.0 | `presets/dev/home.nix` |
 | github-desktop | 3.6.6 | `presets/dev/home.nix` |
-| gitura | 1.15.1 | `presets/dev/home.nix` |
+| gitura | 1.16.0 | `presets/dev/home.nix` |
 | glab | 1.126.0 | `presets/dev/home.nix` |
 | gnumake | 4.4.1 | `presets/dev/home.nix` |
 | go | 1.26.10 | `presets/dev/home.nix` |
@@ -444,6 +444,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | ytmdesktop | 2.0.12 | `presets/personal/home.nix` |
 | antigravity |  | `presets/ai/home.nix` |
 | pi |  | `presets/ai/home.nix` |
+| betterbird | 153.8.0esr-bb14 | `hosts/home-desktop/home.nix` |
 | orca-slicer | 2.4.2 | `hosts/home-desktop/home.nix` |
 | platformio | 6.2.0 | `hosts/home-desktop/home.nix` |
 | rpi-imager | 2.0.12 | `hosts/home-desktop/home.nix` |
@@ -468,7 +469,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | jev |  | `flakes/ai/hmModules/ai` |
 | mcp-gateway | 3.5.1 | `flakes/ai/hmModules/ai` |
 | mempalace | 3.12.0 | `flakes/ai/hmModules/ai` |
-| open-code-review | 1.14.6 | `flakes/ai/hmModules/ai` |
+| open-code-review | 1.14.7 | `flakes/ai/hmModules/ai` |
 | openwiki | 0.9.0 | `flakes/ai/hmModules/ai` |
 | agy |  | `flakes/ai/hmModules/ai/proxy.nix` |
 | agy-direct |  | `flakes/ai/hmModules/ai/proxy.nix` |
@@ -480,7 +481,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | opencode-default |  | `flakes/ai/hmModules/opencode/v2.nix` |
 | opencode2 |  | `flakes/ai/hmModules/opencode/v2.nix` |
 | t3 |  | `flakes/ai/hmModules/t3code` |
-| t3code | 0.1.14-nightly.20261201.5550 | `flakes/ai/hmModules/t3code` |
+| t3code | 0.1.14-nightly.20261202.5611 | `flakes/ai/hmModules/t3code` |
 | hunkdiff | 0.20.0 | `flakes/home/modules/hunk` |
 | jujutsu | 0.46.0 | `flakes/home/modules/jujutsu` |
 | lazyjj | 0.6.1 | `flakes/home/modules/jujutsu` |

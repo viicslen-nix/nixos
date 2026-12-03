@@ -3,6 +3,7 @@
     rpi-imager
     orca-slicer
     platformio
+    local.betterbird
   ];
 
   modules.programs.t3code.serve.tailscaleServe = true;
