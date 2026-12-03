@@ -377,7 +377,11 @@ already happened. Treat every heavy Nix invocation as dangerous.
   Vivaldi's apt index (`./scripts/packages.sh vivaldi-latest <channel>`). Their
   shared body lives in `flakes/packages/builders/vivaldi.nix`; `version` and
   `src` stay in the per-channel file because nix-update rewrites the file where
-  `src` is defined. Multi-platform `fetchurl` needs a second pass with
+  `src` is defined. `betterbird` also has no forge: `outdated` follows its
+  `get.php` redirect, and `bump` targets `betterbird.unwrapped`, because on the
+  `wrapThunderbird` output nix-update moves `version` but never the hash.
+  Upstream deletes superseded tarballs, so a stale pin fails with a 404 rather
+  than just falling behind. Multi-platform `fetchurl` needs a second pass with
   `--system aarch64-linux`. `just bump-all`
   sweeps every package carrying a src hash and lists the ones it couldn't
   resolve; `just bump-outdated` bumps exactly what `just outdated` flags.
