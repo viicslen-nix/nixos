@@ -167,6 +167,14 @@ in {
     shellProfile.signingKey = osConfig.age.secrets.git-signing-key.path;
     zed.enable = desktop;
     tinkerwell.enable = desktop;
+    # Not ungated: `gitura mcp` launches the GUI app, and the gateway warm-starts every backend.
+    ai = lib.mkIf desktop {
+      mcps.gitura = {
+        command = lib.getExe' pkgs.inputs.gitura.default "gitura";
+        args = ["mcp"];
+      };
+      skills.gitura-guided-review = inputs.self.lib.skills.fromInput inputs.gitura "skills/gitura-guided-review";
+    };
     t3code = {
       enable = true;
       serve.enable = true;

@@ -68,3 +68,14 @@ one, so a push over SSH still waits for an approval.
 The cost: anything running as the user can sign as them without asking. The
 key must be OpenSSH format (`op read "…/private key?ssh-format=openssh"`), or
 `ssh-keygen -Y sign` rejects it.
+
+## gitura's MCP server is desktop-only
+
+`gitura mcp` is a stdio bridge to the running app's Unix socket, and it starts
+the GUI itself when nothing is listening. mcp-gateway warm-starts every backend
+at service start, so the gitura window opens at login on every desktop host,
+and a headless host would only retry a launch that cannot succeed. Leaving
+gitura out of `meta_mcp.warm_start` would stop that, but a backend never
+warm-started stays invisible to `gateway_search`, which is how agents find it.
+The skill comes from the same `gitura` input as the package, so the two move
+together.
