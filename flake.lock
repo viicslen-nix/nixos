@@ -1122,11 +1122,11 @@
     "homelab": {
       "flake": false,
       "locked": {
-        "lastModified": 1796269491,
-        "narHash": "sha256-1vppX8I4i0goNOBynCaetlt0ogcq5RMrd1nezcTIunM=",
+        "lastModified": 1796269671,
+        "narHash": "sha256-RnXUAzNp0devO9ghg11taG3kZg5JM9cxOkOs6LWIz+E=",
         "owner": "viicslen-nix",
         "repo": "homelab",
-        "rev": "0ab6b0faf906babf08002f6c677aa3462cbe1b49",
+        "rev": "d53fa9a9ab3b017ed33e9ff278cdc82e55b0a701",
         "type": "github"
       },
       "original": {
