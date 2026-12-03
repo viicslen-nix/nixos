@@ -283,9 +283,11 @@
             extensions = [
               {id = "cjpalhdlnbpafiamejdnhcphjbkeiagm";}
               {id = "edibdbjcniadpccecjdfdjjppcpchdlm";}
-              {id = "gfbliohnnapiefjpjlpjnehglfpaknnc";}
+              {id = "gfbliohnnapiefjpjlpjnehglfpaknnc";} # Surfingkeys
             ];
           };
+
+          xdg.configFile."surfingkeys/config.js".source = ./surfingkeys.js;
         }
 
         (mkIf (cfg.preferences != {}) {
