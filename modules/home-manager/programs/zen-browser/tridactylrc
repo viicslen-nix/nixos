@@ -1,0 +1,21 @@
+" This file is the source of truth: drop settings changed in the browser.
+sanitise tridactyllocal tridactylsync
+
+" Ctrl chords belong to the browser and the page (select all, find, paste,
+" view source, bookmark, italic, tab 6, ...).
+unbind <C-a>
+unbind <C-x>
+unbind <C-f>
+unbind <C-b>
+unbind <C-u>
+unbind <C-d>
+unbind <C-e>
+unbind <C-y>
+unbind <C-v>
+unbind <C-o>
+unbind <C-i>
+unbind <C-6>
+unbind --mode=insert <C-i>
+unbind --mode=input <C-i>
+
+set hintchars asdfghjkl

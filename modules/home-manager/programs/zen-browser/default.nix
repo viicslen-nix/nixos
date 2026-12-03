@@ -62,7 +62,13 @@
           programs.zen-browser = {
             enable = true;
             unwrappedPackage = zenWithFxAutoconfig;
+            # Tridactyl reads tridactylrc only through its native messenger.
+            nativeMessagingHosts = [pkgs.tridactyl-native];
             policies = {
+              ExtensionSettings."tridactyl.vim@cmcaine.co.uk" = {
+                install_url = "https://addons.mozilla.org/firefox/downloads/latest/tridactyl-vim/latest.xpi";
+                installation_mode = "force_installed";
+              };
               AutofillAddressEnabled = true;
               AutofillCreditCardEnabled = false;
               DisableAppUpdate = true;
@@ -111,6 +117,7 @@
               source = zenProfileChrome;
               recursive = true;
             };
+            "tridactyl/tridactylrc".source = ./tridactylrc;
           };
 
           home.file."${config.xdg.configHome}/zen/default/search.json.mozlz4".force = mkForce true;
