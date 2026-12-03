@@ -1057,11 +1057,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796232588,
-        "narHash": "sha256-yWFfhu43qPLE+DtDo4f/9LfwB9NeFyShgng7/JT6+JE=",
+        "lastModified": 1796260921,
+        "narHash": "sha256-j84O1qQeFbSbFQFhGdqVMnSIOYhfs9hqy9l9rdZwF24=",
         "owner": "viicslen",
         "repo": "gitura",
-        "rev": "bccaaa185bd40688287297c2869a2a85ed8515d6",
+        "rev": "610bf5c3b0b98281a0c8d0c962c40a07d3924bff",
         "type": "github"
       },
       "original": {
