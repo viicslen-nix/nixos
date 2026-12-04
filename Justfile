@@ -90,12 +90,12 @@ AI_PACKAGES := "ccstatusline coderabbit open-code-review github.copilot-cli gith
 
 # Update the AI stack: the ai subflake's inputs (opencode, pi, skill repos),
 # its vendored skills, the AI packages in flakes/packages, and the root
-# llm-agents + ai pins hosts actually build
+# llm-agents + ai + gitura pins hosts actually build
 update-ai:
   nix flake update --flake "path:flakes/ai"
   cd flakes/ai && just update-skills
   cd flakes/packages && just bump-outdated {{AI_PACKAGES}}
-  nix flake update ai llm-agents
+  nix flake update ai llm-agents gitura
 
 # Vendor an upstream AI skill collection into the ai subflake, for repos too
 # large to carry as a flake input. Commit the result inside flakes/ai.

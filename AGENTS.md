@@ -261,7 +261,8 @@ already happened. Treat every heavy Nix invocation as dangerous.
   AI stack in one go: the `ai` subflake's lock, its vendored skills, a
   `bump-outdated` of the `AI_PACKAGES` list in the root `Justfile` (add a new
   AI package there), then the root `ai` and `llm-agents` (which `ai` and `packages` follow, so
-  `update-subflake ai` alone never moves it).
+  `update-subflake ai` alone never moves it), plus `gitura`, whose input
+  carries the `gitura-guided-review` skill.
 - **omniflake.** 19 dependencies are no longer flake inputs: they are pins in
   [omniflake](https://github.com/fzakaria/omniflake)'s `index.json`, fetched
   lazily at evaluation. The wiring lives in `flakes/lib/omni.nix`
