@@ -33,7 +33,6 @@ CSS = b"""
 .bus-eta { padding: 0 10px 8px; font-family: monospace; }
 .marker-stop { background: #f38ba8; border: 2px solid white; border-radius: 99px; min-width: 10px; min-height: 10px; }
 .marker-bus { background: #f9e2af; color: #1e1e2e; border-radius: 6px; padding: 1px 4px; font-weight: bold; font-size: 11px; }
-.marker-bus-other { background: alpha(#f9e2af, 0.5); border-radius: 6px; padding: 1px 3px; font-size: 11px; }
 """
 
 
@@ -175,13 +174,11 @@ class Overlay(Gtk.Application):
 
         for m in list(self.markers.get_markers())[1:]:
             self.markers.remove_marker(m)
-        eta = {a["vehicleId"]: a for a in arrivals}
-        for vid, v in buses.items():
-            a = eta.get(vid)
-            if a:
-                self.markers.add_marker(self._marker("marker-bus", f"🚌 {a['min']}m", f"Bus {vid} → {a['headsign']}", v["loc"]["lat"], v["loc"]["lon"]))
-            elif v.get("directionId") == DIR:
-                self.markers.add_marker(self._marker("marker-bus-other", "🚌", f"Bus {vid}", v["loc"]["lat"], v["loc"]["lon"]))
+        # Only predicted buses: an unpredicted same-direction bus has usually already passed the stop.
+        for a in arrivals:
+            v = buses.get(a["vehicleId"])
+            if v:
+                self.markers.add_marker(self._marker("marker-bus", f"🚌 {a['min']}m", f"Bus {a['vehicleId']} → {a['headsign']}", v["loc"]["lat"], v["loc"]["lon"]))
         return False
 
 

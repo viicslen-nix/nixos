@@ -27,8 +27,9 @@ is wrong. The key is private, so it is an agenix secret read at runtime
 - `real-time/miami/vehicles?route=` — `id`, `loc.lat`/`loc.lon`, `directionId`.
 
 Stop IDs are the same numbers the county API used. Buses on the map are matched
-by `vehicleId == id`, and every same-direction bus is still drawn dimmer in
-case a predicted one is missing from the vehicles feed.
+by `vehicleId == id`, and only predicted buses are drawn. Drawing every
+same-direction bus (dimmed) was tried: the one on screen was usually a bus that
+had already passed the stop, and it read as "the bus is way past me".
 
 ## Why the overlay is a user unit started by a root timer
 
