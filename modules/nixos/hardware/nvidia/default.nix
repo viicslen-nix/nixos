@@ -54,8 +54,39 @@
           })
         ];
 
-        # Firefox's VA-API decode cannot reach the NVIDIA driver from inside the RDD sandbox.
-        environment.sessionVariables.MOZ_DISABLE_RDD_SANDBOX = "1";
+        environment = {
+          # Firefox's VA-API decode cannot reach the NVIDIA driver from inside the RDD sandbox.
+          sessionVariables.MOZ_DISABLE_RDD_SANDBOX = "1";
+
+          systemPackages = with pkgs; [
+            zenith-nvidia
+            nvtopPackages.nvidia
+          ];
+
+          # The driver's bundled "No VidMem Reuse" rules cover Hyprland/KWin/Mutter/wlroots but not niri.
+          etc."nvidia/nvidia-application-profiles-rc.d/50-limit-free-buffer-pool-in-wayland-compositors.json".text = builtins.toJSON {
+            rules = [
+              {
+                pattern = {
+                  feature = "procname";
+                  matches = "niri";
+                };
+                profile = "Limit Free Buffer Pool On Wayland Compositors";
+              }
+            ];
+            profiles = [
+              {
+                name = "Limit Free Buffer Pool On Wayland Compositors";
+                settings = [
+                  {
+                    key = "GLVidHeapReuseRatio";
+                    value = 0;
+                  }
+                ];
+              }
+            ];
+          };
+        };
 
         hardware = {
           graphics = {
@@ -80,11 +111,6 @@
             package = mkDefault config.boot.kernelPackages.nvidiaPackages.latest;
           };
         };
-
-        environment.systemPackages = with pkgs; [
-          zenith-nvidia
-          nvtopPackages.nvidia
-        ];
 
         services.xserver.videoDrivers = ["nvidia"];
       };

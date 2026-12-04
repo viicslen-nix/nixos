@@ -65,3 +65,17 @@ is not the whole story.
 
 Zen needs no GPU flag for WebGPU: `dom.webgpu.enabled = true` (set in the
 zen-browser module) yields a hardware adapter.
+
+## niri's VRAM free-buffer pool
+
+The NVIDIA EGL driver keeps freed buffers in a reuse pool instead of handing
+them back, so a long-running compositor's VRAM only grows
+(NVIDIA/egl-wayland#126). The driver's bundled
+`nvidia-application-profiles-rc` sets `GLVidHeapReuseRatio = 0` ("No VidMem
+Reuse") for Hyprland, cosmic-comp, Xwayland, KWin, Mutter, wlroots and
+Weston, but not for niri (Smithay). On `dostov-dev`, after 3 days of uptime,
+niri was using 318 MiB of VRAM against the ~100 MiB the niri wiki expects, plus
+a cold 3.1 GB anonymous mapping that had been swapped out. The profile file
+here comes from the niri wiki's Nvidia page. It defines its own profile rather
+than naming the bundled one, because whether profile names resolve across rc
+files has not been verified. It takes effect only after niri restarts.
