@@ -173,7 +173,11 @@ in {
         command = lib.getExe' pkgs.inputs.gitura.default "gitura";
         args = ["mcp"];
       };
-      skills.gitura-guided-review = inputs.self.lib.skills.fromInput inputs.gitura "skills/gitura-guided-review";
+      skills = inputs.self.lib.skills.selectFromInput inputs.gitura [
+        "skills/gitura-design-grill"
+        "skills/gitura-guided-review"
+        "skills/gitura-inbox"
+      ];
     };
     t3code = {
       enable = true;
