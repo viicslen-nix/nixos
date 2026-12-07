@@ -318,12 +318,11 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | `virtualisation.containers` | `modules/nixos/programs/podman`, `nixos/modules/virtualisation/podman` |
 | `virtualisation.podman` | `modules/nixos/programs/podman`, `nixos/modules/virtualisation/oci-containers.nix` |
 
-### Containers (14)
+### Containers (13)
 
 | Container | Image | Source |
 | --- | --- | --- |
 | actions-runner | `localhost/actions-runner:mlh` | `modules/nixos/containers/actions-runner` |
-| actions-runner-2 | `localhost/actions-runner:mlh` | `modules/nixos/containers/actions-runner` |
 | buggregator | `ghcr.io/buggregator/server:latest` | `modules/nixos/containers/buggregator` |
 | centrifugo | `centrifugo/centrifugo:latest` | `modules/nixos/containers/centrifugo` |
 | homarr | `ghcr.io/ajnart/homarr:latest` | `modules/nixos/containers/homarr` |
@@ -376,7 +375,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | bun | 1.4.4 | `presets/dev/home.nix` |
 | but | 0.22.3 | `presets/dev/home.nix` |
 | cf | 1.0.0-beta.27 | `presets/dev/home.nix` |
-| claude-desktop | 6.28899.6 | `presets/dev/home.nix` |
+| claude-desktop | 18.35363.2 | `presets/dev/home.nix` |
 | cloudflared | 2026.10.7 | `presets/dev/home.nix` |
 | cmake | 4.4.4 | `presets/dev/home.nix` |
 | composer | 2.10.3 | `presets/dev/home.nix` |
@@ -384,16 +383,15 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | dbeaver-bin | 26.2.3 | `presets/dev/home.nix` |
 | delta | 0.20.1 | `presets/dev/home.nix` |
 | devbox | 0.18.4 | `presets/dev/home.nix` |
-| emacs-configured |  | `presets/dev/home.nix` |
 | gcc | 16.2.0 | `presets/dev/home.nix` |
 | gcc-wrapper | 13.5.0 | `presets/dev/home.nix` |
 | generate-cert |  | `presets/dev/home.nix` |
 | gh-dash | 4.26.2 | `presets/dev/home.nix` |
 | git-carve-submodule |  | `presets/dev/home.nix` |
 | gitbutler | 0.19.9 | `presets/dev/home.nix` |
-| github-copilot-desktop | 1.5.0 | `presets/dev/home.nix` |
+| github-copilot-desktop | 1.6.2 | `presets/dev/home.nix` |
 | github-desktop | 3.6.6 | `presets/dev/home.nix` |
-| gitura | 1.15.1 | `presets/dev/home.nix` |
+| gitura | 1.20.0 | `presets/dev/home.nix` |
 | glab | 1.126.0 | `presets/dev/home.nix` |
 | gnumake | 4.4.1 | `presets/dev/home.nix` |
 | go | 1.26.10 | `presets/dev/home.nix` |
@@ -418,7 +416,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | php-with-extensions | 8.5.12 | `presets/dev/home.nix` |
 | pkg-config-wrapper | 0.29.2 | `presets/dev/home.nix` |
 | postman | 12.20.1 | `presets/dev/home.nix` |
-| pun | 0.4.4 | `presets/dev/home.nix` |
+| pun | 0.4.8 | `presets/dev/home.nix` |
 | python3 | 3.14.8 | `presets/dev/home.nix` |
 | responsively | 1.18.0 | `presets/dev/home.nix` |
 | sublime-merge | 2132 | `presets/dev/home.nix` |
@@ -450,9 +448,10 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | antigravity |  | `presets/ai/home.nix` |
 | pi |  | `presets/ai/home.nix` |
 | brave | 1.98.63 | `hosts/dostov-dev/home.nix` |
+| flectar-mail | 0.1.0-beta.1 | `hosts/dostov-dev/home.nix` |
 | google-chrome | 156.0.8078.79 | `hosts/dostov-dev/home.nix` |
 | 1password | 8.12.42 | `modules/home-manager/functionality/defaults` |
-| betterbird | 153.6.0esr-bb12 | `modules/home-manager/functionality/defaults` |
+| betterbird | 153.8.0esr-bb14 | `modules/home-manager/functionality/defaults` |
 | ghostty | 1.4.1-dev+03bd7e7-nix | `modules/home-manager/functionality/defaults` |
 | nautilus | 50.2.2 | `modules/home-manager/functionality/defaults` |
 | showtime | 50.0 | `modules/home-manager/functionality/defaults` |
@@ -471,13 +470,13 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | zen-beta | 1.24b | `modules/home-manager/programs/zen-browser` |
 | 1password-cli | 2.41.1 | `modules/nixos/programs/one-password` |
 | agent-desktop |  | `flakes/ai/hmModules/ai` |
-| browser-harness | 0.1.15 | `flakes/ai/hmModules/ai` |
+| browser-harness | 0.1.16 | `flakes/ai/hmModules/ai` |
 | browser-harness-profile |  | `flakes/ai/hmModules/ai` |
-| coderabbit | 0.9.7 | `flakes/ai/hmModules/ai` |
+| coderabbit | 0.9.8 | `flakes/ai/hmModules/ai` |
 | jev |  | `flakes/ai/hmModules/ai` |
 | mcp-gateway | 3.5.1 | `flakes/ai/hmModules/ai` |
 | mempalace | 3.12.0 | `flakes/ai/hmModules/ai` |
-| open-code-review | 1.14.6 | `flakes/ai/hmModules/ai` |
+| open-code-review | 1.14.9 | `flakes/ai/hmModules/ai` |
 | openwiki | 0.9.0 | `flakes/ai/hmModules/ai` |
 | agy |  | `flakes/ai/hmModules/ai/proxy.nix` |
 | agy-direct |  | `flakes/ai/hmModules/ai/proxy.nix` |
@@ -489,7 +488,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | opencode-default |  | `flakes/ai/hmModules/opencode/v2.nix` |
 | opencode2 |  | `flakes/ai/hmModules/opencode/v2.nix` |
 | t3 |  | `flakes/ai/hmModules/t3code` |
-| t3code | 0.1.14-nightly.20261201.5550 | `flakes/ai/hmModules/t3code` |
+| t3code | 0.1.15-nightly.20261207.5864 | `flakes/ai/hmModules/t3code` |
 | hunkdiff | 0.20.0 | `flakes/home/modules/hunk` |
 | jujutsu | 0.46.0 | `flakes/home/modules/jujutsu` |
 | lazyjj | 0.6.1 | `flakes/home/modules/jujutsu` |
@@ -531,14 +530,14 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | dummy-xdg-mime-dirs1 |  | `modules/misc/xdg/mime.nix` |
 | dummy-xdg-mime-dirs2 |  | `modules/misc/xdg/mime.nix` |
 | shared-mime-info | 2.5.1 | `modules/misc/xdg/mime.nix` |
-| antigravity-cli | 1.5.21 | `modules/programs/antigravity-cli.nix` |
+| antigravity-cli | 1.5.25 | `modules/programs/antigravity-cli.nix` |
 | atuin | 18.24.4 | `modules/programs/atuin.nix` |
 | bash-interactive | 5.3p20 | `modules/programs/bash.nix` |
 | btop | 1.4.8 | `modules/programs/btop.nix` |
 | carapace | 1.8.1 | `modules/programs/carapace.nix` |
 | vivaldi-custom-ui | 8.4.4241.3 | `modules/programs/chromium.nix` |
-| claude-code | 2.1.333 | `modules/programs/claude-code` |
-| codex | 0.172.0 | `modules/programs/codex` |
+| claude-code | 2.1.337 | `modules/programs/claude-code` |
+| codex | 0.174.0 | `modules/programs/codex` |
 | direnv | 2.38.2 | `modules/programs/direnv.nix` |
 | fish | 4.9.3 | `modules/programs/fish.nix` |
 | hm-session-vars.fish |  | `modules/programs/fish.nix` |
@@ -546,7 +545,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | gh | 2.103.3 | `modules/programs/gh.nix` |
 | ghostty | 1.4.1-dev+03bd7e7-nix | `modules/programs/ghostty.nix` |
 | git | 2.56.0 | `modules/programs/git.nix` |
-| copilot-cli | 1.0.117 | `modules/programs/github-copilot-cli.nix` |
+| copilot-cli | 1.0.121 | `modules/programs/github-copilot-cli.nix` |
 | helix | 25.07.1 | `modules/programs/helix.nix` |
 | herdr | 0.9.5 | `modules/programs/herdr.nix` |
 | hstr | 3.2 | `modules/programs/hstr.nix` |
@@ -556,7 +555,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | nerd-fonts-fira-code | 3.5.0+6.2 | `modules/programs/kitty.nix` |
 | nushell | 0.116.1 | `modules/programs/nushell.nix` |
 | starship | 1.27.0 | `modules/programs/starship.nix` |
-| betterbird | 153.6.0esr-bb12 | `modules/programs/thunderbird.nix` |
+| betterbird | 153.8.0esr-bb14 | `modules/programs/thunderbird.nix` |
 | gpgme | 2.2.0 | `modules/programs/thunderbird.nix` |
 | tmux | 3.8 | `modules/programs/tmux.nix` |
 | tmuxinator | 3.4.2 | `modules/programs/tmuxinator.nix` |

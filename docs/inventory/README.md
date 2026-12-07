@@ -41,7 +41,7 @@ Packages declared in this repo; upstream module defaults are in the per-host fil
 | awscli2 | `presets/dev/home.nix` | H | H | H | H |  | H |
 | bat | `presets/base` | S | S | S | S | S | S |
 | bc | `presets/dev/home.nix` | H | H | H | H |  | H |
-| betterbird | `modules/home-manager/functionality/defaults` |  |  | H |  |  |  |
+| betterbird | `hosts/home-desktop/home.nix`, `modules/home-manager/functionality/defaults` |  |  | H | H |  |  |
 | blacksmith | `presets/dev/home.nix` | H | H | H | H |  | H |
 | bluez | `presets/desktop` |  | S | S | S | S |  |
 | bluez-tools | `presets/desktop` |  | S | S | S | S |  |
@@ -82,11 +82,11 @@ Packages declared in this repo; upstream module defaults are in the per-host fil
 | docker-credential-helpers | `modules/nixos/programs/docker`, `modules/nixos/programs/podman` | S | S | S | S | S | S |
 | drawing | `presets/personal/home.nix` |  | H | H | H |  |  |
 | drawio | `presets/personal/home.nix` |  | H | H | H |  |  |
-| emacs-configured | `presets/dev/home.nix` |  | H | H | H |  |  |
 | eza | `modules/home-manager/programs/sesh` | H | H | H | H | H | H |
 | ferdium | `presets/personal/home.nix` |  | H | H | H |  |  |
 | ffmpeg | `presets/desktop` |  | H | H | H | H |  |
 | file | `presets/desktop` |  | H | H | H | H |  |
+| flectar-mail | `hosts/dostov-dev/home.nix` |  |  | H |  |  |  |
 | freerdp | `hosts/dostov-dev` |  |  | S |  |  |  |
 | fzf | `presets/base` | S | S | S | S | S | S |
 | gcc | `presets/dev/home.nix` | H | H | H | H |  | H |
