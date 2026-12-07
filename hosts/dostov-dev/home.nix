@@ -49,6 +49,7 @@ in {
   home.packages = with pkgs; [
     google-chrome
     brave
+    inputs.packages.flectar-mail.app-image
   ];
 
   modules.functionality.defaults.mailClient = config.modules.programs.thunderbird.finalPackage;
