@@ -136,7 +136,6 @@ in {
       # Editors
       # jetbrains-toolbox
       unstable.code-cursor-fhs
-      pkgs.inputs.emacs.default
 
       # Databases & APIs
       dbeaver-bin

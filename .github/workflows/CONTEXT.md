@@ -25,7 +25,7 @@ from source. That last slice fits Cachix's 5 GB free tier; the rest would not,
 and pushing unfree binaries to a public cache is redistribution their licences
 do not allow. Hence a name allowlist, applied to the dry-run's "will be built"
 list, with a mandatory `-<version>` suffix so personal config derivations
-(`worktrunk-config`, `emacs-configured`, `opencode-default`) stay out.
+(`worktrunk-config`, `opencode-default`) stay out.
 
 Deliberately not allowlisted: `claude-agent-acp` (bundles Anthropic's
 proprietary agent SDK), the CachyOS kernel (lantian's attic serves it when up).

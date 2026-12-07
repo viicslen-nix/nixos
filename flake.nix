@@ -168,12 +168,6 @@
       };
     };
 
-    # Emacs
-    emacs = {
-      url = "path:./flakes/emacs";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.treefmt-nix.follows = "treefmt-nix";
-    };
     packages = {
       url = "path:./flakes/packages";
       inputs = {

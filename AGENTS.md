@@ -140,7 +140,7 @@ already happened. Treat every heavy Nix invocation as dangerous.
   imports by `key`, and the flake-parts wrappers carry none, so without it a
   double import fails with `option … is already declared`.
 - **subflake** — a git submodule flake under `flakes/*` (`lib`, `packages`,
-  `home`, `ai`, `zed`, `nixvim`, `niri`, `hyprland`, `dms`, `emacs`, and
+  `home`, `ai`, `zed`, `nixvim`, `niri`, `hyprland`, `dms`, and
   `android`, the nix-on-droid phone config, which is not a root input).
   Each is a separate upstream repo (`viicslen-nix/*`).
 - **`home` subflake** — `flakes/home`, the shell modules shared with the phone
@@ -347,9 +347,9 @@ already happened. Treat every heavy Nix invocation as dangerous.
   again, set a *non-Mozilla* UA there (no spaces: the builder word-splits
   `$NIX_CURL_FLAGS`), and test both hosts with `curl -A` first. The `tuicr`
   nixpkgs pin was a consequence of the old 403.
-- **The subflakes stay on their own inputs.** Only 4 of the inputs across
-  `flakes/*` are in the index (emacs→`emacs-overlay`, lib→`systems`,
-  niri→`niri-flake`, nixvim→`nixvim`), and adding omniflake to a subflake
+- **The subflakes stay on their own inputs.** Only 3 of the inputs across
+  `flakes/*` are in the index (lib→`systems`, niri→`niri-flake`,
+  nixvim→`nixvim`), and adding omniflake to a subflake
   costs six lock nodes to remove one — a net loss in every case. Don't
   "finish the migration" there.
 - **Every subflake lints itself.** Each has a `treefmt-nix` input and a

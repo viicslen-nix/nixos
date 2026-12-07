@@ -1,6 +1,6 @@
 # Package names (ERE, anchored) whose derivations CI may push to the public
 # Cachix cache. The script requires a `-<digit>` version after the name, which
-# keeps out unversioned config glue (worktrunk-config, emacs-configured, …).
+# keeps out unversioned config glue (worktrunk-config, opencode-default, …).
 # Free software only: the cache is public, so anything unfree or
 # vendor-redistributed must never match here.
 
@@ -31,5 +31,4 @@ gtksourceview
 composer
 
 # Editor plugins
-emacs-[A-Za-z0-9-]+
 vimplugin-[A-Za-z0-9.-]+
