@@ -47,6 +47,8 @@
       # Not `~`: the gateway runs with HOME set to its state dir.
       env_files = ["${config.xdg.configHome}/mcp-gateway/firewall.env"];
       code_mode.enabled = true;
+      # Long-poll tools, e.g. gitura's wait_for_grill_events (up to 300s), outlive the 30s default.
+      server.request_timeout = "320s";
       auth = {
         enabled = true;
         # Not a literal: gateway.yaml is in the world-readable store.
