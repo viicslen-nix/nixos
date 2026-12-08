@@ -54,6 +54,10 @@
           enable = mkEnableOption (mdDoc "tmux session per worktree");
         };
 
+        review = {
+          enable = mkEnableOption (mdDoc "`wt review` alias that opens the worktree in gitura");
+        };
+
         settings = mkOption {
           inherit (tomlFormat) type;
           default = {
@@ -69,8 +73,6 @@
               delete = "wt remove --force -D  {{ args }}";
               workspace = "wt switch --base=@ --create  {{ args }}";
               since-main = "git log --oneline {{ default_branch }}..HEAD";
-              # Detached so callers (T3 scripts, shells) aren't held open by the GUI.
-              review = "setsid -f gitura --local {{ worktree_path }} >/dev/null 2>&1";
               # RAYON_NUM_THREADS caps both the integration scan and the removal workers.
               prune-stale = "RAYON_NUM_THREADS=4 wt step prune --min-age=2h {{ args }}";
               prune = ''
@@ -166,7 +168,11 @@
             # `{% raw %}` survives the alias engine's pass so `wt switch` renders the inner template; each arg after `--` is one literal argv entry.
             aliases.tmux = "wt switch {{ args }} --no-cd --execute=${postSwitchScript} -- '{% raw %}{{ repo }}@{{ branch | sanitize }}{% endraw %}' '{% raw %}{{ worktree_path }}{% endraw %}'";
           };
-          mergedSettings = recursiveUpdate cfg.settings tmuxSettings;
+          reviewSettings = optionalAttrs cfg.review.enable {
+            # Detached so callers (T3 scripts, shells) aren't held open by the GUI.
+            aliases.review = "setsid -f gitura --local {{ worktree_path }} >/dev/null 2>&1";
+          };
+          mergedSettings = foldl' recursiveUpdate cfg.settings [tmuxSettings reviewSettings];
         in
           mkIf (cfg.settings != {}) {
             source = tomlFormat.generate "worktrunk-config" mergedSettings;

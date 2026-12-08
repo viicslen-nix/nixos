@@ -110,7 +110,6 @@ in {
       gh-dash
       act
       unstable.but
-      pkgs.inputs.gitura.default
       pkgs.inputs.tuicr.default
       pkgs.inputs.packages.scripts.git-carve-submodule
 
@@ -145,6 +144,7 @@ in {
 
       # Git
       gitbutler
+      pkgs.inputs.gitura.default
       github-desktop
       sublime-merge
 
@@ -166,6 +166,7 @@ in {
     shellProfile.signingKey = osConfig.age.secrets.git-signing-key.path;
     zed.enable = desktop;
     tinkerwell.enable = desktop;
+    worktrunk.review.enable = desktop;
     # Not ungated: `gitura mcp` launches the GUI app, and the gateway warm-starts every backend.
     ai = lib.mkIf desktop {
       mcps.gitura = {
