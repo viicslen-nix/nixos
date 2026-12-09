@@ -58,25 +58,27 @@ in {
 
   age.secrets = {
     avante-anthropic-api-key.file = ../../secrets/avante/anthropic-api-key.age;
-    stitch-api-key.file = ../../secrets/stitch/api-key.age;
+    bifrost-personal-vk.file = ../../secrets/bifrost/personal-vk.age;
     cliproxyapi-api-key.file = ../../secrets/cliproxyapi/api-key.age;
   };
 
   # Not the gateway's `env_files` — it can't expand the path, sending an empty header.
-  systemd.user.services.mcp-gateway.Service.EnvironmentFile = "%t/agenix/stitch-api-key";
+  systemd.user.services.mcp-gateway.Service.EnvironmentFile = ["%t/agenix/bifrost-personal-vk"];
 
   modules.programs = {
+    aiProfile.remoteMcps.enable = false;
     ai = {
-      integrations.browser-harness = {
-        enable = true;
-        headless.enable = true;
+      integrations = {
+        browser-harness = {
+          enable = true;
+          headless.enable = true;
+        };
+        agent-desktop.enable = mkIf desktop true;
       };
-      integrations.agent-desktop.enable = mkIf desktop true;
-      # Stays here, not in the ai flake: it needs a credential only this host has.
-      # Not `oauth.enabled` — accounts.google.com has no registration_endpoint.
-      mcps.google_stitch = {
-        url = "https://stitch.googleapis.com/mcp";
-        headers."X-Goog-Api-Key" = "\${STITCH_API_KEY}";
+      # The personal accounts of every server the gateway LXC holds; `work` adds its own key.
+      mcps.bifrost_personal = {
+        url = "https://gateway.tailb6b9b6.ts.net/mcp";
+        headers.Authorization = "Bearer \${BIFROST_VK_PERSONAL}";
       };
       proxy.apiKeyFile = config.age.secrets.cliproxyapi-api-key.path;
     };

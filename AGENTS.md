@@ -672,8 +672,9 @@ already happened. Treat every heavy Nix invocation as dangerous.
   `''${VAR}`/`''${VAR:-default}` in `headers` and `env` (nothing else;
   `http_url` is *not* expanded) — and put `VAR=…` in an agenix **dotenv**
   secret fed to the unit:
-  `systemd.user.services.mcp-gateway.Service.EnvironmentFile = "%t/agenix/<name>";`.
-  That is how `google_stitch` gets its `X-Goog-Api-Key`.
+  `systemd.user.services.mcp-gateway.Service.EnvironmentFile = ["%t/agenix/<name>"];`
+  (a list, so presets' files concatenate). That is how `bifrost_work` and
+  `bifrost_personal` get their `Authorization`.
   **Not `integrations.gateway.settings.env_files`**: home-manager's agenix reports
   `age.secrets.<n>.path` as the *literal* `''${XDG_RUNTIME_DIR}/agenix/<n>` for a
   shell to expand, and the gateway's loader expands only `~`, so it skips the
@@ -683,6 +684,16 @@ already happened. Treat every heavy Nix invocation as dangerous.
   ungated, and only `tools/call` comes back 401. systemd's `%t` is
   `XDG_RUNTIME_DIR`, and an `EnvironmentFile` without a `-` prefix makes a
   missing secret fail the unit instead of serving an empty credential.
+- **Remote MCP servers with an account live in Bifrost, not in `mcps`.** The
+  `gateway` LXC (private repo `viicslen-nix/gateway`) holds each upstream's
+  sign-in once per account. Hosts reach it through one backend per account:
+  `bifrost_work` (the `work` preset) and `bifrost_personal` (`personal`), each
+  sending its own Bifrost virtual key. Add such a server in Bifrost and allow
+  it on the keys; adding it to `mcps` brings back per-host sign-ins. The two
+  presets set `aiProfile.remoteMcps.enable = false`, because Bifrost also
+  serves context7, gh_grep and linear. A server whose OAuth rejects Bifrost's
+  redirect domain (Laravel Cloud) still goes in Bifrost, signed in through a
+  localhost redirect (the gateway repo's README).
 - **Private GitHub needs the token on two paths, in two formats.** Flake
   *inputs* are fetched by the **client** from `access-tokens` in
   `/etc/nix/nix.conf`; `pkgs.fetchurl` in a fixed-output derivation reads

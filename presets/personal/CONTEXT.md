@@ -25,7 +25,7 @@ What is left of the personal AI config after the portable half moved to the
 `ai` subflake. The harnesses, the profile and the CLIProxyAPI proxy are the `ai`
 preset's; `home.nix` imports only the `ai` module, for the options it sets, and
 adds what cannot travel: the agenix-backed proxy key (overriding the preset's
-plain-file default), the one MCP backend that needs a credential, and the
+plain-file default), the `bifrost_personal` MCP backend with its key, and the
 browser-harness integration.
 
 Skills, commands, prompts, plugins and the credential-free MCP backends live in
@@ -41,19 +41,23 @@ than replacing it.
 Stitch's MCP endpoint is OAuth-protected like the others, but its authorization
 server is `accounts.google.com`, which has no `registration_endpoint` — it
 needs a `client_id`/`secret` from a Google Cloud OAuth app. So it uses a Stitch
-API key instead (Stitch settings → API key → Create key).
+API key instead (Stitch settings → API key → Create key). It now lives in
+Bifrost as a per-key `X-Goog-Api-Key` header. `secrets/stitch/api-key.age`
+stays as the source of the personal value, which Bifrost has to be given again
+if its database is ever lost.
+
 
 ### Why the key arrives as a systemd `EnvironmentFile`
 
-`age.secrets.stitch-api-key` is a dotenv file (`STITCH_API_KEY=…`) feeding the
-`${…}` in the `google_stitch` backend's header, so the key never lands in the
-world-readable `gateway.yaml` in `/nix/store`.
+`age.secrets.bifrost-personal-vk` is a dotenv file (`BIFROST_VK_PERSONAL=…`)
+feeding the `${…}` in the `bifrost_personal` backend's header, so the key never
+lands in the world-readable `gateway.yaml` in `/nix/store`.
 
 It is fed to the unit as `systemd.user.services.mcp-gateway.Service.EnvironmentFile`,
 **not** as the gateway's own `env_files`. home-manager's agenix reports `.path`
 as the *literal* `${XDG_RUNTIME_DIR}/agenix/<name>` for a shell to expand, and
 the gateway's loader expands only `~`. It would skip the unresolved path, leave
 the variable unset, and — `expand_string` having no default — send an **empty**
-header, which Stitch answers with a 401. systemd expands `%t` to
+header, which Bifrost answers with a 401. systemd expands `%t` to
 `XDG_RUNTIME_DIR` itself, and (with no `-` prefix) refuses to start the unit if
 the file is missing, so a failed read is loud instead of silent.

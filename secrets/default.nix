@@ -15,4 +15,6 @@ in {
   "stitch/api-key.age".publicKeys = [sshKey];
   "cliproxyapi/api-key.age".publicKeys = [sshKey];
   "swiftly/api-key.age".publicKeys = [sshKey];
+  # Dotenv `BIFROST_VK_PERSONAL=…`: the gateway LXC's Bifrost key for the personal accounts (work's is in the work repo).
+  "bifrost/personal-vk.age".publicKeys = [sshKey];
 }
