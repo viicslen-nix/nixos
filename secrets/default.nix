@@ -10,7 +10,6 @@ in {
   # activation (see the base preset).
   "github/nix-token.age".publicKeys = [sshKey];
   "intelephense/licence.age".publicKeys = [sshKey];
-  "avante/anthropic-api-key.age".publicKeys = [sshKey];
   # Dotenv (`STITCH_API_KEY=…`) — mcp-gateway reads it as an `env_files` entry.
   "stitch/api-key.age".publicKeys = [sshKey];
   "cliproxyapi/api-key.age".publicKeys = [sshKey];

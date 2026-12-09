@@ -19,7 +19,6 @@ in {
       # Terminal
       yazi
       asciinema
-      dict
 
       # Phone
       android-tools
@@ -57,7 +56,6 @@ in {
     ];
 
   age.secrets = {
-    avante-anthropic-api-key.file = ../../secrets/avante/anthropic-api-key.age;
     bifrost-personal-vk.file = ../../secrets/bifrost/personal-vk.age;
     cliproxyapi-api-key.file = ../../secrets/cliproxyapi/api-key.age;
   };

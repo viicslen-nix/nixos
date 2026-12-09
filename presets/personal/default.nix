@@ -35,10 +35,6 @@ in {
     systemd.network.wait-online.enable = false;
     boot.initrd.systemd.network.wait-online.enable = false;
 
-    services = {
-      dictd.enable = mkDefault true;
-    };
-
     programs = {
       localsend.enable = mkDefault desktop;
     };

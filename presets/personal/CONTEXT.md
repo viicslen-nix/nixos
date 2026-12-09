@@ -7,7 +7,7 @@ The `personal` preset. This file holds the reasoning behind `default.nix` and
 
 Your own apps, as `home.packages` in `home.nix`: chat, media, notes and
 drawing, the phone tools, and nixvim. Coding tools are in `dev`. `default.nix`
-keeps only what needs the system: qmk, homarr, localsend, `adbusers`, dictd.
+keeps only what needs the system: qmk, homarr, localsend, `adbusers`.
 
 ## Desktop gating
 
