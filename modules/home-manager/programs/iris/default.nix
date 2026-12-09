@@ -13,17 +13,13 @@
 
       tomlFormat = pkgs.formats.toml {};
 
-      # Nushell has no `eval` and `source` needs a parse-time path; don't pipe this in.
-      initFile =
-        pkgs.runCommand "iris-init.nu" {}
-        "${getExe cfg.package} init nu > $out";
+      iris = getExe cfg.package;
 
       atuinEnabled = config.programs.atuin.enable;
 
       defaultSettings = {
         core = {
           version = 1;
-          shell = "nu";
           # Not "last": it restores history mode, where up/down overwrite the command line.
           mode = "spec";
           expand-alias = true;
@@ -82,32 +78,21 @@
       };
 
       config = mkIf cfg.enable {
-        assertions = [
-          {
-            assertion = config.programs.nushell.enable;
-            message = ''
-              modules.programs.iris expects nushell: it configures
-              core.shell = "nu" and sources its hook from nushell's config.
-              Enable modules.programs.nushell, or set
-              modules.programs.iris.settings.core.shell to a shell you use.
-            '';
-          }
-        ];
-
         home.packages = [cfg.package];
 
         xdg.configFile."iris/config.toml".source =
           tomlFormat.generate "iris-config"
           (recursiveUpdate defaultSettings cfg.settings);
 
-        # iris owns ctrl+r for its mode toggle, so atuin must give it up.
-        programs.atuin.flags = mkIf atuinEnabled ["--disable-ctrl-r"];
+        programs = {
+          # iris owns ctrl+r for its mode toggle, so atuin must give it up.
+          atuin.flags = mkIf atuinEnabled ["--disable-ctrl-r"];
 
-        # mkAfter: the hook reads $env.config.hooks, so it has to run after the
-        # integrations that populate them (direnv, atuin) rather than before.
-        programs.nushell.extraConfig = mkAfter ''
-          source ${initFile}
-        '';
+          # mkAfter: the init wraps the shell, so everything else must be set up first
+          bash.initExtra = mkAfter ''eval "$(${iris} init bash)"'';
+          zsh.initContent = mkAfter ''eval "$(${iris} init zsh)"'';
+          fish.interactiveShellInit = mkAfter "eval (${iris} init fish | string collect)";
+        };
       };
     };
 }
