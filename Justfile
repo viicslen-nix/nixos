@@ -285,6 +285,11 @@ commit MESSAGE *ARGS:
   git add .
   git commit -m "{{MESSAGE}}" {{ARGS}}
 
+# Pull the repo, then every submodule's main (git alias `su`)
+pull:
+  git pull
+  git submodule foreach 'git checkout main && git pull'
+
 # Commit and push changes
 push MESSAGE *ARGS:
   git add .

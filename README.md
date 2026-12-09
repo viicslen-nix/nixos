@@ -179,7 +179,7 @@ just inventory            # what this host installs/enables, and which file put 
 | Servers | `tmux-push HOST [NAME]` | Install the portable tmux config on a non-NixOS server over ssh |
 | | `register-runner [RUNNER] [ORG]` | (Re-)register one of this host's GitHub Actions runner containers (1..count) to an org with a fresh token |
 | Maintenance | `gc` / `optimize` / `clean` / `history` | Store and generation housekeeping |
-| Git | `commit MSG` / `push MSG` | Commit, or commit and push |
+| Git | `commit MSG` / `push MSG` / `pull` | Commit, commit and push, or pull the repo and every submodule's `main` |
 
 </details>
 
