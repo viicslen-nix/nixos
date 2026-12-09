@@ -167,7 +167,7 @@ class Overlay(Gtk.Application):
             return False
 
         lines = [
-            f"{a['min']:>3} min  {datetime.datetime.fromtimestamp(a['time']):%H:%M}  bus {a['vehicleId']}"
+            f"{a['min']:>3} min  {datetime.datetime.fromtimestamp(a['time']):%I:%M %p}  bus {a['vehicleId']}"
             for a in arrivals[:3]
         ] or ["no buses predicted"]
         self.eta.set_text("\n".join(lines))
