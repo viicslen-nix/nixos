@@ -388,18 +388,21 @@ already happened. Treat every heavy Nix invocation as dangerous.
   resolve; `just bump-outdated` bumps exactly what `just outdated` flags.
   Remember to commit in the submodule; `git add` any new file first, or the
   flake cannot see it.
-- **`openwiki` carries a generated `package-lock.json`.** The registry tarball
-  ships none, so `by-name/openwiki/package-lock.json` is produced by running
+- **npm-registry packages carry a generated `package-lock.json`.** A registry
+  tarball ships none, so `openwiki` and `laravel-cloud-cli` keep one in their
+  `by-name/` dir, produced by running
   `npm install --package-lock-only --ignore-scripts --legacy-peer-deps` against
   the published `package.json` with `devDependencies` and `scripts` stripped
   (npm errors with `Cannot read properties of null (reading 'edgesOut')` if they
-  stay; since 0.7 `deepagents` pins `langsmith <0.10` against openwiki's own
-  `^0.10.5`, hence the flag, which `npmFlags` repeats). `just bump openwiki`
-  (and so `bump-outdated` / `just update`) runs nix-update `--src-only`, then
-  `openwiki_lock` in `packages.sh` regenerates the lock and `npmDepsHash`; a
-  stale lock makes npm re-resolve offline and die on `ENOTCACHED`. Both it and
-  `postPatch` strip `package.json` with `strip-package-json.js`. better-sqlite3
-  compiles from source here, so budget for that too.
+  stay, or on a pnpm `catalog:` spec; since 0.7 openwiki's `deepagents` pins
+  `langsmith <0.10` against openwiki's own `^0.10.5`, hence the flag, which
+  `npmFlags` repeats). For any package whose dir holds a `package-lock.json`,
+  `just bump` (and so `bump-outdated` / `just update`) runs nix-update
+  `--src-only`, then `npm_lock` in `packages.sh` regenerates the lock and
+  `npmDepsHash`; a stale lock makes npm re-resolve offline and die on
+  `ENOTCACHED`. Both it and `postPatch` strip `package.json` with
+  `builders/strip-package-json.js`. openwiki's better-sqlite3 compiles from
+  source, so budget for that too.
 - **Local packages must interpolate the version into the tag.** Write
   `tag = "v${version}"` (or `"v${finalAttrs.version}"`), never a literal
   `rev = "v3.2.1"` — with a literal rev, nix-update rewrites `version` only, so
