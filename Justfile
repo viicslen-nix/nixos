@@ -205,12 +205,13 @@ secret NAME:
   name={{quote(NAME)}}
   name=${name#secrets/}
   name=${name%.age}
-  file="secrets/$name.age"
+  file="$name.age"
   if ! grep -qF "\"$file\"" secrets/default.nix; then
     echo "error: no rule for $file; add \"$file\".publicKeys = [sshKey]; to secrets/default.nix first" >&2
     exit 1
   fi
-  RULES=secrets/default.nix nix run agenix -- -e "$file" -i "$HOME/.ssh/agenix"
+  # agenix resolves rule paths against the rules file's directory.
+  cd secrets && AGENIX_RULES=default.nix nix run agenix -- -e "$file" -i "$HOME/.ssh/agenix"
 
 ############################################################################
 #

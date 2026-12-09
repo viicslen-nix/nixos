@@ -1,18 +1,18 @@
 let
   sshKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIVQJb4vtkKXIrgE440ywBqMLNKZvbLEbT7G5WEFIvL+";
 in {
-  "secrets/restic/env.age".publicKeys = [sshKey];
-  "secrets/restic/password.age".publicKeys = [sshKey];
-  "secrets/github/runner.age".publicKeys = [sshKey];
+  "restic/env.age".publicKeys = [sshKey];
+  "restic/password.age".publicKeys = [sshKey];
+  "github/runner.age".publicKeys = [sshKey];
   # OpenSSH private key of the 1Password commit-signing key.
-  "secrets/github/signing-key.age".publicKeys = [sshKey];
+  "github/signing-key.age".publicKeys = [sshKey];
   # Just the PAT. Both file formats nix needs are shaped from it at
   # activation (see the base preset).
-  "secrets/github/nix-token.age".publicKeys = [sshKey];
-  "secrets/intelephense/licence.age".publicKeys = [sshKey];
-  "secrets/avante/anthropic-api-key.age".publicKeys = [sshKey];
+  "github/nix-token.age".publicKeys = [sshKey];
+  "intelephense/licence.age".publicKeys = [sshKey];
+  "avante/anthropic-api-key.age".publicKeys = [sshKey];
   # Dotenv (`STITCH_API_KEY=…`) — mcp-gateway reads it as an `env_files` entry.
-  "secrets/stitch/api-key.age".publicKeys = [sshKey];
-  "secrets/cliproxyapi/api-key.age".publicKeys = [sshKey];
-  "secrets/swiftly/api-key.age".publicKeys = [sshKey];
+  "stitch/api-key.age".publicKeys = [sshKey];
+  "cliproxyapi/api-key.age".publicKeys = [sshKey];
+  "swiftly/api-key.age".publicKeys = [sshKey];
 }
