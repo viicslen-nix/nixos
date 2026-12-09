@@ -167,18 +167,42 @@ in {
     zed.enable = desktop;
     tinkerwell.enable = desktop;
     worktrunk.review.enable = desktop;
-    # Not ungated: `gitura mcp` launches the GUI app, and the gateway warm-starts every backend.
-    ai = lib.mkIf desktop {
-      mcps.gitura = {
-        command = lib.getExe' pkgs.inputs.gitura.default "gitura";
-        args = ["mcp"];
-      };
-      skills = inputs.self.lib.skills.selectFromInput inputs.gitura [
-        "skills/gitura-design-grill"
-        "skills/gitura-guided-review"
-        "skills/gitura-inbox"
-      ];
-    };
+    ai = lib.mkMerge [
+      {
+        mcps = {
+          laravel_cloud = {
+            url = "https://cloud.laravel.com/mcp";
+            oauth.enabled = true;
+          };
+          resend = {
+            url = "https://mcp.resend.com/mcp";
+            oauth.enabled = true;
+          };
+          cloudflare = {
+            url = "https://mcp.cloudflare.com/mcp";
+            oauth.enabled = true;
+          };
+        };
+        # Must stay fixed: the gateway caches the client registered for this redirect port.
+        integrations.gateway.settings.backends = {
+          laravel_cloud.oauth.callback_port = 33420;
+          resend.oauth.callback_port = 33421;
+          cloudflare.oauth.callback_port = 33422;
+        };
+      }
+      # Not ungated: `gitura mcp` launches the GUI app, and the gateway warm-starts every backend.
+      (lib.mkIf desktop {
+        mcps.gitura = {
+          command = lib.getExe' pkgs.inputs.gitura.default "gitura";
+          args = ["mcp"];
+        };
+        skills = inputs.self.lib.skills.selectFromInput inputs.gitura [
+          "skills/gitura-design-grill"
+          "skills/gitura-guided-review"
+          "skills/gitura-inbox"
+        ];
+      })
+    ];
     t3code = {
       enable = true;
       serve.enable = true;
