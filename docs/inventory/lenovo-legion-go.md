@@ -419,12 +419,12 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | ghostty | 1.4.1-dev+03bd7e7-nix | `modules/home-manager/functionality/defaults` |
 | nautilus | 50.2.2 | `modules/home-manager/functionality/defaults` |
 | showtime | 50.0 | `modules/home-manager/functionality/defaults` |
-| vivaldi-custom-ui | 8.4.4241.3 | `modules/home-manager/functionality/defaults` |
+| vivaldi-custom-ui | 8.4.4250.3 | `modules/home-manager/functionality/defaults` |
 | vscode | 1.144.0 | `modules/home-manager/functionality/defaults` |
 | eza | 0.23.5 | `modules/home-manager/programs/sesh` |
 | sesh | 2.34.0 | `modules/home-manager/programs/sesh` |
 | sesh-list |  | `modules/home-manager/programs/sesh` |
-| vivaldi-custom-ui | 8.4.4241.3 | `modules/home-manager/programs/vivaldi` |
+| vivaldi-custom-ui | 8.4.4250.3 | `modules/home-manager/programs/vivaldi` |
 | wt-dashboard |  | `modules/home-manager/programs/worktrunk` |
 | 1password-cli | 2.41.1 | `modules/nixos/programs/one-password` |
 | jujutsu | 0.46.0 | `flakes/home/modules/jujutsu` |
@@ -458,7 +458,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | bash-interactive | 5.3p20 | `modules/programs/bash.nix` |
 | btop | 1.4.8 | `modules/programs/btop.nix` |
 | carapace | 1.8.1 | `modules/programs/carapace.nix` |
-| vivaldi-custom-ui | 8.4.4241.3 | `modules/programs/chromium.nix` |
+| vivaldi-custom-ui | 8.4.4250.3 | `modules/programs/chromium.nix` |
 | direnv | 2.38.2 | `modules/programs/direnv.nix` |
 | fish | 4.9.3 | `modules/programs/fish.nix` |
 | hm-session-vars.fish |  | `modules/programs/fish.nix` |

@@ -8,7 +8,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 
 ## System
 
-### Packages (205)
+### Packages (204)
 
 | Package | Version | Source |
 | --- | --- | --- |
@@ -191,7 +191,6 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | tlp | 1.10.2 | `nixos/modules/services/hardware/tlp.nix` |
 | udisks | 2.11.2 | `nixos/modules/services/hardware/udisks2.nix` |
 | upower | 1.91.5 | `nixos/modules/services/hardware/upower.nix` |
-| dictd | 1.13.3 | `nixos/modules/services/misc/dictd.nix` |
 | nixos-icons | 0-unstable-2025-06-28 | `nixos/modules/services/misc/graphical-desktop.nix` |
 | xdg-utils | 1.2.1 | `nixos/modules/services/misc/graphical-desktop.nix` |
 | avahi | 0.8 | `nixos/modules/services/networking/avahi-daemon.nix` |
@@ -283,7 +282,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | `programs.xwayland` | `nixos/modules/programs/wayland/hyprland.nix` |
 | `programs.zsh` | `presets/base` |
 
-### Services (34)
+### Services (33)
 
 | Option | Enabled by |
 | --- | --- |
@@ -291,7 +290,6 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | `services.acpid` | `nixos/modules/hardware/video/nvidia.nix` |
 | `services.avahi` | `presets/desktop` |
 | `services.dbus` | `nixos/modules/system/boot/systemd.nix`, `nixos/modules/services/networking/avahi-daemon.nix` |
-| `services.dictd` | `presets/personal` |
 | `services.displayManager` | `nixos/modules/services/display-managers/greetd.nix` |
 | `services.dnsmasq` | `modules/nixos/containers/traefik` |
 | `services.earlyoom` | `modules/nixos/services/oom` |
@@ -347,7 +345,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 
 ## User `neoscode`
 
-### Packages (204)
+### Packages (203)
 
 | Package | Version | Source |
 | --- | --- | --- |
@@ -387,7 +385,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | gitbutler | 0.19.9 | `presets/dev/home.nix` |
 | github-copilot-desktop | 1.6.2 | `presets/dev/home.nix` |
 | github-desktop | 3.6.6 | `presets/dev/home.nix` |
-| gitura | 1.20.0 | `presets/dev/home.nix` |
+| gitura | 1.21.0 | `presets/dev/home.nix` |
 | glab | 1.126.0 | `presets/dev/home.nix` |
 | gnumake | 4.4.1 | `presets/dev/home.nix` |
 | go | 1.26.10 | `presets/dev/home.nix` |
@@ -396,7 +394,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | insomnia | 13.3.1 | `presets/dev/home.nix` |
 | kubectl | 1.37.2 | `presets/dev/home.nix` |
 | kubernetes-helm | 4.3.1 | `presets/dev/home.nix` |
-| laravel-cloud-cli | 0.7.8 | `presets/dev/home.nix` |
+| laravel-cloud-cli | 0.8.8 | `presets/dev/home.nix` |
 | lazygit | 0.66.2 | `presets/dev/home.nix` |
 | lens-desktop | 2026.10.261408 | `presets/dev/home.nix` |
 | nix-alien | 0.1.0+git_07c41bf | `presets/dev/home.nix` |
@@ -414,7 +412,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | postman | 12.20.1 | `presets/dev/home.nix` |
 | pun | 0.4.8 | `presets/dev/home.nix` |
 | python3 | 3.14.8 | `presets/dev/home.nix` |
-| responsively | 1.18.0 | `presets/dev/home.nix` |
+| responsively | 2.0.0 | `presets/dev/home.nix` |
 | sublime-merge | 2132 | `presets/dev/home.nix` |
 | tuicr | 0.28.0 | `presets/dev/home.nix` |
 | uv | 0.13.5 | `presets/dev/home.nix` |
@@ -424,7 +422,6 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | Vial | 0.7.5 | `presets/personal/home.nix` |
 | android-tools | 37.0.0p1 | `presets/personal/home.nix` |
 | asciinema | 3.2.1 | `presets/personal/home.nix` |
-| dictd | 1.13.3 | `presets/personal/home.nix` |
 | discord | 1.0.168 | `presets/personal/home.nix` |
 | discordo | 0-unstable-2026-08-18 | `presets/personal/home.nix` |
 | drawing | 1.0.2 | `presets/personal/home.nix` |
@@ -443,7 +440,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | ytmdesktop | 2.0.12 | `presets/personal/home.nix` |
 | antigravity |  | `presets/ai/home.nix` |
 | pi |  | `presets/ai/home.nix` |
-| betterbird | 153.8.0esr-bb14 | `hosts/home-desktop/home.nix` |
+| betterbird | 153.9.0esr-bb15 | `hosts/home-desktop/home.nix` |
 | orca-slicer | 2.4.2 | `hosts/home-desktop/home.nix` |
 | platformio | 6.2.0 | `hosts/home-desktop/home.nix` |
 | rpi-imager | 2.0.12 | `hosts/home-desktop/home.nix` |
@@ -451,24 +448,24 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | ghostty | 1.4.1-dev+03bd7e7-nix | `modules/home-manager/functionality/defaults` |
 | nautilus | 50.2.2 | `modules/home-manager/functionality/defaults` |
 | showtime | 50.0 | `modules/home-manager/functionality/defaults` |
-| vivaldi-custom-ui | 8.4.4241.3 | `modules/home-manager/functionality/defaults` |
+| vivaldi-custom-ui | 8.4.4250.3 | `modules/home-manager/functionality/defaults` |
 | vscode | 1.144.0 | `modules/home-manager/functionality/defaults` |
 | krr | 1.31.3 | `modules/home-manager/programs/krr` |
 | eza | 0.23.5 | `modules/home-manager/programs/sesh` |
 | sesh | 2.34.0 | `modules/home-manager/programs/sesh` |
 | sesh-list |  | `modules/home-manager/programs/sesh` |
 | tinkerwell | 4.19.0 | `modules/home-manager/programs/tinkerwell` |
-| vivaldi-custom-ui | 8.4.4241.3 | `modules/home-manager/programs/vivaldi` |
+| vivaldi-custom-ui | 8.4.4250.3 | `modules/home-manager/programs/vivaldi` |
 | wt-dashboard |  | `modules/home-manager/programs/worktrunk` |
 | 1password-cli | 2.41.1 | `modules/nixos/programs/one-password` |
 | agent-desktop |  | `flakes/ai/hmModules/ai` |
 | browser-harness | 0.1.16 | `flakes/ai/hmModules/ai` |
 | browser-harness-profile |  | `flakes/ai/hmModules/ai` |
-| coderabbit | 0.9.8 | `flakes/ai/hmModules/ai` |
+| coderabbit | 0.9.9 | `flakes/ai/hmModules/ai` |
 | jev |  | `flakes/ai/hmModules/ai` |
 | mcp-gateway | 3.5.1 | `flakes/ai/hmModules/ai` |
 | mempalace | 3.12.0 | `flakes/ai/hmModules/ai` |
-| open-code-review | 1.14.9 | `flakes/ai/hmModules/ai` |
+| open-code-review | 1.14.10 | `flakes/ai/hmModules/ai` |
 | openwiki | 0.9.0 | `flakes/ai/hmModules/ai` |
 | agy |  | `flakes/ai/hmModules/ai/proxy.nix` |
 | agy-direct |  | `flakes/ai/hmModules/ai/proxy.nix` |
@@ -480,7 +477,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | opencode-default |  | `flakes/ai/hmModules/opencode/v2.nix` |
 | opencode2 |  | `flakes/ai/hmModules/opencode/v2.nix` |
 | t3 |  | `flakes/ai/hmModules/t3code` |
-| t3code | 0.1.15-nightly.20261207.5864 | `flakes/ai/hmModules/t3code` |
+| t3code | 0.1.16-nightly.20261209.5967 | `flakes/ai/hmModules/t3code` |
 | hunkdiff | 0.20.0 | `flakes/home/modules/hunk` |
 | jujutsu | 0.46.0 | `flakes/home/modules/jujutsu` |
 | lazyjj | 0.6.1 | `flakes/home/modules/jujutsu` |
@@ -520,14 +517,14 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | dummy-xdg-mime-dirs1 |  | `modules/misc/xdg/mime.nix` |
 | dummy-xdg-mime-dirs2 |  | `modules/misc/xdg/mime.nix` |
 | shared-mime-info | 2.5.1 | `modules/misc/xdg/mime.nix` |
-| antigravity-cli | 1.5.25 | `modules/programs/antigravity-cli.nix` |
+| antigravity-cli | 1.5.26 | `modules/programs/antigravity-cli.nix` |
 | atuin | 18.24.4 | `modules/programs/atuin.nix` |
 | bash-interactive | 5.3p20 | `modules/programs/bash.nix` |
 | btop | 1.4.8 | `modules/programs/btop.nix` |
 | carapace | 1.8.1 | `modules/programs/carapace.nix` |
-| vivaldi-custom-ui | 8.4.4241.3 | `modules/programs/chromium.nix` |
-| claude-code | 2.1.337 | `modules/programs/claude-code` |
-| codex | 0.174.0 | `modules/programs/codex` |
+| vivaldi-custom-ui | 8.4.4250.3 | `modules/programs/chromium.nix` |
+| claude-code | 2.1.340 | `modules/programs/claude-code` |
+| codex | 0.175.0 | `modules/programs/codex` |
 | direnv | 2.38.2 | `modules/programs/direnv.nix` |
 | fish | 4.9.3 | `modules/programs/fish.nix` |
 | hm-session-vars.fish |  | `modules/programs/fish.nix` |
@@ -535,7 +532,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | gh | 2.103.3 | `modules/programs/gh.nix` |
 | ghostty | 1.4.1-dev+03bd7e7-nix | `modules/programs/ghostty.nix` |
 | git | 2.56.0 | `modules/programs/git.nix` |
-| copilot-cli | 1.0.121 | `modules/programs/github-copilot-cli.nix` |
+| copilot-cli | 1.0.123 | `modules/programs/github-copilot-cli.nix` |
 | helix | 25.07.1 | `modules/programs/helix.nix` |
 | herdr | 0.9.5 | `modules/programs/herdr.nix` |
 | hstr | 3.2 | `modules/programs/hstr.nix` |
@@ -651,7 +648,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | `services.flameshot` | `presets/personal/home.nix` |
 | `services.tailscale-systray` | `hosts/home-desktop/home.nix` |
 
-### Units (7)
+### Units (6)
 
 | Unit | Scope | Source |
 | --- | --- | --- |
@@ -660,14 +657,13 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | `agent-desktop@` | user | `flakes/ai/hmModules/ai` |
 | `browser-harness-cdp` | user | `flakes/ai/hmModules/ai` |
 | `browser-harness-chrome` | user | `flakes/ai/hmModules/ai` |
-| `mcp-gateway` | user | `flakes/ai/hmModules/ai`, `presets/personal/home.nix` |
 | `t3code` | user | `flakes/ai/hmModules/t3code` |
 
 ## Duplicates
 
 Packages defined in more than one place. Drop the raw entry when a module already installs it.
 
-### Packages (24)
+### Packages (23)
 
 | Package | Defined by |
 | --- | --- |
@@ -678,7 +674,6 @@ Packages defined in more than one place. Drop the raw entry when a module alread
 | btop | presets/base (system)<br>modules/programs/btop.nix (neoscode; upstream) |
 | cava | presets/desktop (neoscode)<br>presets/desktop (system) |
 | curl | presets/base (system)<br>nixos/modules/config/system-path.nix (system; upstream) |
-| dictd | presets/personal/home.nix (neoscode)<br>nixos/modules/services/misc/dictd.nix (system; upstream) |
 | dms-shell | presets/desktop (neoscode)<br>presets/desktop (system) |
 | fzf | presets/base (system)<br>modules/programs/fzf.nix (neoscode; upstream) |
 | ghostty | modules/home-manager/functionality/defaults (neoscode)<br>modules/programs/ghostty.nix (neoscode; upstream) |

@@ -8,7 +8,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 
 ## System
 
-### Packages (114)
+### Packages (113)
 
 | Package | Version | Source |
 | --- | --- | --- |
@@ -114,7 +114,6 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | linux-pam | 1.7.2 | `nixos/modules/security/pam.nix` |
 | polkit | 127 | `nixos/modules/security/polkit.nix` |
 | sudo | 1.9.17p2 | `nixos/modules/security/sudo.nix` |
-| dictd | 1.13.3 | `nixos/modules/services/misc/dictd.nix` |
 | modemmanager | 1.24.2 | `nixos/modules/services/networking/modemmanager.nix` |
 | networkmanager | 1.58.1 | `nixos/modules/services/networking/networkmanager.nix` |
 | wpa_supplicant | 2.12 | `nixos/modules/services/networking/wpa_supplicant.nix` |
@@ -156,12 +155,11 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | `programs.nh` | `presets/base` |
 | `programs.zsh` | `presets/base` |
 
-### Services (10)
+### Services (9)
 
 | Option | Enabled by |
 | --- | --- |
 | `services.dbus` | `nixos/modules/system/boot/systemd.nix` |
-| `services.dictd` | `presets/personal` |
 | `services.dnsmasq` | `modules/nixos/containers/traefik` |
 | `services.envfs` | `presets/base` |
 | `services.fstrim` | `nixos/modules/services/misc/fstrim.nix` |
@@ -194,7 +192,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 
 ## User `neoscode`
 
-### Packages (125)
+### Packages (123)
 
 | Package | Version | Source |
 | --- | --- | --- |
@@ -216,7 +214,6 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | generate-cert |  | `presets/dev/home.nix` |
 | gh-dash | 4.26.2 | `presets/dev/home.nix` |
 | git-carve-submodule |  | `presets/dev/home.nix` |
-| gitura | 1.20.0 | `presets/dev/home.nix` |
 | glab | 1.126.0 | `presets/dev/home.nix` |
 | gnumake | 4.4.1 | `presets/dev/home.nix` |
 | go | 1.26.10 | `presets/dev/home.nix` |
@@ -224,7 +221,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | graphviz | 15.1.1 | `presets/dev/home.nix` |
 | kubectl | 1.37.2 | `presets/dev/home.nix` |
 | kubernetes-helm | 4.3.1 | `presets/dev/home.nix` |
-| laravel-cloud-cli | 0.7.8 | `presets/dev/home.nix` |
+| laravel-cloud-cli | 0.8.8 | `presets/dev/home.nix` |
 | lazygit | 0.66.2 | `presets/dev/home.nix` |
 | nix-alien | 0.1.0+git_07c41bf | `presets/dev/home.nix` |
 | nix-init | 0.3.6 | `presets/dev/home.nix` |
@@ -246,7 +243,6 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | zig | 0.17.0 | `presets/dev/home.nix` |
 | android-tools | 37.0.0p1 | `presets/personal/home.nix` |
 | asciinema | 3.2.1 | `presets/personal/home.nix` |
-| dictd | 1.13.3 | `presets/personal/home.nix` |
 | discordo | 0-unstable-2026-08-18 | `presets/personal/home.nix` |
 | nchat | 5.19.18 | `presets/personal/home.nix` |
 | nixvim |  | `presets/personal/home.nix` |
@@ -259,10 +255,10 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | sesh-list |  | `modules/home-manager/programs/sesh` |
 | wt-dashboard |  | `modules/home-manager/programs/worktrunk` |
 | browser-harness | 0.1.16 | `flakes/ai/hmModules/ai` |
-| coderabbit | 0.9.8 | `flakes/ai/hmModules/ai` |
+| coderabbit | 0.9.9 | `flakes/ai/hmModules/ai` |
 | mcp-gateway | 3.5.1 | `flakes/ai/hmModules/ai` |
 | mempalace | 3.12.0 | `flakes/ai/hmModules/ai` |
-| open-code-review | 1.14.9 | `flakes/ai/hmModules/ai` |
+| open-code-review | 1.14.10 | `flakes/ai/hmModules/ai` |
 | openwiki | 0.9.0 | `flakes/ai/hmModules/ai` |
 | agy |  | `flakes/ai/hmModules/ai/proxy.nix` |
 | agy-direct |  | `flakes/ai/hmModules/ai/proxy.nix` |
@@ -274,7 +270,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | opencode-default |  | `flakes/ai/hmModules/opencode/v2.nix` |
 | opencode2 |  | `flakes/ai/hmModules/opencode/v2.nix` |
 | t3 |  | `flakes/ai/hmModules/t3code` |
-| t3code | 0.1.15-nightly.20261207.5864 | `flakes/ai/hmModules/t3code` |
+| t3code | 0.1.16-nightly.20261209.5967 | `flakes/ai/hmModules/t3code` |
 | hunkdiff | 0.20.0 | `flakes/home/modules/hunk` |
 | jujutsu | 0.46.0 | `flakes/home/modules/jujutsu` |
 | lazyjj | 0.6.1 | `flakes/home/modules/jujutsu` |
@@ -295,20 +291,20 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | dummy-xdg-mime-dirs1 |  | `modules/misc/xdg/mime.nix` |
 | dummy-xdg-mime-dirs2 |  | `modules/misc/xdg/mime.nix` |
 | shared-mime-info | 2.5.1 | `modules/misc/xdg/mime.nix` |
-| antigravity-cli | 1.5.25 | `modules/programs/antigravity-cli.nix` |
+| antigravity-cli | 1.5.26 | `modules/programs/antigravity-cli.nix` |
 | atuin | 18.24.4 | `modules/programs/atuin.nix` |
 | bash-interactive | 5.3p20 | `modules/programs/bash.nix` |
 | btop | 1.4.8 | `modules/programs/btop.nix` |
 | carapace | 1.8.1 | `modules/programs/carapace.nix` |
-| claude-code | 2.1.337 | `modules/programs/claude-code` |
-| codex | 0.174.0 | `modules/programs/codex` |
+| claude-code | 2.1.340 | `modules/programs/claude-code` |
+| codex | 0.175.0 | `modules/programs/codex` |
 | direnv | 2.38.2 | `modules/programs/direnv.nix` |
 | fish | 4.9.3 | `modules/programs/fish.nix` |
 | hm-session-vars.fish |  | `modules/programs/fish.nix` |
 | fzf | 0.74.5 | `modules/programs/fzf.nix` |
 | gh | 2.103.3 | `modules/programs/gh.nix` |
 | git | 2.56.0 | `modules/programs/git.nix` |
-| copilot-cli | 1.0.121 | `modules/programs/github-copilot-cli.nix` |
+| copilot-cli | 1.0.123 | `modules/programs/github-copilot-cli.nix` |
 | helix | 25.07.1 | `modules/programs/helix.nix` |
 | herdr | 0.9.5 | `modules/programs/herdr.nix` |
 | hstr | 3.2 | `modules/programs/hstr.nix` |
@@ -396,27 +392,25 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | `programs.zoxide` | `flakes/home/modules/profile` |
 | `programs.zsh` | `flakes/home/modules/zsh` |
 
-### Units (4)
+### Units (3)
 
 | Unit | Scope | Source |
 | --- | --- | --- |
 | `browser-harness-cdp` | user | `flakes/ai/hmModules/ai` |
 | `browser-harness-chrome` | user | `flakes/ai/hmModules/ai` |
-| `mcp-gateway` | user | `flakes/ai/hmModules/ai`, `presets/personal/home.nix` |
 | `t3code` | user | `flakes/ai/hmModules/t3code` |
 
 ## Duplicates
 
 Packages defined in more than one place. Drop the raw entry when a module already installs it.
 
-### Packages (11)
+### Packages (10)
 
 | Package | Defined by |
 | --- | --- |
 | awscli2 | presets/dev/home.nix (neoscode)<br>home.nix (neoscode; upstream) |
 | btop | presets/base (system)<br>modules/programs/btop.nix (neoscode; upstream) |
 | curl | presets/base (system)<br>nixos/modules/config/system-path.nix (system; upstream) |
-| dictd | presets/personal/home.nix (neoscode)<br>nixos/modules/services/misc/dictd.nix (system; upstream) |
 | fzf | presets/base (system)<br>modules/programs/fzf.nix (neoscode; upstream) |
 | git | presets/base (system)<br>modules/programs/git.nix (neoscode; upstream) |
 | glibc | presets/base (system)<br>nixos/modules/config/system-path.nix (system; upstream) |

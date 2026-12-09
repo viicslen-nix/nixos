@@ -14,7 +14,7 @@ What each host installs and enables. Per host, with every source file: [agents](
 | `desktop` |  | ✓ | ✓ | ✓ | ✓ |  |
 | `dev` | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | `homelab` | ✓ | ✓ | ✓ | ✓ |  | ✓ |
-| `personal` |  | ✓ | ✓ | ✓ |  | ✓ |
+| `personal` | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | `work` | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 
 ## Packages
@@ -30,12 +30,12 @@ Packages declared in this repo; upstream module defaults are in the per-host fil
 | adwaita-fonts | `presets/desktop` |  | S | S | S |  |  |
 | adwaita-icon-theme | `presets/desktop` |  | S | S | S |  |  |
 | adwaita-qt | `presets/desktop` |  | S | S | S |  |  |
-| agent-desktop | `flakes/ai/hmModules/ai` |  | H | H | H |  |  |
+| agent-desktop | `flakes/ai/hmModules/ai` | H | H | H | H |  |  |
 | agy | `flakes/ai/hmModules/ai/proxy.nix` | H | H | H | H |  | H |
 | agy-direct | `flakes/ai/hmModules/ai/proxy.nix` | H | H | H | H |  | H |
-| android-tools | `presets/personal/home.nix` |  | H | H | H |  | H |
+| android-tools | `presets/personal/home.nix` | H | H | H | H |  | H |
 | antigravity | `presets/ai/home.nix` | H | H | H | H |  | H |
-| asciinema | `presets/personal/home.nix` |  | H | H | H |  | H |
+| asciinema | `presets/personal/home.nix` | H | H | H | H |  | H |
 | asusctl | `modules/nixos/hardware/asus` |  | S |  |  |  |  |
 | atlas | `presets/dev/home.nix` | H | H | H | H |  | H |
 | awscli2 | `presets/dev/home.nix` | H | H | H | H |  | H |
@@ -47,7 +47,7 @@ Packages declared in this repo; upstream module defaults are in the per-host fil
 | bluez-tools | `presets/desktop` |  | S | S | S | S |  |
 | bottles | `modules/nixos/functionality/gaming` |  | S |  | S |  |  |
 | brave | `hosts/dostov-dev/home.nix` |  |  | H |  |  |  |
-| browser-harness | `flakes/ai/hmModules/ai` |  | H | H | H |  | H |
+| browser-harness | `flakes/ai/hmModules/ai` | H | H | H | H |  | H |
 | browser-harness-profile | `flakes/ai/hmModules/ai` |  | H | H | H |  |  |
 | btop | `presets/base` | S | S | S | S | S | S |
 | bun | `presets/dev/home.nix` | H | H | H | H |  | H |
@@ -72,9 +72,8 @@ Packages declared in this repo; upstream module defaults are in the per-host fil
 | delta | `presets/dev/home.nix` | H | H | H | H |  | H |
 | dev-shell | `presets/base` | S | S | S | S | S | S |
 | devbox | `presets/dev/home.nix` | H | H | H | H |  | H |
-| dictd | `presets/personal/home.nix` |  | H | H | H |  | H |
 | discord | `presets/personal/home.nix` |  | H | H | H |  |  |
-| discordo | `presets/personal/home.nix` |  | H | H | H |  | H |
+| discordo | `presets/personal/home.nix` | H | H | H | H |  | H |
 | dive | `modules/nixos/programs/podman` |  |  | S | S |  |  |
 | dms-shell | `presets/desktop` |  | H S | H S | H S | H S |  |
 | docker-buildx | `modules/nixos/programs/docker` | S | S |  |  | S | S |
@@ -99,7 +98,7 @@ Packages declared in this repo; upstream module defaults are in the per-host fil
 | gitbutler | `presets/dev/home.nix` |  | H | H | H |  |  |
 | github-copilot-desktop | `presets/dev/home.nix` |  | H | H | H |  |  |
 | github-desktop | `presets/dev/home.nix` |  | H | H | H |  |  |
-| gitura | `presets/dev/home.nix` | H | H | H | H |  | H |
+| gitura | `presets/dev/home.nix` |  | H | H | H |  |  |
 | glab | `presets/dev/home.nix` | H | H | H | H |  | H |
 | glib | `presets/base`, `presets/desktop` | S | H S | H S | H S | H S | S |
 | glibc | `presets/base` | S | S | S | S | S | S |
@@ -157,7 +156,7 @@ Packages declared in this repo; upstream module defaults are in the per-host fil
 | mkcert | `modules/nixos/programs/mkcert` | S | S | S | S |  | S |
 | mkcert-dev | `modules/nixos/programs/mkcert` | S | S | S | S |  | S |
 | nautilus | `modules/home-manager/functionality/defaults` |  | H | H | H | H |  |
-| nchat | `presets/personal/home.nix` |  | H | H | H |  | H |
+| nchat | `presets/personal/home.nix` | H | H | H | H |  | H |
 | networkmanager | `presets/desktop` |  | H S | H S | H S | H S |  |
 | nil | `presets/base` | S | S | S | S | S | S |
 | niri | `presets/desktop` |  | S | S | S |  |  |
@@ -166,7 +165,7 @@ Packages declared in this repo; upstream module defaults are in the per-host fil
 | nix-init | `presets/dev/home.nix` | H | H | H | H |  | H |
 | nixd | `presets/base` | S | S | S | S | S | S |
 | nixos-upgrade | `presets/base` | S | S | S | S | S | S |
-| nixvim | `presets/personal/home.nix` |  | H | H | H |  | H |
+| nixvim | `presets/personal/home.nix` | H | H | H | H |  | H |
 | node-gyp | `presets/dev/home.nix` | H | H | H | H |  | H |
 | nodejs | `presets/dev/home.nix` | H | H | H | H |  | H |
 | nss | `modules/nixos/programs/mkcert` | S | S | S | S |  | S |
@@ -244,7 +243,7 @@ Packages declared in this repo; upstream module defaults are in the per-host fil
 | wt-dashboard | `modules/home-manager/programs/worktrunk` | H | H | H | H | H | H |
 | wvkbd | `hosts/lenovo-legion-go` |  |  |  |  | S |  |
 | xdg-utils | `presets/desktop` |  | S | S | S |  |  |
-| yazi | `presets/personal/home.nix` |  | H | H | H |  | H |
+| yazi | `presets/personal/home.nix` | H | H | H | H |  | H |
 | ytmdesktop | `presets/personal/home.nix` |  | H | H | H |  |  |
 | zed | `flakes/zed/hmModules` |  | H | H | H |  |  |
 | zen-beta | `modules/home-manager/programs/zen-browser` |  |  | H |  |  |  |
@@ -285,8 +284,8 @@ Packages declared in this repo; upstream module defaults are in the per-host fil
 | `modules.hardware.razer` | `modules/nixos/hardware/razer` |  | S | S | S |  |  |
 | `modules.presets.desktop` | `presets/desktop` |  | S | S | S | S |  |
 | `modules.programs.ai` | `flakes/ai/hmModules/profile.nix` | H | H | H | H |  | H |
-| `modules.programs.ai.integrations.agent-desktop` | `presets/personal/home.nix` |  | H | H | H |  |  |
-| `modules.programs.ai.integrations.browser-harness` | `presets/personal/home.nix` |  | H | H | H |  | H |
+| `modules.programs.ai.integrations.agent-desktop` | `hosts/agents/home.nix`, `presets/personal/home.nix` | H | H | H | H |  |  |
+| `modules.programs.ai.integrations.browser-harness` | `presets/personal/home.nix` | H | H | H | H |  | H |
 | `modules.programs.ai.integrations.coderabbit` | `flakes/ai/hmModules/profile.nix` | H | H | H | H |  | H |
 | `modules.programs.ai.integrations.gateway` | `flakes/ai/hmModules/profile.nix` | H | H | H | H |  | H |
 | `modules.programs.ai.integrations.jev` |  |  | H | H | H |  |  |
@@ -409,7 +408,6 @@ Only those enabled from this repo.
 | `services.asusd` | `modules/nixos/hardware/asus` |  | S |  |  |  |  |
 | `services.avahi` | `presets/desktop` |  | S | S | S | S |  |
 | `services.desktopManager.plasma6` | `hosts/lenovo-legion-go` |  |  |  |  | S |  |
-| `services.dictd` | `presets/personal` |  | S | S | S |  | S |
 | `services.dnsmasq` | `modules/nixos/containers/traefik` | S | S | S | S |  | S |
 | `services.earlyoom` | `modules/nixos/services/oom` |  | S | S | S |  |  |
 | `services.envfs` | `presets/base` | S | S | S | S | S | S |
@@ -444,7 +442,6 @@ Only those enabled from this repo.
 | Container | Image | agents | asus-zephyrus-gu603 | dostov-dev | home-desktop | lenovo-legion-go | wsl |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `actions-runner` | `localhost/actions-runner:mlh` |  |  | ✓ |  |  |  |
-| `actions-runner-2` | `localhost/actions-runner:mlh` |  |  | ✓ |  |  |  |
 | `buggregator` | `ghcr.io/buggregator/server:latest` | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | `centrifugo` | `centrifugo/centrifugo:latest` | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | `homarr` | `ghcr.io/ajnart/homarr:latest` |  | ✓ | ✓ | ✓ |  |  |
@@ -465,14 +462,13 @@ systemd units defined in this repo.
 | Unit | Source | agents | asus-zephyrus-gu603 | dostov-dev | home-desktop | lenovo-legion-go | wsl |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `actions-runner-image (system)` | `modules/nixos/containers/actions-runner` |  |  | S |  |  |  |
-| `agent-desktop@ (user)` | `flakes/ai/hmModules/ai` |  | H | H | H |  |  |
+| `agent-desktop@ (user)` | `flakes/ai/hmModules/ai` | H | H | H | H |  |  |
 | `autostart-1password (user)` | `modules/home-manager/functionality/autostart` |  | H | H | H | H |  |
-| `browser-harness-cdp (user)` | `flakes/ai/hmModules/ai` |  | H | H | H |  | H |
-| `browser-harness-chrome (user)` | `flakes/ai/hmModules/ai` |  | H | H | H |  | H |
+| `browser-harness-cdp (user)` | `flakes/ai/hmModules/ai` | H | H | H | H |  | H |
+| `browser-harness-chrome (user)` | `flakes/ai/hmModules/ai` | H | H | H | H |  | H |
 | `dms (user)` | `presets/desktop` |  | H | H | H | H |  |
 | `init-container-network (system)` | `modules/nixos/containers` | S | S | S | S | S | S |
 | `macos-vm-image (system)` | `modules/nixos/features/macos-vm` |  |  | S |  |  |  |
-| `mcp-gateway (user)` | `flakes/ai/hmModules/ai`, `presets/personal/home.nix` | H | H | H | H |  | H |
 | `miami-bus-notify (system)` | `modules/nixos/features/miami-bus-tracker` |  |  | S |  |  |  |
 | `miami-bus-overlay (user)` | `modules/nixos/features/miami-bus-tracker` |  |  | S |  |  |  |
 | `mkcert-generate-certs (system)` | `modules/nixos/programs/mkcert` | S | S | S | S |  | S |
