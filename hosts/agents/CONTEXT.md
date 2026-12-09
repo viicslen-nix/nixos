@@ -1,7 +1,7 @@
 # CONTEXT
 
 `agents` is a headless Proxmox LXC for running AI agents, driven from T3 Code
-on the workstations. It is a real NixOS host (`base` + `dev` + `work`) and
+on the workstations. It is a real NixOS host (`base` + `dev` + `work` + `personal`) and
 replaced `openclaw`, a Debian container that got a standalone home-manager
 profile pushed to it from a workstation.
 
@@ -17,7 +17,7 @@ submodules, so every `path:./flakes/*` input comes up empty. The private
 `work`/`homelab` inputs are fetched with base's agenix GitHub token, so the
 box only updates once it can decrypt secrets.
 
-The box evaluates `base + dev + work` itself, which is why it gets more memory
+The box evaluates `base + dev + work + personal` itself, which is why it gets more memory
 than its idle load needs.
 
 ## First boot
@@ -36,6 +36,15 @@ tailscaled, `nesting`/`keyctl` for Docker, and `fuse` for envfs.
 envfs also sets its own fd limit to 1048576, above an unprivileged
 container's hard limit, so the container config needs
 `lxc.prlimit.nofile: 1048576` or `/bin` and `/usr/bin` never mount.
+
+## agent-desktop without a GPU
+
+`personal` turns agent-desktop on only for desktop hosts, so `home.nix`
+enables it here by hand. The container has no `/dev/dri` and no Mesa driver;
+a headless sway still runs because wlroots falls back to its software
+(pixman) renderer after logging `drmGetDevices2 failed`, which is harmless.
+Watching one means tunnelling its loopback wayvnc port (5960 and up) over SSH
+to a workstation's VNC viewer.
 
 ## Hand-made state
 
