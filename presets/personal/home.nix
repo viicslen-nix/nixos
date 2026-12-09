@@ -22,10 +22,6 @@ in {
 
       # Phone
       android-tools
-
-      # Chat
-      nchat
-      discordo
     ]
     # GUI apps only on graphical hosts (excluded on WSL/headless).
     ++ lib.optionals desktop [

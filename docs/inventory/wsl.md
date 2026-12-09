@@ -192,7 +192,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 
 ## User `neoscode`
 
-### Packages (123)
+### Packages (121)
 
 | Package | Version | Source |
 | --- | --- | --- |
@@ -243,8 +243,6 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | zig | 0.17.0 | `presets/dev/home.nix` |
 | android-tools | 37.0.0p1 | `presets/personal/home.nix` |
 | asciinema | 3.2.1 | `presets/personal/home.nix` |
-| discordo | 0-unstable-2026-08-18 | `presets/personal/home.nix` |
-| nchat | 5.19.18 | `presets/personal/home.nix` |
 | nixvim |  | `presets/personal/home.nix` |
 | yazi | 26.9.1 | `presets/personal/home.nix` |
 | antigravity |  | `presets/ai/home.nix` |

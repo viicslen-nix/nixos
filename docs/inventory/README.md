@@ -73,7 +73,6 @@ Packages declared in this repo; upstream module defaults are in the per-host fil
 | dev-shell | `presets/base` | S | S | S | S | S | S |
 | devbox | `presets/dev/home.nix` | H | H | H | H |  | H |
 | discord | `presets/personal/home.nix` |  | H | H | H |  |  |
-| discordo | `presets/personal/home.nix` | H | H | H | H |  | H |
 | dive | `modules/nixos/programs/podman` |  |  | S | S |  |  |
 | dms-shell | `presets/desktop` |  | H S | H S | H S | H S |  |
 | docker-buildx | `modules/nixos/programs/docker` | S | S |  |  | S | S |
@@ -156,7 +155,6 @@ Packages declared in this repo; upstream module defaults are in the per-host fil
 | mkcert | `modules/nixos/programs/mkcert` | S | S | S | S |  | S |
 | mkcert-dev | `modules/nixos/programs/mkcert` | S | S | S | S |  | S |
 | nautilus | `modules/home-manager/functionality/defaults` |  | H | H | H | H |  |
-| nchat | `presets/personal/home.nix` | H | H | H | H |  | H |
 | networkmanager | `presets/desktop` |  | H S | H S | H S | H S |  |
 | nil | `presets/base` | S | S | S | S | S | S |
 | niri | `presets/desktop` |  | S | S | S |  |  |

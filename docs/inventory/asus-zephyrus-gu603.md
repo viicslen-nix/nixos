@@ -355,7 +355,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 
 ## User `neoscode`
 
-### Packages (199)
+### Packages (197)
 
 | Package | Version | Source |
 | --- | --- | --- |
@@ -433,14 +433,12 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | android-tools | 37.0.0p1 | `presets/personal/home.nix` |
 | asciinema | 3.2.1 | `presets/personal/home.nix` |
 | discord | 1.0.168 | `presets/personal/home.nix` |
-| discordo | 0-unstable-2026-08-18 | `presets/personal/home.nix` |
 | drawing | 1.0.2 | `presets/personal/home.nix` |
 | drawio | 32.6.1 | `presets/personal/home.nix` |
 | ferdium | 7.2.3 | `presets/personal/home.nix` |
 | kooha | 2.3.1 | `presets/personal/home.nix` |
 | legcord | 1.3.1 | `presets/personal/home.nix` |
 | luakit | 2.4.0 | `presets/personal/home.nix` |
-| nchat | 5.19.18 | `presets/personal/home.nix` |
 | nixvim |  | `presets/personal/home.nix` |
 | obsidian | 1.14.5 | `presets/personal/home.nix` |
 | onlyoffice-desktopeditors | 9.4.0 | `presets/personal/home.nix` |
