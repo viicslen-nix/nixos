@@ -1061,11 +1061,11 @@
     "homelab": {
       "flake": false,
       "locked": {
-        "lastModified": 1796837194,
-        "narHash": "sha256-7VpTs/8BuDgipwlEV+R0+NGmmRTbiMLERT02ofoSV5U=",
+        "lastModified": 1796838151,
+        "narHash": "sha256-Am06/0vSEGdFqJtTgxxDggBUnn7niiYJOhWaS7P4OWU=",
         "owner": "viicslen-nix",
         "repo": "homelab",
-        "rev": "4a1f6fe1b0745b666cb042bf12e6553688099c0e",
+        "rev": "869323cfe971799efff3f7b102d7beac5b20fcc2",
         "type": "github"
       },
       "original": {
@@ -3141,11 +3141,11 @@
     "work": {
       "flake": false,
       "locked": {
-        "lastModified": 1795015792,
-        "narHash": "sha256-U0bTWwtMv4O0oy8J8aQRvfWdEPmi6KXlOsQi+jS0t4o=",
+        "lastModified": 1796838146,
+        "narHash": "sha256-Vzfa1zKcx2A92ZTyXYmbB8sAeRC5Wpfymz5ID3xGFhA=",
         "owner": "viicslen-nix",
         "repo": "work",
-        "rev": "c421fde6f409e0a348b6fd1138ba91713a6ce261",
+        "rev": "2d45438f430c976f73ace376a491593c5a751e80",
         "type": "github"
       },
       "original": {
