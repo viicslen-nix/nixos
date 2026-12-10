@@ -256,7 +256,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | coderabbit | 0.9.9 | `flakes/ai/hmModules/ai` |
 | mcp-gateway | 3.5.1 | `flakes/ai/hmModules/ai` |
 | mempalace | 3.12.0 | `flakes/ai/hmModules/ai` |
-| open-code-review | 1.14.10 | `flakes/ai/hmModules/ai` |
+| open-code-review | 1.14.11 | `flakes/ai/hmModules/ai` |
 | openwiki | 0.9.0 | `flakes/ai/hmModules/ai` |
 | agy |  | `flakes/ai/hmModules/ai/proxy.nix` |
 | agy-direct |  | `flakes/ai/hmModules/ai/proxy.nix` |
@@ -268,7 +268,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | opencode-default |  | `flakes/ai/hmModules/opencode/v2.nix` |
 | opencode2 |  | `flakes/ai/hmModules/opencode/v2.nix` |
 | t3 |  | `flakes/ai/hmModules/t3code` |
-| t3code | 0.1.16-nightly.20261209.5967 | `flakes/ai/hmModules/t3code` |
+| t3code | 0.1.16-nightly.20261210.6017 | `flakes/ai/hmModules/t3code` |
 | hunkdiff | 0.20.0 | `flakes/home/modules/hunk` |
 | jujutsu | 0.46.0 | `flakes/home/modules/jujutsu` |
 | lazyjj | 0.6.1 | `flakes/home/modules/jujutsu` |
@@ -289,12 +289,12 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | dummy-xdg-mime-dirs1 |  | `modules/misc/xdg/mime.nix` |
 | dummy-xdg-mime-dirs2 |  | `modules/misc/xdg/mime.nix` |
 | shared-mime-info | 2.5.1 | `modules/misc/xdg/mime.nix` |
-| antigravity-cli | 1.5.26 | `modules/programs/antigravity-cli.nix` |
+| antigravity-cli | 1.5.27 | `modules/programs/antigravity-cli.nix` |
 | atuin | 18.24.4 | `modules/programs/atuin.nix` |
 | bash-interactive | 5.3p20 | `modules/programs/bash.nix` |
 | btop | 1.4.8 | `modules/programs/btop.nix` |
 | carapace | 1.8.1 | `modules/programs/carapace.nix` |
-| claude-code | 2.1.340 | `modules/programs/claude-code` |
+| claude-code | 2.1.341 | `modules/programs/claude-code` |
 | codex | 0.175.0 | `modules/programs/codex` |
 | direnv | 2.38.2 | `modules/programs/direnv.nix` |
 | fish | 4.9.3 | `modules/programs/fish.nix` |
@@ -302,7 +302,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | fzf | 0.74.5 | `modules/programs/fzf.nix` |
 | gh | 2.103.3 | `modules/programs/gh.nix` |
 | git | 2.56.0 | `modules/programs/git.nix` |
-| copilot-cli | 1.0.123 | `modules/programs/github-copilot-cli.nix` |
+| copilot-cli | 1.0.124 | `modules/programs/github-copilot-cli.nix` |
 | helix | 25.07.1 | `modules/programs/helix.nix` |
 | herdr | 0.9.5 | `modules/programs/herdr.nix` |
 | hstr | 3.2 | `modules/programs/hstr.nix` |
