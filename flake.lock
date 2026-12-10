@@ -1061,11 +1061,11 @@
     "homelab": {
       "flake": false,
       "locked": {
-        "lastModified": 1796851957,
-        "narHash": "sha256-7+oOfh7xOes/qzYlFAFuxd8gmVqKGyYum+lVa71/KoE=",
+        "lastModified": 1796916233,
+        "narHash": "sha256-0Yfo/KQcul8XO1DmQNIKnzdEButwLeMUIi3XgY2iKP4=",
         "owner": "viicslen-nix",
         "repo": "homelab",
-        "rev": "4dfa6ba05b3183a70b86f39124ed94c6061f9b9a",
+        "rev": "d95e4ab1f610532690113e680c4a36793aaf4dc1",
         "type": "github"
       },
       "original": {
