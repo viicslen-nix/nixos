@@ -98,6 +98,7 @@ Packages declared in this repo; upstream module defaults are in the per-host fil
 | github-copilot-desktop | `presets/dev/home.nix` |  | H | H | H |  |  |
 | github-desktop | `presets/dev/home.nix` |  | H | H | H |  |  |
 | gitura | `presets/dev/home.nix` |  | H | H | H |  |  |
+| gitura-bridge | `presets/dev/home.nix` | H |  |  |  |  | H |
 | glab | `presets/dev/home.nix` | H | H | H | H |  | H |
 | glib | `presets/base`, `presets/desktop` | S | H S | H S | H S | H S | S |
 | glibc | `presets/base` | S | S | S | S | S | S |

@@ -192,7 +192,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 
 ## User `neoscode`
 
-### Packages (121)
+### Packages (122)
 
 | Package | Version | Source |
 | --- | --- | --- |
@@ -214,6 +214,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | generate-cert |  | `presets/dev/home.nix` |
 | gh-dash | 4.26.2 | `presets/dev/home.nix` |
 | git-carve-submodule |  | `presets/dev/home.nix` |
+| gitura-bridge | 2.2.0 | `presets/dev/home.nix` |
 | glab | 1.126.0 | `presets/dev/home.nix` |
 | gnumake | 4.4.1 | `presets/dev/home.nix` |
 | go | 1.26.10 | `presets/dev/home.nix` |
