@@ -20,6 +20,11 @@ box only updates once it can decrypt secrets.
 The box evaluates `base + dev + work + personal` itself, which is why it gets more memory
 than its idle load needs.
 
+It also builds what no cache has, the patched `t3code.nightly` above all. With
+the default `max-jobs = 4` that vite build shared the container's 8G with
+other builds, and the kernel OOM-killed it (`exit code 137`, 2026-12-10). The
+host keeps `max-jobs = 1`; the nightly `autoUpgrade` would hit the same wall.
+
 ## First boot
 
 The container is created from this host's own image. The stock tarball's xz

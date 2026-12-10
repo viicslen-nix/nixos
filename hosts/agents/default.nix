@@ -34,6 +34,9 @@ in {
   # The T3 Code server is a user unit; it must run with nobody logged in.
   users.users.neoscode.linger = true;
 
+  # One build at a time: t3code's vite build alone nearly fills the container's 8G.
+  nix.settings.max-jobs = 1;
+
   programs.nh.flake = flake;
   environment.sessionVariables.NH_FLAKE = flake;
 
