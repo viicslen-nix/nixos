@@ -168,11 +168,11 @@ in {
     tinkerwell.enable = desktop;
     worktrunk.review.enable = desktop;
     ai = lib.mkMerge [
-      # Not ungated: `gitura mcp` launches the GUI app, and the gateway warm-starts every backend.
+      # Not ungated: the bridge keeps its sign-in in a Secret Service keyring, which headless hosts lack.
       (lib.mkIf desktop {
         mcps.gitura = {
           command = lib.getExe' pkgs.inputs.gitura.default "gitura";
-          args = ["mcp"];
+          args = ["mcp" "--server" "https://gitura.neoscode.com"];
         };
         skills = inputs.self.lib.skills.selectFromInput inputs.gitura [
           "skills/gitura-design-grill"
