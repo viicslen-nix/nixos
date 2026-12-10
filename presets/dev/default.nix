@@ -49,6 +49,11 @@
         "phpmyadmin.local" = "127.0.0.1";
       };
 
+      programs.mkcert.domains = [
+        "mylisterhub.test"
+        "*.mylisterhub.test"
+      ];
+
       # Both engines are imported; each enables itself from `backend` and reads
       # these shared knobs. Hosts add the hardware-specific bits (nvidiaSupport,
       # storageDriver). WSL force-disables the daemon itself.

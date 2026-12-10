@@ -187,8 +187,6 @@ with lib; {
       mkcert.domains = [
         "erpnext.test"
         "selldiam.test"
-        "mylisterhub.test"
-        "*.mylisterhub.test"
       ];
     };
   };
