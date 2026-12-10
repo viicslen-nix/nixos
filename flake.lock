@@ -998,13 +998,13 @@
       "locked": {
         "lastModified": 1796930314,
         "narHash": "sha256-m4Mw/Jfp4teF/YfvFTIsT49oLXcyl4+apfxnJNcqzS4=",
-        "owner": "viicslen",
+        "owner": "gitura-app",
         "repo": "gitura",
         "rev": "07a5e3ed33a7a267b74a5b032084f77d2060c6ce",
         "type": "github"
       },
       "original": {
-        "owner": "viicslen",
+        "owner": "gitura-app",
         "repo": "gitura",
         "type": "github"
       }

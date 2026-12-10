@@ -184,7 +184,7 @@
 
     # Community packages
     gitura = {
-      url = "github:viicslen/gitura";
+      url = "github:gitura-app/gitura";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # Leave ghostty on its own nixpkgs — following ours makes every build a from-source zig build.
