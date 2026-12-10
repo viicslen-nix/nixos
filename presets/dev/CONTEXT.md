@@ -83,8 +83,8 @@ in the gateway's environment, whose `PATH` includes the user profile.
 
 The gateway does not forward `WAYLAND_DISPLAY` and does not journal backend
 stderr, so the bridge can neither open a browser nor show its link. Sign each
-host in once from a terminal; until then the gateway's warm start waits out
-the bridge's five-minute sign-in and the backend stays down:
+host in once from a terminal; until then the gateway restarts the backend
+about every 40 s, and the next restart after the sign-in comes up on its own:
 
 - desktop hosts: `gitura mcp login --server https://gitura.neoscode.com`
   (kept in gnome-keyring, which the gateway reaches through the forwarded
@@ -95,10 +95,14 @@ the bridge's five-minute sign-in and the backend stays down:
   reaches WSL's localhost.
 
 With no Secret Service (`agents`, `wsl`) the sign-in goes to a 0600 file in
-`~/.local/state/gitura/`, which every later bridge finds on its own.
+`~/.local/state/gitura/`, which every later bridge finds on its own. A desktop
+host signed in over SSH still lands in its gnome-keyring while its desktop
+session is up. Each `login` run prints its own link and listens only while it
+runs, so open the newest link, in the browser on the machine that holds the
+`ssh -L`; an older run's link lands on a closed port (`ERR_CONNECTION_REFUSED`).
 
 Headless hosts install gitura's `bridge` package instead of `default`: an
 18 MiB static binary that runs only the bridge, against 1.2 GiB of GTK4 and
 WebKitGTK for the desktop app. Desktop hosts keep the app for `wt review`,
-which reviews local changes the server cannot see. The skills come from the same `gitura` input as the package, so the
-two move together.
+which reviews local changes the server cannot see. The skills come from the
+same `gitura` input as the package, so the two move together.
