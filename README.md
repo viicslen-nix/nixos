@@ -165,6 +165,7 @@ just inventory            # what this host installs/enables, and which file put 
 | --- | --- | --- |
 | Deploy | `upgrade [cmd]` | Rebuild through `nh os` |
 | | `rebuild [cmd]` / `rebuild-path [cmd]` | Plain `nixos-rebuild`, the latter for dirty trees |
+| | `deploy HOST [cmd]` | Build HOST here, activate it over SSH |
 | | `commit-and-upgrade MSG [cmd]` | Commit, then rebuild |
 | Update | `update` / `update-main` | Everything / root inputs only |
 | | `update-input X` / `update-subflake X` | One input / one subflake (re-locked in the root) |

@@ -183,6 +183,11 @@ rebuild-path COMMAND='switch' *ARGS:
 upgrade COMMAND='switch' *ARGS:
   nh os {{COMMAND}} --ask "path:." {{ARGS}} --accept-flake-config
 
+# Build HOST's config here and activate it over SSH
+# Usage: just deploy agents [switch|boot|test]
+deploy HOST COMMAND='switch' *ARGS:
+  nh os {{COMMAND}} --ask "path:." -H {{HOST}} --target-host {{HOST}} {{ARGS}} --accept-flake-config
+
 # Commit changes and upgrade system
 commit-and-upgrade MESSAGE COMMAND='switch' *ARGS:
   git add .
