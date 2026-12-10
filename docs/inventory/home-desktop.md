@@ -385,7 +385,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | gitbutler | 0.19.9 | `presets/dev/home.nix` |
 | github-copilot-desktop | 1.7.0 | `presets/dev/home.nix` |
 | github-desktop | 3.6.6 | `presets/dev/home.nix` |
-| gitura | 2.0.0 | `presets/dev/home.nix` |
+| gitura | 2.1.1 | `presets/dev/home.nix` |
 | glab | 1.126.0 | `presets/dev/home.nix` |
 | gnumake | 4.4.1 | `presets/dev/home.nix` |
 | go | 1.26.10 | `presets/dev/home.nix` |

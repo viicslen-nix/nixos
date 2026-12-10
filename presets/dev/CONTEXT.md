@@ -74,24 +74,31 @@ key must be OpenSSH format (`op read "…/private key?ssh-format=openssh"`), or
 gitura runs as a server build on Laravel Cloud (https://gitura.neoscode.com),
 one inbox, review list and grill list for every workstation and agent.
 Agents reach it through `gitura mcp --server <url>`, the remote bridge, rather
-than Bifrost or a direct HTTP backend: the server never reads a host's files,
-so it refuses `html_path`/`tour_path`, and the bridge is what reads those
-files on the agent's machine and sends their content. It also refuses
-`reply_command`; agents wait with `wait_for_inbox_events` instead, until the
-bridge learns to run reply commands on the host that posted the item (in
-progress upstream).
+than Bifrost or a direct HTTP backend. The server never reads a host's files
+or runs anything on it: the bridge reads `html_path`/`tour_path` on the
+agent's machine and sends their content, and it keeps an inbox item's
+`reply_command` locally (`~/.local/state/gitura/bridge/`) and runs it when the
+answer arrives. Connected directly, all three are refused. A reply command runs
+in the gateway's environment, whose `PATH` includes the user profile.
 
-The bridge keeps its OAuth sign-in in a Secret Service keyring and has no file
-fallback. The gateway forwards `XDG_RUNTIME_DIR`, which is enough to reach
-gnome-keyring on the session bus, but it does not forward `WAYLAND_DISPLAY`
-and does not journal backend stderr, so the first sign-in can neither open a
-browser nor show its link. Sign each desktop host in once from a terminal:
-`gitura mcp --server https://gitura.neoscode.com </dev/null`. Until then the
-gateway's warm start waits out the bridge's five-minute sign-in and the backend
-stays down.
+The gateway does not forward `WAYLAND_DISPLAY` and does not journal backend
+stderr, so the bridge can neither open a browser nor show its link. Sign each
+host in once from a terminal; until then the gateway's warm start waits out
+the bridge's five-minute sign-in and the backend stays down:
 
-That keyring is why the server stays desktop-only: `wsl` and `agents` run no
-Secret Service, and the sign-in's loopback redirect would need a tunnel to a
-port picked at random. Desktop hosts still install the app for `wt review`,
-which reviews local changes the server cannot see. The skills come
-from the same `gitura` input as the package, so the two move together.
+- desktop hosts: `gitura mcp login --server https://gitura.neoscode.com`
+  (kept in gnome-keyring, which the gateway reaches through the forwarded
+  `XDG_RUNTIME_DIR`);
+- `agents`: `ssh -L 8765:127.0.0.1:8765 agents`, then in that session
+  `gitura mcp login --server https://gitura.neoscode.com --callback-port 8765`;
+- `wsl`: the same command in WSL, with no tunnel, since the Windows browser
+  reaches WSL's localhost.
+
+With no Secret Service (`agents`, `wsl`) the sign-in goes to a 0600 file in
+`~/.local/state/gitura/`, which every later bridge finds on its own.
+
+Headless hosts install gitura's `bridge` package instead of `default`: an
+18 MiB static binary that runs only the bridge, against 1.2 GiB of GTK4 and
+WebKitGTK for the desktop app. Desktop hosts keep the app for `wt review`,
+which reviews local changes the server cannot see. The skills come from the same `gitura` input as the package, so the
+two move together.

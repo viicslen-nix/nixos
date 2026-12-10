@@ -8,6 +8,10 @@
   ...
 }: let
   desktop = osConfig.modules.presets.desktop.enable;
+  gitura =
+    if desktop
+    then pkgs.inputs.gitura.default
+    else pkgs.inputs.gitura.bridge;
 
   phpWithExtensions = pkgs.php.buildEnv {
     extensions = {
@@ -129,6 +133,7 @@ in {
       atlas
       percona-toolkit
       awscli2
+      gitura
     ]
     ++ import ./scripts.nix {inherit pkgs;}
     ++ lib.optionals desktop [
@@ -144,7 +149,6 @@ in {
 
       # Git
       gitbutler
-      pkgs.inputs.gitura.default
       github-desktop
       sublime-merge
 
@@ -167,20 +171,17 @@ in {
     zed.enable = desktop;
     tinkerwell.enable = desktop;
     worktrunk.review.enable = desktop;
-    ai = lib.mkMerge [
-      # Not ungated: the bridge keeps its sign-in in a Secret Service keyring, which headless hosts lack.
-      (lib.mkIf desktop {
-        mcps.gitura = {
-          command = lib.getExe' pkgs.inputs.gitura.default "gitura";
-          args = ["mcp" "--server" "https://gitura.neoscode.com"];
-        };
-        skills = inputs.self.lib.skills.selectFromInput inputs.gitura [
-          "skills/gitura-design-grill"
-          "skills/gitura-guided-review"
-          "skills/gitura-inbox"
-        ];
-      })
-    ];
+    ai = {
+      mcps.gitura = {
+        command = lib.getExe gitura;
+        args = ["mcp" "--server" "https://gitura.neoscode.com"];
+      };
+      skills = inputs.self.lib.skills.selectFromInput inputs.gitura [
+        "skills/gitura-design-grill"
+        "skills/gitura-guided-review"
+        "skills/gitura-inbox"
+      ];
+    };
     t3code = {
       enable = true;
       serve.enable = true;
