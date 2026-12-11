@@ -104,7 +104,7 @@
             extraOptions = [
               # Job services publish on the host; steps reach them via 127.0.0.1.
               "--network=host"
-              "--memory=12g"
+              "--memory=6g"
               "--cpus=16"
             ];
             log-driver = config.modules.containers.settings.log-driver;

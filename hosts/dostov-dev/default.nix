@@ -179,6 +179,7 @@ with lib; {
     containers.actions-runner = {
       enable = true;
       org = "FmTod";
+      count = 3;
     };
 
     core.theming.disabledTargets = ["chromium"];
