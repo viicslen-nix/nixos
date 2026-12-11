@@ -17,3 +17,4 @@ api.map('F', 'C');  // hint link into a background tab
 
 api.Hints.setCharacters('asdfghjkl');
 settings.focusFirstCandidate = true;
+settings.blocklistPattern = /^https:\/\/gitura\.neoscode\.com\//i;
