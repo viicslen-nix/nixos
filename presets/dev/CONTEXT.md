@@ -81,6 +81,13 @@ agent's machine and sends their content, and it keeps an inbox item's
 answer arrives. Connected directly, all three are refused. A reply command runs
 in the gateway's environment, whose `PATH` includes the user profile.
 
+The `gitura inbox` CLI used to write only to the desktop app's own database,
+so scheduled agents that posted with it filled an inbox nobody opened while
+the server's stayed empty. It now follows `GITURA_SERVER`, which this preset
+sets, and reuses the bridge's sign-in and reply state, so a CLI post and an
+MCP post land in the same place; `gitura inbox --local` reaches the desktop
+app's database on purpose.
+
 The gateway does not forward `WAYLAND_DISPLAY` and does not journal backend
 stderr, so the bridge can neither open a browser nor show its link. Sign each
 host in once from a terminal; until then the gateway restarts the backend

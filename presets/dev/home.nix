@@ -12,6 +12,7 @@
     if desktop
     then pkgs.inputs.gitura.default
     else pkgs.inputs.gitura.bridge;
+  gituraServer = "https://gitura.neoscode.com";
 
   phpWithExtensions = pkgs.php.buildEnv {
     extensions = {
@@ -51,30 +52,33 @@ in {
     }
   ];
 
-  home.shellAliases = {
-    k = "kubectl";
-    kga = "kubectl get all";
-    kgp = "kubectl get pods";
-    kdp = "kubectl describe pod";
-    kcuc = "kubectl config use-context";
-    krr = "kubectl rollout restart";
+  home = {
+    sessionVariables.GITURA_SERVER = gituraServer;
+    shellAliases = {
+      k = "kubectl";
+      kga = "kubectl get all";
+      kgp = "kubectl get pods";
+      kdp = "kubectl describe pod";
+      kcuc = "kubectl config use-context";
+      krr = "kubectl rollout restart";
 
-    dep = "vendor/bin/dep";
+      dep = "vendor/bin/dep";
 
-    sail = "vendor/bin/sail";
-    s = "vendor/bin/sail";
-    sud = "vendor/bin/sail up -d";
-    sdown = "vendor/bin/sail down";
-    art = "vendor/bin/sail artisan";
-    sa = "vendor/bin/sail artisan";
-    sc = "vendor/bin/sail composer";
-    sp = "vendor/bin/sail php";
-    sn = "vendor/bin/sail npm";
-    st = "vendor/bin/sail tinker";
-    sd = "vendor/bin/sail debug";
-    sda = "vendor/bin/sail debug artisan";
+      sail = "vendor/bin/sail";
+      s = "vendor/bin/sail";
+      sud = "vendor/bin/sail up -d";
+      sdown = "vendor/bin/sail down";
+      art = "vendor/bin/sail artisan";
+      sa = "vendor/bin/sail artisan";
+      sc = "vendor/bin/sail composer";
+      sp = "vendor/bin/sail php";
+      sn = "vendor/bin/sail npm";
+      st = "vendor/bin/sail tinker";
+      sd = "vendor/bin/sail debug";
+      sda = "vendor/bin/sail debug artisan";
 
-    laravel = "composer global exec laravel --";
+      laravel = "composer global exec laravel --";
+    };
   };
 
   home.packages = with pkgs;
@@ -174,7 +178,7 @@ in {
     ai = {
       mcps.gitura = {
         command = lib.getExe gitura;
-        args = ["mcp" "--server" "https://gitura.neoscode.com"];
+        args = ["mcp" "--server" gituraServer];
       };
       skills = inputs.self.lib.skills.selectFromInput inputs.gitura [
         "skills/gitura-design-grill"
