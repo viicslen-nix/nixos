@@ -60,7 +60,7 @@
 
           systemPackages = with pkgs; [
             zenith-nvidia
-            nvtopPackages.nvidia
+            nvtop
           ];
 
           # The driver's bundled "No VidMem Reuse" rules cover Hyprland/KWin/Mutter/wlroots but not niri.
