@@ -689,7 +689,11 @@ already happened. Treat every heavy Nix invocation as dangerous.
   sign-in once per account. Hosts reach it through one backend per account:
   `bifrost_work` (the `work` preset) and `bifrost_personal` (`personal`), each
   sending its own Bifrost virtual key. Add such a server in Bifrost and allow
-  it on the keys; adding it to `mcps` brings back per-host sign-ins. The two
+  it on the keys; adding it to `mcps` brings back per-host sign-ins. Leave
+  each Bifrost MCP client's **Code Mode off**: with it on, Bifrost lists only
+  its four code-mode meta tools, so the local gateway's search, the only one
+  agents use, never finds the upstream's tools. The setting lives in Bifrost's
+  database, not in Nix. The two
   presets set `aiProfile.remoteMcps.enable = false`, because Bifrost also
   serves context7, gh_grep and linear. A server whose OAuth rejects Bifrost's
   redirect domain (Laravel Cloud) still goes in Bifrost, signed in through a
