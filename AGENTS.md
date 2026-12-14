@@ -387,7 +387,7 @@ already happened. Treat every heavy Nix invocation as dangerous.
   Remember to commit in the submodule; `git add` any new file first, or the
   flake cannot see it.
 - **npm-registry packages carry a generated `package-lock.json`.** A registry
-  tarball ships none, so `openwiki` and `laravel-cloud-cli` keep one in their
+  tarball ships none, so `openwiki` and `laravel.cloud-cli` keep one in their
   `by-name/` dir, produced by running
   `npm install --package-lock-only --ignore-scripts --legacy-peer-deps` against
   the published `package.json` with `devDependencies` and `scripts` stripped

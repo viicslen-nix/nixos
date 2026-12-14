@@ -76,8 +76,6 @@ in {
       st = "vendor/bin/sail tinker";
       sd = "vendor/bin/sail debug";
       sda = "vendor/bin/sail debug artisan";
-
-      laravel = "composer global exec laravel --";
     };
   };
 
@@ -133,7 +131,8 @@ in {
       wrangler
       unstable.cf
       pkgs.inputs.packages.blacksmith
-      pkgs.inputs.packages.laravel-cloud-cli
+      pkgs.inputs.packages.laravel.cli
+      pkgs.inputs.packages.laravel.cloud-cli
       atlas
       percona-toolkit
       awscli2

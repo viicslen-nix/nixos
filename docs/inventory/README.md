@@ -127,6 +127,7 @@ Packages declared in this repo; upstream module defaults are in the per-host fil
 | krr | `modules/home-manager/programs/krr` | H | H | H | H |  | H |
 | kubectl | `presets/dev/home.nix` | H | H | H | H |  | H |
 | kubernetes-helm | `presets/dev/home.nix` | H | H | H | H |  | H |
+| laravel-cli | `presets/dev/home.nix` | H | H | H | H |  | H |
 | laravel-cloud-cli | `presets/dev/home.nix` | H | H | H | H |  | H |
 | lazygit | `presets/dev/home.nix` | H | H | H | H |  | H |
 | lazyjj | `flakes/home/modules/jujutsu` | H | H | H | H | H | H |
@@ -441,6 +442,8 @@ Only those enabled from this repo.
 | Container | Image | agents | asus-zephyrus-gu603 | dostov-dev | home-desktop | lenovo-legion-go | wsl |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `actions-runner` | `localhost/actions-runner:mlh` |  |  | ✓ |  |  |  |
+| `actions-runner-2` | `localhost/actions-runner:mlh` |  |  | ✓ |  |  |  |
+| `actions-runner-3` | `localhost/actions-runner:mlh` |  |  | ✓ |  |  |  |
 | `buggregator` | `ghcr.io/buggregator/server:latest` | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | `centrifugo` | `centrifugo/centrifugo:latest` | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | `homarr` | `ghcr.io/ajnart/homarr:latest` |  | ✓ | ✓ | ✓ |  |  |
