@@ -36,22 +36,6 @@ with them.
 lets this preset and the `work` preset each add to what the profile sets rather
 than replacing it.
 
-### google_stitch authenticates with an API key, not OAuth
-
-Stitch's MCP endpoint is OAuth-protected like the others, but its authorization
-server is `accounts.google.com`, which has no `registration_endpoint` — it
-needs a `client_id`/`secret` from a Google Cloud OAuth app. So it uses a Stitch
-API key instead (Stitch settings → API key → Create key). It now lives in
-Bifrost as a per-key `X-Goog-Api-Key` header. `secrets/stitch/api-key.age`
-stays as the source of the personal value, which Bifrost has to be given again
-if its database is ever lost. The same value is also google_stitch's admin
-credential, which Bifrost uses only to refresh its tool list.
-
-The file is a dotenv line (`STITCH_API_KEY=…`); give Bifrost only the value
-after `=`. Bifrost accepts the whole line without complaint, because listing
-Stitch's tools needs no working key, so a wrong value only shows up on a tool
-call.
-
 
 ### Why the key arrives as a systemd `EnvironmentFile`
 
