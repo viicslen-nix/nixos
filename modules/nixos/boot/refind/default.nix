@@ -8,6 +8,7 @@
     with lib; let
       cfg = config.modules.boot.refind;
       inherit (config.boot.loader) efi grub;
+      inherit (pkgs.local) refind-plus;
 
       # Same fallback chain as grub.nix's grubConfig, for the first mirror.
       mirror = head grub.mirroredBoots;
@@ -65,8 +66,8 @@
           put() { cp "$1" "$2.tmp" && mv "$2.tmp" "$2"; }
 
           mkdir -p "$dir/drivers_x64" "$dir/themes"
-          put ${pkgs.refind}/share/refind/refind_x64.efi "$dir/refind_x64.efi"
-          for f in ${pkgs.refind}/share/refind/drivers_x64/*; do put "$f" "$dir/drivers_x64/$(basename "$f")"; done
+          put ${refind-plus}/share/refind-plus/RefindPlus_x64.efi "$dir/refind_x64.efi"
+          for f in ${refind-plus}/share/refind-plus/drivers_x64/*; do put "$f" "$dir/drivers_x64/$(basename "$f")"; done
 
           rm -rf "$dir/themes/refind-theme-regular.tmp"
           cp -r --no-preserve=mode ${theme} "$dir/themes/refind-theme-regular.tmp"

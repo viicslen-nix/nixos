@@ -27,3 +27,11 @@ machine add it once with `efibootmgr`.
 With `enable_mouse` rEFInd draws no selection highlight until a key is
 pressed, so the default entry isn't marked on screen. Checked in QEMU: the
 countdown still boots NixOS (`default_selection`), not the last-booted entry.
+
+nixpkgs 27.05 removed `refind` (upstream unmaintained), so the binary is now
+RefindPlus, the maintained fork: `pkgs.local.refind-plus`, its prebuilt GitHub
+release (building it needs EDK2). It reads the same `refind.conf` and theme, and
+is copied to `refind_x64.efi` so the firmware boot entry is unchanged. Its
+drivers are renamed to rEFInd's `<fs>_x64.efi` so they overwrite the old copies
+on the ESP instead of loading twice; it adds an NTFS driver. The release is
+unsigned, so this breaks under Secure Boot.
