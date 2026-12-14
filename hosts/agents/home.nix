@@ -4,6 +4,4 @@
     gh.user = lib.mkForce null;
     ai.integrations.agent-desktop.enable = true;
   };
-
-  programs.starship.settings.hostname.disabled = lib.mkForce false;
 }
