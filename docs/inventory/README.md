@@ -52,7 +52,6 @@ Packages declared in this repo; upstream module defaults are in the per-host fil
 | btop | `presets/base` | S | S | S | S | S | S |
 | bun | `presets/dev/home.nix` | H | H | H | H |  | H |
 | busybox | `presets/base` | S | S | S | S | S | S |
-| but | `presets/dev/home.nix` | H | H | H | H |  | H |
 | cava | `presets/desktop` |  | H S | H S | H S | H S |  |
 | cf | `presets/dev/home.nix` | H | H | H | H |  | H |
 | chromium | `modules/home-manager/programs/webapps` |  |  | H |  |  |  |
@@ -94,7 +93,6 @@ Packages declared in this repo; upstream module defaults are in the per-host fil
 | ghostty | `modules/home-manager/functionality/defaults` |  | H | H | H | H |  |
 | git | `presets/base` | S | S | S | S | S | S |
 | git-carve-submodule | `presets/dev/home.nix` | H | H | H | H |  | H |
-| gitbutler | `presets/dev/home.nix` |  | H | H | H |  |  |
 | github-copilot-desktop | `presets/dev/home.nix` |  | H | H | H |  |  |
 | github-desktop | `presets/dev/home.nix` |  | H | H | H |  |  |
 | gitura | `presets/dev/home.nix` |  | H | H | H |  |  |

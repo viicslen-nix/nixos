@@ -367,7 +367,6 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | bc | 1.08.2 | `presets/dev/home.nix` |
 | blacksmith | 0.5.3 | `presets/dev/home.nix` |
 | bun | 1.4.4 | `presets/dev/home.nix` |
-| but | 0.22.3 | `presets/dev/home.nix` |
 | cf | 1.0.0-beta.27 | `presets/dev/home.nix` |
 | claude-desktop | 19.9903.1 | `presets/dev/home.nix` |
 | cloudflared | 2026.10.7 | `presets/dev/home.nix` |
@@ -382,7 +381,6 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | generate-cert |  | `presets/dev/home.nix` |
 | gh-dash | 4.26.2 | `presets/dev/home.nix` |
 | git-carve-submodule |  | `presets/dev/home.nix` |
-| gitbutler | 0.19.9 | `presets/dev/home.nix` |
 | github-copilot-desktop | 1.7.0 | `presets/dev/home.nix` |
 | github-desktop | 3.6.6 | `presets/dev/home.nix` |
 | gitura | 2.2.0 | `presets/dev/home.nix` |

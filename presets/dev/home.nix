@@ -115,7 +115,6 @@ in {
       glab
       gh-dash
       act
-      unstable.but
       pkgs.inputs.tuicr.default
       pkgs.inputs.packages.scripts.git-carve-submodule
 
@@ -151,7 +150,6 @@ in {
       pkgs.inputs.packages.app-images.responsively
 
       # Git
-      gitbutler
       github-desktop
       sublime-merge
 

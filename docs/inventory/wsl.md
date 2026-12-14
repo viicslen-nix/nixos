@@ -202,7 +202,6 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | bc | 1.08.2 | `presets/dev/home.nix` |
 | blacksmith | 0.5.3 | `presets/dev/home.nix` |
 | bun | 1.4.4 | `presets/dev/home.nix` |
-| but | 0.22.3 | `presets/dev/home.nix` |
 | cf | 1.0.0-beta.27 | `presets/dev/home.nix` |
 | cloudflared | 2026.10.7 | `presets/dev/home.nix` |
 | cmake | 4.4.4 | `presets/dev/home.nix` |
