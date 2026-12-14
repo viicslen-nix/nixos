@@ -129,16 +129,16 @@
             --add-flags "--enable-features=${concatStringsSep "," features}"
           ''}
 
-          # Desktop entries point Exec= at the package's own bin/vivaldi, which
-          # would skip the flags above; copy them out of the symlink farm and
-          # aim them here instead.
+          # Desktop entries exec a bare `vivaldi` off PATH, which may resolve to
+          # an unwrapped one and skip the flags above; copy them out of the
+          # symlink farm and aim them here instead.
           cp -rs ${moddedPackage}/share $out/share
           find $out/share -type d -exec chmod u+w {} +
           for desktop in $out/share/applications/*.desktop; do
             cp --remove-destination "$(readlink -f "$desktop")" "$desktop"
             chmod u+w "$desktop"
             substituteInPlace "$desktop" \
-              --replace-fail "${moddedPackage}/bin/${binaryName}" "$out/bin/${binaryName}"
+              --replace-fail "Exec=${binaryName} " "Exec=$out/bin/${binaryName} "
           done
 
           # `desktopFileName` is what the mime handlers point at, and a name
