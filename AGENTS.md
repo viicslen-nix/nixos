@@ -140,8 +140,7 @@ already happened. Treat every heavy Nix invocation as dangerous.
   imports by `key`, and the flake-parts wrappers carry none, so without it a
   double import fails with `option … is already declared`.
 - **subflake** — a git submodule flake under `flakes/*` (`lib`, `packages`,
-  `home`, `ai`, `zed`, `nixvim`, `niri`, `hyprland`, `dms`, and
-  `android`, the nix-on-droid phone config, which is not a root input).
+  `home`, `ai`, `zed`, `nixvim`, `niri`, `hyprland`, `dms`).
   Each is a separate upstream repo (`viicslen-nix/*`).
 - **`home` subflake** — `flakes/home`, the shell modules shared with the phone
   (zsh, bash, tmux, starship, atuin, git, gh, ssh, hunk, jujutsu, btop,
@@ -153,8 +152,8 @@ already happened. Treat every heavy Nix invocation as dangerous.
   and lets stylix's tmux/nushell colours win over ours.
   `users/neoscode` imports `profile` directly. Its modules close over the
   flake's own inputs, and gate impermanence on the option existing.
-  `flakes/android` (nix-on-droid) consumes it from GitHub and is **not** a
-  root input.
+  The nix-on-droid phone config (`viicslen-nix/android`, not vendored here)
+  consumes it from GitHub.
 - **vlib / viicslen-lib** — helper library exported from `flakes/lib`; provides
   `defaultSystems`, `genSystems`, `pkgsFor`, and the namespaced helper sets
   `options` (`mkEnabledOption`, `mkDefaultAttrs`), `discovery` (`discover`,
@@ -249,8 +248,7 @@ already happened. Treat every heavy Nix invocation as dangerous.
   Each host is one capped, foreground eval of about 10 s, so it is within the
   resource rules above. `docs/inventory/` is its `--all --save` output and is
   never hand-edited; regenerate it when a change moves what a host installs.
-- **Update recipes.** `just update` updates every subflake's lock except
-  `android` (not a root input), re-pulls vendored skills, runs
+- **Update recipes.** `just update` updates every subflake's lock, re-pulls vendored skills, runs
   `bump-outdated` over all local packages, then re-locks all root inputs —
   last, so the root copies every subflake pin. It takes no arguments: an input
   name there would skip that copy, so use `update-input`. `just update-main` = root inputs only; `just update-input <x>` /

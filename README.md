@@ -126,7 +126,6 @@ Under `flakes/`, each a submodule backed by its own `viicslen-nix/*` repo.
 | [`dms`](flakes/dms) | DankMaterialShell and its greeter |
 | [`nixvim`](flakes/nixvim) | Standalone Neovim: LSPs, Telescope, Avante, Laravel tooling |
 | [`zed`](flakes/zed) | Zed from upstream with Nix-managed extensions |
-| [`android`](flakes/android) | nix-on-droid phone config; consumes `home` from GitHub and is not a root input |
 
 ## Desktop
 
@@ -151,7 +150,7 @@ Recipes live in the [`Justfile`](Justfile); `just --list` shows them all.
 
 ```bash
 just upgrade              # rebuild and switch via nh (boot / test also work)
-just update               # subflakes (not android), skills, outdated packages, then root inputs
+just update               # subflakes, skills, outdated packages, then root inputs
 just full-upgrade         # update, then rebuild for next boot
 just build home-desktop   # build one host without switching
 just build-all            # nix flake check: every host + all checks

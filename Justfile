@@ -55,7 +55,7 @@ build-all *ARGS:
 # Update everything hosts build: subflake locks, vendored skills, outdated
 # local packages, then every root input (last, so it copies all of the above)
 update:
-  for d in flakes/*/; do [[ $d == flakes/android/ ]] || nix flake update --flake "path:$d"; done
+  for d in flakes/*/; do nix flake update --flake "path:$d"; done
   cd flakes/ai && just update-skills
   cd flakes/packages && just bump-outdated
   nix flake update

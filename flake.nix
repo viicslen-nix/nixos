@@ -38,7 +38,7 @@
       inputs.treefmt-nix.follows = "treefmt-nix";
     };
 
-    # Shell: zsh, tmux, starship, nushell and the rest, shared with flakes/android.
+    # Shell: zsh, tmux, starship, nushell and the rest, shared with the nix-on-droid phone config (viicslen-nix/android).
     home = {
       url = "path:./flakes/home";
       inputs = {
