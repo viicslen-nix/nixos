@@ -30,6 +30,10 @@ because every host set the same two lines; a host overrides either, it does
 not restate them. `nix.gc` is absent on purpose: `programs.nh.clean` owns
 garbage collection.
 
+Every user lingers (`linger = mkDefault true`): user units such as the T3 Code
+server must start at boot with nobody logged in. Without it NixOS leaves
+lingering to imperative `loginctl`, which a reinstall loses.
+
 ## direnv's log filter, and why not `silent`
 
 nix-direnv's `direnv: export +AR +AS +...` line is a single ~1.1KB string

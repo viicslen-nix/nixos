@@ -53,6 +53,7 @@ in {
           extraGroups = ["networkmanager" "wheel" name];
           shell = pkgs.zsh;
           useDefaultShell = false;
+          linger = mkDefault true;
         }))
         users;
     };
