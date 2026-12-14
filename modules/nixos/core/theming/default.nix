@@ -74,6 +74,8 @@
 
           stylix = {
             enable = true;
+            # shortcut: nixos-unstable's release (27.05) runs ahead of stylix master's (26.11); re-enable on a stable nixpkgs.
+            enableReleaseChecks = false;
             base16Scheme = cfg.scheme;
 
             image = cfg.wallpaper;
@@ -120,11 +122,14 @@
 
               stylix = {
                 enable = true;
+                enableReleaseChecks = false;
                 targets = lib.recursiveUpdate {
                   qt.platform = "qtct";
                   firefox.profileNames = ["default"];
                   zen-browser.profileNames = ["default"];
                   nvf.transparentBackground = true;
+                  # shortcut: stylix still writes the renamed river.settings; re-enable once upstream targets river-classic.
+                  river.enable = false;
                 } (createDisabledTargets cfg.disabledTargets options.stylix.targets or {});
               };
 
