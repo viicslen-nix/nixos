@@ -973,11 +973,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797283576,
-        "narHash": "sha256-V7eevxVdOO2iPD4j6DEGktvQKVYX8D5DF+R8u49m6Pc=",
+        "lastModified": 1797304473,
+        "narHash": "sha256-wTSju4tCYqR4o4Xn2bApXyUHRbT1a0WG9wkv+jo0LAQ=",
         "owner": "gitura-app",
         "repo": "gitura",
-        "rev": "754fb691eeda84cb3ddce7a9c33d63b3b1c2e9fe",
+        "rev": "f7aae31098a620431fe47ca6a38103e808916eda",
         "type": "github"
       },
       "original": {
@@ -2263,11 +2263,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1797254747,
-        "narHash": "sha256-x7+hJgzulVtVV+i9DSHK3o1EijXMAukTc197prCtNlY=",
+        "lastModified": 1797257752,
+        "narHash": "sha256-KML94WJiZkeslzowBGgWfUZntSJe/bX4j8EwQKeHV3M=",
         "owner": "anomalyco",
         "repo": "opencode",
-        "rev": "1d33f702cd9074c650bbb56dc8f9bb2b8732da2b",
+        "rev": "e187cd45436d6e5aa89b05babc6b5987aafeef82",
         "type": "github"
       },
       "original": {
