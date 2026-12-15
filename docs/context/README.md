@@ -1,7 +1,7 @@
 # CONTEXT
 
 The story behind decisions at the root of this repo — the things a diff does
-not explain. Rules and workflows live in [AGENTS.md](./AGENTS.md); this file is
+not explain. Rules and workflows live in [AGENTS.md](../../AGENTS.md); this file is
 why the code looks the way it does.
 
 ## An index entry can freeze, and bumping omniflake won't unstick it

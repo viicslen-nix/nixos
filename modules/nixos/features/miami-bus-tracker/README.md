@@ -91,7 +91,7 @@ systemctl --user status miami-bus-overlay.service
   `real-time/miami/predictions`, `real-time/miami/vehicles`
 - `direction` is Swiftly's `directionId` (`"0"`/`"1"`)
 
-See `CONTEXT.md` for the history and the traps.
+See `docs/context/modules/nixos/features/miami-bus-tracker.md` (repo root) for the history and the traps.
 
 ## Troubleshooting
 
@@ -102,4 +102,4 @@ See `CONTEXT.md` for the history and the traps.
 - **No notification / overlay** — `notification = true`, a Wayland session
   (`WAYLAND_DISPLAY` must be set in the user manager), D-Bus in the session.
 - **Overlay opens as a normal window** — the layer-shell preload is missing;
-  see `CONTEXT.md`.
+  see `docs/context/modules/nixos/features/miami-bus-tracker.md`.

@@ -15,7 +15,7 @@ nixpkgs chromium reads that policy from `/etc/chromium/policies/managed`.
 config block, so another module's `modules.programs.webapps.apps = [ … ]`
 merges with it instead of replacing it (a host setting the option would have
 silently dropped them otherwise). `t3code` (in the `ai` subflake) appends
-its own entry that way — see `flakes/ai/hmModules/t3code/CONTEXT.md` for why
+its own entry that way — see `flakes/ai/docs/context/hmModules/t3code.md` for why
 the Electron app is not used. That entry
 is `floating = false` — an IDE, not a chat popup — which is why the niri and
 Hyprland float rules are built from the floating entries instead of matching

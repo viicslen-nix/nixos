@@ -2,7 +2,7 @@
 
 The story behind the flake-parts modules in this directory. Every `.nix` file
 here is auto-imported by `flake.nix` (non-recursively) — see the repo-root
-[CONTEXT.md](../CONTEXT.md) for that wiring.
+[README.md](README.md) for that wiring.
 
 ## `checks.nix`
 

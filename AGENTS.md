@@ -50,16 +50,22 @@ already happened. Treat every heavy Nix invocation as dangerous.
   password dialog (askpass, `desktop` preset). Call `sudo`, never `sudo -n`,
   and say beforehand what you are about to run as root. The rebuild ban above
   still applies.
-- **Read `CONTEXT.md` before you touch a directory.** A directory may hold a
-  `CONTEXT.md` carrying the story behind its files — what was tried, why the
-  obvious shape is wrong, what it cost. Nothing loads it for you and no comment
-  points at it: check for one in the directory you are editing and in each
-  parent up to the repo root, as part of reading the code, every time.
-- **Context goes in `CONTEXT.md`, not in the code.** Write the *why* there,
-  in the directory it concerns — the repo root included — creating the file
-  when a directory earns one. This file holds the rules, vocabulary and
-  workflows an agent follows; `CONTEXT.md` holds the story behind what is
-  already written. Keep each fact in exactly one of the two.
+- **Read the context before you touch a directory.** The story behind a
+  directory's files — what was tried, why the obvious shape is wrong, what it
+  cost — lives in `docs/context/`, which mirrors the repo: directory `<dir>`
+  maps to `docs/context/<dir>.md`, or to `docs/context/<dir>/README.md` when a
+  subdirectory has context of its own; the repo root's is
+  `docs/context/README.md`. Each subflake keeps its own `docs/context/` the
+  same way. Nothing loads it for you and no comment points at it: check for
+  the file matching the directory you are editing and each parent up to the
+  repo root, as part of reading the code, every time.
+- **Context goes in `docs/context/`, not in the code.** Write the *why* in the
+  file mirroring the directory it concerns — the repo root included —
+  creating it when a directory earns one. A `<dir>.md` becomes
+  `<dir>/README.md` once a subdirectory gets its own file. This file holds the
+  rules, vocabulary and workflows an agent follows; `docs/context/` holds the
+  story behind what is already written. Keep each fact in exactly one of the
+  two.
 - **Modules stay decoupled.** A module under `modules/` learns about the rest
   of the system from upstream NixOS / home-manager options
   (`virtualisation.oci-containers.backend`,
@@ -78,7 +84,7 @@ already happened. Treat every heavy Nix invocation as dangerous.
   that must not be "simplified" — a `follows` that must stay absent, a label
   order baked into a systemd unit, a literal nix cannot compute — carries a
   one-line warning where an editor will hit it. The reasoning behind it lives
-  in `CONTEXT.md`; the comment says what not to do, not where to read more.
+  in `docs/context/`; the comment says what not to do, not where to read more.
 
 ## Vocabulary
 
@@ -118,7 +124,7 @@ already happened. Treat every heavy Nix invocation as dangerous.
   A package a module already installs is never listed raw too (`just inventory
   --dupes`). Moving a package into `home.packages` needs a collision check:
   `home.path` is a plain `buildEnv`, unlike the system profile, which silently
-  ignores collisions (`presets/dev/CONTEXT.md`).
+  ignores collisions (`docs/context/presets/dev.md`).
 - **`modules.presets.desktop.enable`** — a flag declared in `base` (default
   false) and set true by the `desktop` preset. `dev`/`work`/`personal` gate their
   GUI-only packages behind it (`lib.optionals desktop [ … ]`) so headless hosts
@@ -175,7 +181,7 @@ already happened. Treat every heavy Nix invocation as dangerous.
   `desktop-shell.target` and never name a shell; each shell binds its own
   service to that target, and only the selected one is defined. Declared in
   `modules/nixos/desktop/shell`, which the `desktop` preset imports. The
-  dank-greeter is independent of it. See that directory's `CONTEXT.md`.
+  dank-greeter is independent of it. See `docs/context/modules/nixos/desktop/shell.md`.
 - **`modules.desktop.monitors`** — output layout keyed by connector name
   (`position`, `scale`, `rotation`), translated into both niri `outputs` and
   Hyprland `monitor`. Declared in `modules/nixos/desktop/monitors`, imported by
@@ -200,14 +206,14 @@ already happened. Treat every heavy Nix invocation as dangerous.
   namespaces do not match the knobs: `modules.programs.opencode` writes
   `programs.opencode2`, because `programs.opencode` is home-manager's own.
   Both write per file, because opencode owns `service.json` in the same
-  directory. See `flakes/ai/CONTEXT.md`.
+  directory. See `flakes/ai/docs/context/README.md`.
 - **`ai` subflake** — `flakes/ai`, the portable AI-harness config: the shared
   `modules.programs.ai` fan-out, the per-harness modules (claude-code, opencode
   v1/v2), and everything the old `opencode` subflake carried, which it absorbed.
   Its modules take **`aiInputs`**, not `inputs` — home-manager `extraSpecialArgs`
   outranks `_module.args`, so a module asking for `inputs` gets the consumer's
   set instead of the flake's own. Reach it as `inputs.ai.homeManagerModules.<x>`
-  / `inputs.ai.nixosModules.opencode-web`. See its `CONTEXT.md`. **Before
+  / `inputs.ai.nixosModules.opencode-web`. See its `docs/context/README.md`. **Before
   editing anything under `flakes/ai`, read `flakes/ai/AGENTS.md`**: skill
   patching and renames, namespaces, and how an integration is wired.
 - **nh** — `nh os …`, the rebuild helper wrapped by the `just upgrade` recipe.
@@ -312,7 +318,7 @@ already happened. Treat every heavy Nix invocation as dangerous.
   compiled a kernel. Note its `overlays.pinned` does **not** protect you — it
   reads `self.legacyPackages`, which omniflake had already rebuilt against our
   nixpkgs. (`llm-agents-nix` used to be the other one; it is a real input again,
-  see CONTEXT.md.)
+  see `docs/context/README.md`.)
   Diagnose by comparing store paths, never by reading
   nix.conf: eval the package both ways
   (`nix eval github:<owner>/<repo>/<rev>#packages.x86_64-linux.<pkg>.outPath`
@@ -411,7 +417,7 @@ already happened. Treat every heavy Nix invocation as dangerous.
   `modules.programs.mkcert.rootCA`; the module also imports the CA into each
   user's `~/.pki/nssdb`, which is the only store Chromium/Electron read.
   `CAROOT` is set session-wide, so user-side `mkcert` calls issue from it too.
-  See `modules/nixos/programs/mkcert/CONTEXT.md`.
+  See `docs/context/modules/nixos/programs/mkcert.md`.
 - **Binary caches are declared once, in `caches.nix`.** One entry per cache
   (`url`, `key`, `scope`, optional `ownNixpkgs`); the `base` and `desktop`
   presets call `caches.substituters <scope>` / `caches.trustedKeys <scope>`, so
@@ -442,7 +448,7 @@ already happened. Treat every heavy Nix invocation as dangerous.
   hosts would build. To cache a package, add its name there — free software
   only, since the cache is public. Don't add per-subflake cache CI: subflakes
   follow the root's nixpkgs and host overlays, so their own builds never
-  produce the paths hosts request (`.github/workflows/CONTEXT.md`).
+  produce the paths hosts request (`docs/context/.github/workflows.md`).
 - **A flake's `nixConfig` cannot be computed.** Both the set and every value
   must be literal: a `let … in` there fails with `expected a set but got a
   thunk`, and even a literal set with a computed value fails with `flake
@@ -581,7 +587,7 @@ already happened. Treat every heavy Nix invocation as dangerous.
   subflake then wraps every file or string skill into a one-file store
   directory (`builders/skillDir.nix`) for opencode and claude-code — never hand
   them a bare store file, or opencode v2 recursively watches all of `/nix/store`
-  (ENOSPC). See `flakes/ai/CONTEXT.md`.
+  (ENOSPC). See `flakes/ai/docs/context/README.md`.
 - **Patching an upstream skill without forking it.** `skills` in the ai
   subflake's `profile` module is three layers, last wins: `upstreamSkills` (verbatim, via
   `selectFromInput`) `//` `patchedSkills` `//` `mkSkillAttrSet ../content/skills` (a local
@@ -620,7 +626,7 @@ already happened. Treat every heavy Nix invocation as dangerous.
   re-imposed on every activation, so an installer's edit to a key Nix sets
   (`hooks.<event>`, `env`) is overwritten. Put a preference the TUI changes in
   `defaults`, anything that must hold in `settings`. See
-  `flakes/ai/hmModules/claude-code/CONTEXT.md`.
+  `flakes/ai/docs/context/hmModules/claude-code.md`.
   **When an upstream tool ships its hooks as a Claude plugin, enable the plugin
   instead of declaring the hook block** — `modules.programs.claude-code`'s
   `marketplaces` + `plugins` get the hooks *and* that repo's skills for two
@@ -634,13 +640,13 @@ already happened. Treat every heavy Nix invocation as dangerous.
   that derives the same session name in jq. `checks.worktrunk-tmux` pins all
   of that and asserts workmux stays disabled (`users/neoscode` sets
   `modules.programs.workmux.enable = false`); the module, its
-  `worktree-column-width.patch` and its CONTEXT stay in place for a re-enable,
+  `worktree-column-width.patch` and its context doc stay in place for a re-enable,
   but its Claude plugin and vendored skills are gone from the personal AI
   preset and would need re-adding. Don't kill a tmux session from inside a
   `wt` hook without checking `#S` first — killing the session `wt` runs in
   aborts the removal half-way; `worktrunk-kill-session` and the dashboard's
   `leave` are the two guards. See
-  `modules/home-manager/programs/{worktrunk,workmux}/CONTEXT.md`.
+  `docs/context/modules/home-manager/programs/{worktrunk,workmux}.md`.
 
 - **A subflake's home-manager wrapper must forward `osConfig` explicitly.**
   A wrapper of the form
@@ -722,8 +728,9 @@ These docs drift. When your change makes them wrong, fix them in the same task
 
 - **README.md** — update when you add/remove a host, desktop environment, dev
   shell, or `just` recipe, or otherwise change user-facing architecture.
-- **CONTEXT.md** — the one in the directory you changed, when the change makes
-  its story wrong. No file there yet and the change has a story? Start one.
+- **`docs/context/`** — the file mirroring the directory you changed, when the
+  change makes its story wrong. No file there yet and the change has a story?
+  Start one.
 - **AGENTS.md (this file)** — update when you discover a new gotcha, add or
   rename a preset/subflake, or change a workflow an agent must follow. Keep it
   accurate over exhaustive; verify a claim (that a file, flag, or recipe exists)

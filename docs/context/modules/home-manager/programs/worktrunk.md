@@ -6,7 +6,7 @@ popup, and what it replaced.
 ## worktrunk alone again
 
 For a week in September 2026 workmux sat on top of worktrunk as the tmux and
-agent layer (`../workmux/CONTEXT.md` keeps that story). Only its worktrees
+agent layer (`workmux.md` keeps that story). Only its worktrees
 dashboard was actually used, and the two tools kept tripping over who closes a
 session — a removal started from the dashboard killed the session hosting it,
 twice, in two different ways. The workmux module stays importable but

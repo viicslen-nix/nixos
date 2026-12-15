@@ -8,7 +8,7 @@ inside LVM on `nvme0n1`. The firmware's first entry is
 chainloads GRUB at `\EFI\Boot\bootx64.efi` (the removable path, since
 `efiInstallAsRemovable = true`). GRUB reads the kernels from LVM.
 
-rEFInd is written by `modules.boot.refind`; see its `CONTEXT.md`.
+rEFInd is written by `modules.boot.refind`; see `docs/context/modules/nixos/boot/refind.md`.
 
 What broke before: an older GRUB copy at `EFI/NixOS-boot-efi/grubx64.efi`
 (from before the removable install) stopped being updated. After a GRUB upgrade
