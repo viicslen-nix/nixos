@@ -8,6 +8,18 @@
 }:
 with lib; let
   desktop = osConfig.modules.presets.desktop.enable;
+
+  # The Codex desktop app reads CODEX_HOME, whose Nix config pins the proxy provider.
+  chatgpt = pkgs.symlinkJoin {
+    name = "chatgpt-${pkgs.chatgpt.version}";
+    paths = [pkgs.chatgpt];
+    nativeBuildInputs = [pkgs.makeWrapper];
+    postBuild = ''
+      wrapProgram $out/bin/chatgpt \
+        --run 'export CODEX_HOME="''${XDG_CONFIG_HOME:-$HOME/.config}/codex-desktop"' \
+        --run 'mkdir -p "$CODEX_HOME"'
+    '';
+  };
 in {
   imports = [inputs.ai.homeManagerModules.ai];
 

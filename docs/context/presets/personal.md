@@ -51,3 +51,12 @@ the variable unset, and — `expand_string` having no default — send an **empt
 header, which Bifrost answers with a 401. systemd expands `%t` to
 `XDG_RUNTIME_DIR` itself, and (with no `-` prefix) refuses to start the unit if
 the file is missing, so a failed read is loud instead of silent.
+
+## Why `chatgpt` runs under its own `CODEX_HOME`
+
+nixpkgs' `chatgpt` is the Codex desktop app, so it reads `$CODEX_HOME/config.toml`.
+With the `ai` preset's `proxy.default`, that file sets `model_provider = "proxy"`,
+so the app opened signed in to CLIProxyAPI. Logging out had no effect, because
+the provider comes from the config, not from a login. The wrapper points the app
+at `$XDG_CONFIG_HOME/codex-desktop` instead, which gives it a clean config and its own ChatGPT
+login. The cost is that it doesn't see the Nix-managed MCP servers, hooks or skills.
