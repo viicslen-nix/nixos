@@ -77,6 +77,9 @@
             # :53 on podman's bridge, and aardvark-dns then cannot start.
             bind-interfaces = true;
             listen-address = ["127.0.0.1" "::1"];
+
+            # Don't drop: flushes NXDOMAINs cached before tailscale joins the upstreams.
+            clear-on-reload = true;
           };
         };
 

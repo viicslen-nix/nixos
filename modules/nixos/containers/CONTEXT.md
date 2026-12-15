@@ -62,6 +62,16 @@ dnsmasq now binds loopback only, which is all `/etc/resolv.conf` ever pointed
 at. Side effect worth knowing: containers now resolve `.test` names, because
 aardvark forwards to the host's `127.0.0.1` — that never worked under docker.
 
+**dnsmasq cached tailnet NXDOMAINs from boot.** dnsmasq starts before
+tailscaled, so for the first ~15 s its only upstreams are the LAN resolvers,
+which answer NXDOMAIN for `*.tailb6b9b6.ts.net`. T3 resumes Claude sessions
+right at boot, and their first lookup of `cliproxyapi.tailb6b9b6.ts.net` (the
+`ANTHROPIC_BASE_URL`) cached that NXDOMAIN. When tailscale then rewrote
+`/etc/dnsmasq-resolv.conf`, dnsmasq picked up `100.100.100.100` but kept the
+cached negative answer, so every session spent all 10 retries on `ENOTFOUND`
+and failed, about five minutes after a reboot, while `100.100.100.100` answered
+fine. `clear-on-reload` flushes the cache whenever the resolv-file is re-read.
+
 **`docker compose` narrates itself.** `dockerCompat` makes `docker` podman, so
 `docker compose up` is `podman compose`, which shells out to the real
 `docker-compose` and prints `>>>> Executing external compose provider … <<<<`
