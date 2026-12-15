@@ -100,14 +100,6 @@
                 hash = "sha256-3WpNssOUyhGqirCHNp8vUKEub4dOSdt7HVYJ0Kj7KMo=";
               };
             }
-            {
-              name = "chatgpt";
-              url = "https://chatgpt.com";
-              icon = pkgs.fetchurl {
-                url = "https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg";
-                hash = "sha256-Wo2tKGTMHIEJ6650vqRH3y8wuXi9rVZ0kkfEBuHLIic=";
-              };
-            }
           ];
 
           home.packages = (map mkLauncher cfg.apps) ++ [manageLauncher cfg.package];

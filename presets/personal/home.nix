@@ -33,6 +33,7 @@ in {
       legcord
       discord
       ferdium
+      chatgpt
 
       # Media
       ytmdesktop
