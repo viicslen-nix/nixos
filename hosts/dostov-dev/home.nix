@@ -93,6 +93,15 @@ in {
           ];
           open-on-workspace = "Editor";
         }
+        {
+          matches = [{app-id = "^chatgpt$";}];
+          open-on-output = "DP-2";
+          default-floating-position = {
+            x = 0;
+            y = 0;
+            relative-to = "bottom-left";
+          };
+        }
       ];
 
       spawn-at-startup = [{sh = "${loginLayout}";}];

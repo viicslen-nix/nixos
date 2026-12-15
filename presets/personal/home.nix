@@ -4,6 +4,7 @@
   config,
   inputs,
   osConfig,
+  options,
   ...
 }:
 with lib; let
@@ -92,4 +93,18 @@ in {
   };
 
   services.flameshot.enable = mkIf desktop true;
+
+  # optionalAttrs, not mkIf: the niri option path doesn't exist on hosts without niri (wsl).
+  programs = optionalAttrs (options.programs ? niri) {
+    # Blur behind comes from DMS's custom.kdl floating rule; niri-flake has no background-effect option.
+    niri.settings.window-rules = mkIf (desktop && osConfig.programs.niri.enable) [
+      {
+        matches = [{app-id = "^chatgpt$";}];
+        open-floating = true;
+        default-column-width.fixed = 480;
+        default-window-height.fixed = 791;
+        opacity = 0.8;
+      }
+    ];
+  };
 }
