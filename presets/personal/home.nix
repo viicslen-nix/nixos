@@ -99,7 +99,7 @@ in {
     # Blur is a DMS window rule (dms/windowrules.kdl): niri-flake has no background-effect option.
     niri.settings.window-rules = mkIf (desktop && osConfig.programs.niri.enable) [
       {
-        matches = [{app-id = "^chatgpt$";}];
+        matches = [{app-id = "^(chatgpt|com\\.github\\.dagmoller\\.whatsapp-electron)$";}];
         open-floating = true;
         default-column-width.fixed = 480;
         default-window-height.fixed = 791;
@@ -108,7 +108,7 @@ in {
       {
         matches = [
           {
-            app-id = "^chatgpt$";
+            app-id = "^(chatgpt|com\\.github\\.dagmoller\\.whatsapp-electron)$";
             is-floating = true;
           }
         ];
