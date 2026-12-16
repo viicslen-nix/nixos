@@ -1,4 +1,10 @@
-{lib, ...}: {
+{
+  lib,
+  pkgs,
+  ...
+}: {
+  home.packages = [pkgs.whatsapp-electron];
+
   dconf.settings = {
     "org/gnome/shell/extensions/arcmenu" = {
       menu-button-border-color = lib.hm.gvariant.mkTuple [true "transparent"];

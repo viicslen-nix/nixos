@@ -4,6 +4,7 @@
     orca-slicer
     platformio
     local.betterbird
+    whatsapp-electron
   ];
 
   modules.programs.t3code.serve.tailscaleServe = true;
