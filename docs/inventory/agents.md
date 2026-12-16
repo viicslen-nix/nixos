@@ -12,28 +12,28 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 
 | Package | Version | Source |
 | --- | --- | --- |
-| bat | 0.26.1 | `presets/base` |
+| bat | 0.27.0 | `presets/base` |
 | btop | 1.4.8 | `presets/base` |
 | busybox | 1.37.0 | `presets/base` |
-| curl | 8.22.0 | `presets/base` |
+| curl | 8.23.0 | `presets/base` |
 | dev-shell |  | `presets/base` |
-| fzf | 0.74.5 | `presets/base` |
-| git | 2.56.0 | `presets/base` |
-| glib | 2.88.3 | `presets/base` |
+| fzf | 0.75.0 | `presets/base` |
+| git | 2.56.1 | `presets/base` |
+| glib | 2.90.1 | `presets/base` |
 | glibc | 2.44 | `presets/base` |
-| jc | 1.26.0 | `presets/base` |
+| jc | 1.26.3 | `presets/base` |
 | jq | 1.8.2 | `presets/base` |
 | just | 1.59.0 | `presets/base` |
-| libsecret | 0.21.7 | `presets/base` |
+| libsecret | 0.21.8.2 | `presets/base` |
 | lsd | 1.2.0 | `presets/base` |
 | lshw | 02.20 | `presets/base` |
 | nil | 2026-07-23 | `presets/base` |
 | nixd | 2.9.4 | `presets/base` |
 | nixos-upgrade |  | `presets/base` |
-| nushell | 0.116.1 | `presets/base` |
+| nushell | 0.117.0 | `presets/base` |
 | pigz | 2.8 | `presets/base` |
-| pv | 1.12.0 | `presets/base` |
-| ripgrep | 15.2.0 | `presets/base` |
+| pv | 1.12.7 | `presets/base` |
+| ripgrep | 16.0.0 | `presets/base` |
 | search-package-files |  | `presets/base` |
 | system-upgrade |  | `presets/base` |
 | tlrc | 1.13.1 | `presets/base` |
@@ -41,27 +41,27 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | tmux-session |  | `presets/base` |
 | unzip | 6.0 | `presets/base` |
 | wget | 1.25.0 | `presets/base` |
-| zoxide | 0.10.0 | `presets/base` |
-| corepack | 0.36.0 | `modules/nixos/programs/corepack` |
+| zoxide | 0.11.0 | `presets/base` |
+| corepack | 0.37.0 | `modules/nixos/programs/corepack` |
 | docker-buildx | 0.38.1 | `modules/nixos/programs/docker` |
-| docker-credential-helpers | 0.9.12 | `modules/nixos/programs/docker` |
+| docker-credential-helpers | 0.9.13 | `modules/nixos/programs/docker` |
 | mkcert | 1.4.4 | `modules/nixos/programs/mkcert` |
 | mkcert-dev |  | `modules/nixos/programs/mkcert` |
-| nss | 3.112.5 | `modules/nixos/programs/mkcert` |
+| nss | 3.125.1 | `modules/nixos/programs/mkcert` |
 | kbd | 2.9.0 | `nixos/modules/config/console.nix` |
 | fontconfig | 2.18.3 | `nixos/modules/config/fonts/fontconfig.nix` |
 | glibc-locales | 2.44 | `nixos/modules/config/i18n.nix` |
-| nix | 2.34.9 | `nixos/modules/config/nix.nix` |
+| nix | 2.35.6 | `nixos/modules/config/nix.nix` |
 | nix-bash-completions | 0.6.8 | `nixos/modules/config/nix.nix` |
 | nix-info |  | `nixos/modules/config/nix.nix` |
 | acl | 2.4.0 | `nixos/modules/config/system-path.nix` |
 | attr | 2.6.0 | `nixos/modules/config/system-path.nix` |
 | bash-interactive | 5.3p20 | `nixos/modules/config/system-path.nix` |
-| bind | 9.20.30 | `nixos/modules/config/system-path.nix` |
+| bind | 9.20.31 | `nixos/modules/config/system-path.nix` |
 | bzip2 | 1.0.8 | `nixos/modules/config/system-path.nix` |
 | coreutils-full | 9.12 | `nixos/modules/config/system-path.nix` |
 | cpio | 2.15 | `nixos/modules/config/system-path.nix` |
-| curl | 8.22.0 | `nixos/modules/config/system-path.nix` |
+| curl | 8.23.0 | `nixos/modules/config/system-path.nix` |
 | diffutils | 3.12 | `nixos/modules/config/system-path.nix` |
 | findutils | 4.11.0 | `nixos/modules/config/system-path.nix` |
 | gawk | 5.4.1 | `nixos/modules/config/system-path.nix` |
@@ -71,18 +71,18 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | gnutar | 1.35 | `nixos/modules/config/system-path.nix` |
 | gzip | 1.15 | `nixos/modules/config/system-path.nix` |
 | hostname-debian | 3.25 | `nixos/modules/config/system-path.nix` |
-| iproute2 | 7.2.0 | `nixos/modules/config/system-path.nix` |
+| iproute2 | 7.3.0 | `nixos/modules/config/system-path.nix` |
 | iputils | 20250605 | `nixos/modules/config/system-path.nix` |
 | less | 710 | `nixos/modules/config/system-path.nix` |
 | libcap | 2.78 | `nixos/modules/config/system-path.nix` |
-| libressl | 4.3.2 | `nixos/modules/config/system-path.nix` |
+| libressl | 4.4.1 | `nixos/modules/config/system-path.nix` |
 | mkpasswd | 5.6.6 | `nixos/modules/config/system-path.nix` |
 | ncurses | 6.6 | `nixos/modules/config/system-path.nix` |
-| openssh | 10.6p1 | `nixos/modules/config/system-path.nix` |
-| patch | 2.8 | `nixos/modules/config/system-path.nix` |
+| openssh | 10.6p2 | `nixos/modules/config/system-path.nix` |
+| patch | 2.8.1 | `nixos/modules/config/system-path.nix` |
 | perl | 5.42.3 | `nixos/modules/config/system-path.nix` |
 | procps | 4.0.7 | `nixos/modules/config/system-path.nix` |
-| rsync | 3.5.0 | `nixos/modules/config/system-path.nix` |
+| rsync | 3.5.2 | `nixos/modules/config/system-path.nix` |
 | shadow | 4.20.3 | `nixos/modules/config/system-path.nix` |
 | strace | 7.3 | `nixos/modules/config/system-path.nix` |
 | time | 1.10 | `nixos/modules/config/system-path.nix` |
@@ -97,28 +97,28 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | nixos-enter |  | `nixos/modules/installer/tools/tools.nix` |
 | nixos-generate-config |  | `nixos/modules/installer/tools/tools.nix` |
 | nixos-install |  | `nixos/modules/installer/tools/tools.nix` |
-| nixos-option | 26.11 | `nixos/modules/installer/tools/tools.nix` |
-| nixos-rebuild-ng | 26.11 | `nixos/modules/installer/tools/tools.nix` |
+| nixos-option | 27.05 | `nixos/modules/installer/tools/tools.nix` |
+| nixos-rebuild-ng | 27.05 | `nixos/modules/installer/tools/tools.nix` |
 | nixos-version |  | `nixos/modules/installer/tools/tools.nix` |
 | man-db | 2.13.1 | `nixos/modules/misc/man-db.nix` |
 | direnv | 2.38.2 | `nixos/modules/programs/direnv.nix` |
 | less | 710 | `nixos/modules/programs/less.nix` |
 | nano | 9.3 | `nixos/modules/programs/nano.nix` |
-| nh | 4.4.2 | `nixos/modules/programs/nh.nix` |
+| nh | 4.5.2 | `nixos/modules/programs/nh.nix` |
 | bash-interactive | 5.3p20 | `nixos/modules/programs/shadow.nix` |
 | nix-zsh-completions | 0.5.1-unstable-2025-12-12 | `nixos/modules/programs/zsh/zsh.nix` |
 | zsh | 5.9.2 | `nixos/modules/programs/zsh/zsh.nix` |
 | linux-pam | 1.7.2 | `nixos/modules/security/pam.nix` |
 | sudo | 1.9.17p2 | `nixos/modules/security/sudo.nix` |
-| tailscale | 1.104.4 | `nixos/modules/services/networking/tailscale.nix` |
-| dbus | 1.16.2 | `nixos/modules/services/system/dbus.nix` |
+| tailscale | 1.106.4 | `nixos/modules/services/networking/tailscale.nix` |
+| dbus | 1.16.4 | `nixos/modules/services/system/dbus.nix` |
 | dbus-broker | 37 | `nixos/modules/services/system/dbus.nix` |
 | kexec-tools | 2.0.32 | `nixos/modules/system/boot/kexec.nix` |
-| systemd | 262 | `nixos/modules/system/boot/systemd.nix` |
+| systemd | 262.2 | `nixos/modules/system/boot/systemd.nix` |
 | bcache-tools | 1.1 | `nixos/modules/tasks/bcache.nix` |
 | dosfstools | 4.2 | `nixos/modules/tasks/filesystems.nix` |
-| envfs | 1.2.0 | `nixos/modules/tasks/filesystems/envfs.nix` |
-| docker | 29.9.2 | `nixos/modules/virtualisation/docker.nix` |
+| envfs | 1.3.1 | `nixos/modules/tasks/filesystems/envfs.nix` |
+| docker | 29.10.1 | `nixos/modules/virtualisation/docker.nix` |
 
 ### Modules (13)
 
@@ -144,7 +144,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | --- | --- |
 | `programs.bash` | `nixos/modules/programs/bash/bash.nix` |
 | `programs.direnv` | `presets/base` |
-| `programs.less` | `nixos/modules/programs/environment.nix` |
+| `programs.less` | `nixos/modules/programs/less.nix` |
 | `programs.nano` | `nixos/modules/programs/nano.nix` |
 | `programs.nh` | `presets/base` |
 | `programs.zsh` | `presets/base` |
@@ -189,56 +189,56 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 
 ## User `neoscode`
 
-### Packages (124)
+### Packages (123)
 
 | Package | Version | Source |
 | --- | --- | --- |
-| act | 0.2.92 | `presets/dev/home.nix` |
-| atlas | 1.3.0 | `presets/dev/home.nix` |
+| act | 0.2.99 | `presets/dev/home.nix` |
+| atlas | 1.4.0 | `presets/dev/home.nix` |
 | awscli2 | 2.36.31 | `presets/dev/home.nix` |
 | bc | 1.08.2 | `presets/dev/home.nix` |
 | blacksmith | 0.5.3 | `presets/dev/home.nix` |
-| bun | 1.4.4 | `presets/dev/home.nix` |
-| cf | 1.0.0-beta.27 | `presets/dev/home.nix` |
-| cloudflared | 2026.10.7 | `presets/dev/home.nix` |
-| cmake | 4.4.4 | `presets/dev/home.nix` |
-| composer | 2.10.3 | `presets/dev/home.nix` |
-| delta | 0.20.1 | `presets/dev/home.nix` |
-| devbox | 0.18.4 | `presets/dev/home.nix` |
+| bun | 1.4.5 | `presets/dev/home.nix` |
+| cf | 1.0.0-rc.7 | `presets/dev/home.nix` |
+| cloudflared | 2026.11.1 | `presets/dev/home.nix` |
+| cmake | 4.5.0 | `presets/dev/home.nix` |
+| composer | 2.11.3 | `presets/dev/home.nix` |
+| delta | 0.23.0 | `presets/dev/home.nix` |
+| devbox | 0.22.0 | `presets/dev/home.nix` |
 | gcc | 16.2.0 | `presets/dev/home.nix` |
 | gcc-wrapper | 13.5.0 | `presets/dev/home.nix` |
 | generate-cert |  | `presets/dev/home.nix` |
-| gh-dash | 4.26.2 | `presets/dev/home.nix` |
+| gh-dash | 4.27.0 | `presets/dev/home.nix` |
 | git-carve-submodule |  | `presets/dev/home.nix` |
-| gitura-bridge | 2.2.0 | `presets/dev/home.nix` |
-| glab | 1.126.0 | `presets/dev/home.nix` |
+| gitura-bridge | 2.7.0 | `presets/dev/home.nix` |
+| glab | 1.135.0 | `presets/dev/home.nix` |
 | gnumake | 4.4.1 | `presets/dev/home.nix` |
-| go | 1.26.10 | `presets/dev/home.nix` |
+| go | 1.27.4 | `presets/dev/home.nix` |
 | gosec | 2.30.0 | `presets/dev/home.nix` |
 | graphviz | 15.1.1 | `presets/dev/home.nix` |
-| kubectl | 1.37.2 | `presets/dev/home.nix` |
-| kubernetes-helm | 4.3.1 | `presets/dev/home.nix` |
+| kubectl | 1.37.3 | `presets/dev/home.nix` |
+| kubernetes-helm | 4.3.3 | `presets/dev/home.nix` |
 | laravel-cli | 0.5.5 | `presets/dev/home.nix` |
-| laravel-cloud-cli | 0.8.8 | `presets/dev/home.nix` |
-| lazygit | 0.66.2 | `presets/dev/home.nix` |
-| nix-alien | 0.1.0+git_07c41bf | `presets/dev/home.nix` |
-| nix-init | 0.3.6 | `presets/dev/home.nix` |
+| laravel-cloud-cli | 0.8.11 | `presets/dev/home.nix` |
+| lazygit | 0.66.3 | `presets/dev/home.nix` |
+| nix-alien | 0.1.0+git_a9d3619 | `presets/dev/home.nix` |
+| nix-init | 0.3.7 | `presets/dev/home.nix` |
 | node-gyp | 13.1.0 | `presets/dev/home.nix` |
-| nodejs | 22.23.4 | `presets/dev/home.nix` |
+| nodejs | 22.24.0 | `presets/dev/home.nix` |
 | odiff |  | `presets/dev/home.nix` |
 | opus-tools | 0.2 | `presets/dev/home.nix` |
 | opusfile | 0.12 | `presets/dev/home.nix` |
 | opustags | 1.10.1 | `presets/dev/home.nix` |
 | perl5.42.3-Percona-Toolkit | 3.7.1-4 | `presets/dev/home.nix` |
-| php-with-extensions | 8.5.12 | `presets/dev/home.nix` |
+| php-with-extensions | 8.5.13 | `presets/dev/home.nix` |
 | pkg-config-wrapper | 0.29.2 | `presets/dev/home.nix` |
-| pun | 0.4.8 | `presets/dev/home.nix` |
-| python3 | 3.14.8 | `presets/dev/home.nix` |
-| tuicr | 0.28.0 | `presets/dev/home.nix` |
-| uv | 0.13.5 | `presets/dev/home.nix` |
-| vite-plus | 1.4.0 | `presets/dev/home.nix` |
-| wrangler | 4.156.0 | `presets/dev/home.nix` |
-| zig | 0.17.0 | `presets/dev/home.nix` |
+| pun | 0.4.12 | `presets/dev/home.nix` |
+| python3 | 3.14.10 | `presets/dev/home.nix` |
+| tuicr | 0.31.0 | `presets/dev/home.nix` |
+| uv | 0.13.10 | `presets/dev/home.nix` |
+| vite-plus | 1.5.0 | `presets/dev/home.nix` |
+| wrangler | 4.168.0 | `presets/dev/home.nix` |
+| zig | 0.17.1 | `presets/dev/home.nix` |
 | android-tools | 37.0.0p1 | `presets/personal/home.nix` |
 | asciinema | 3.2.1 | `presets/personal/home.nix` |
 | nixvim |  | `presets/personal/home.nix` |
@@ -255,7 +255,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | coderabbit | 0.9.9 | `flakes/ai/hmModules/ai` |
 | mcp-gateway | 3.5.1 | `flakes/ai/hmModules/ai` |
 | mempalace | 3.12.0 | `flakes/ai/hmModules/ai` |
-| open-code-review | 1.14.13 | `flakes/ai/hmModules/ai` |
+| open-code-review | 1.14.14 | `flakes/ai/hmModules/ai` |
 | openwiki | 0.9.0 | `flakes/ai/hmModules/ai` |
 | agy |  | `flakes/ai/hmModules/ai/proxy.nix` |
 | agy-direct |  | `flakes/ai/hmModules/ai/proxy.nix` |
@@ -267,17 +267,17 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | opencode-default |  | `flakes/ai/hmModules/opencode/v2.nix` |
 | opencode2 |  | `flakes/ai/hmModules/opencode/v2.nix` |
 | t3 |  | `flakes/ai/hmModules/t3code` |
-| t3code | 0.1.17-nightly.20261214.6195 | `flakes/ai/hmModules/t3code` |
-| hunkdiff | 0.20.0 | `flakes/home/modules/hunk` |
-| jujutsu | 0.46.0 | `flakes/home/modules/jujutsu` |
+| t3code | 0.1.17-nightly.20261215.6253 | `flakes/ai/hmModules/t3code` |
+| hunkdiff | 0.24.1 | `flakes/home/modules/hunk` |
+| jujutsu | 0.48.0 | `flakes/home/modules/jujutsu` |
 | lazyjj | 0.6.1 | `flakes/home/modules/jujutsu` |
 | meld | 3.24.1 | `flakes/home/modules/jujutsu` |
 | mergiraf | 0.20.0 | `flakes/home/modules/jujutsu` |
-| jj-starship | 0.7.1-292224a | `flakes/home/modules/starship` |
+| jj-starship | 0.7.4-10e1e20 | `flakes/home/modules/starship` |
 | starship-smart-dir |  | `flakes/home/modules/starship` |
 | awscli2 | 2.36.31 | `home.nix` |
 | discord-logs-mcp |  | `home.nix` |
-| google-cloud-sdk | 591.0.0 | `home.nix` |
+| google-cloud-sdk | 594.0.0 | `home.nix` |
 | grafana-mcp |  | `home.nix` |
 | linode-cli | 5.56.2 | `home.nix` |
 | mcp-toolbox | 1.8.0 | `home.nix` |
@@ -289,33 +289,33 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | dummy-xdg-mime-dirs2 |  | `modules/misc/xdg/mime.nix` |
 | shared-mime-info | 2.5.1 | `modules/misc/xdg/mime.nix` |
 | antigravity-cli | 1.5.30 | `modules/programs/antigravity-cli.nix` |
-| atuin | 18.24.4 | `modules/programs/atuin.nix` |
+| atuin | 18.26.0 | `modules/programs/atuin.nix` |
 | bash-interactive | 5.3p20 | `modules/programs/bash.nix` |
 | btop | 1.4.8 | `modules/programs/btop.nix` |
-| carapace | 1.8.1 | `modules/programs/carapace.nix` |
+| carapace | 1.8.5 | `modules/programs/carapace.nix` |
 | claude-code | 2.1.346 | `modules/programs/claude-code` |
 | codex | 0.177.3 | `modules/programs/codex` |
 | direnv | 2.38.2 | `modules/programs/direnv.nix` |
 | fish | 4.9.3 | `modules/programs/fish.nix` |
 | hm-session-vars.fish |  | `modules/programs/fish.nix` |
-| fzf | 0.74.5 | `modules/programs/fzf.nix` |
-| gh | 2.103.3 | `modules/programs/gh.nix` |
-| git | 2.56.0 | `modules/programs/git.nix` |
+| fzf | 0.75.0 | `modules/programs/fzf.nix` |
+| gh | 2.106.1 | `modules/programs/gh.nix` |
+| git | 2.56.1 | `modules/programs/git.nix` |
 | copilot-cli | 1.0.125 | `modules/programs/github-copilot-cli.nix` |
 | helix | 25.07.1 | `modules/programs/helix.nix` |
 | herdr | 0.9.5 | `modules/programs/herdr.nix` |
-| hstr | 3.2 | `modules/programs/hstr.nix` |
-| jujutsu | 0.46.0 | `modules/programs/jujutsu.nix` |
-| k9s | 0.51.0 | `modules/programs/k9s.nix` |
-| nushell | 0.116.1 | `modules/programs/nushell.nix` |
+| hstr | 3.3 | `modules/programs/hstr.nix` |
+| jujutsu | 0.48.0 | `modules/programs/jujutsu.nix` |
+| k9s | 0.60.0 | `modules/programs/k9s.nix` |
+| nushell | 0.117.0 | `modules/programs/nushell.nix` |
 | starship | 1.27.0 | `modules/programs/starship.nix` |
 | tmux | 3.8 | `modules/programs/tmux.nix` |
 | tmuxinator | 3.4.2 | `modules/programs/tmuxinator.nix` |
-| worktrunk | 0.83.0 | `modules/programs/worktrunk.nix` |
-| zoxide | 0.10.0 | `modules/programs/zoxide.nix` |
+| worktrunk | 0.85.1 | `modules/programs/worktrunk.nix` |
+| zoxide | 0.11.0 | `modules/programs/zoxide.nix` |
 | nix-zsh-completions | 0.5.1-unstable-2025-12-12 | `modules/programs/zsh` |
 | zsh | 5.9.2 | `modules/programs/zsh` |
-| oh-my-zsh | 2026-08-16 | `modules/programs/zsh/plugins/oh-my-zsh.nix` |
+| oh-my-zsh | 2026-12-04 | `modules/programs/zsh/plugins/oh-my-zsh.nix` |
 
 ### Modules (33)
 

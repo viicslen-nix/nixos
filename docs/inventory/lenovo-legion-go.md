@@ -8,32 +8,32 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 
 ## System
 
-### Packages (299)
+### Packages (300)
 
 | Package | Version | Source |
 | --- | --- | --- |
-| bat | 0.26.1 | `presets/base` |
+| bat | 0.27.0 | `presets/base` |
 | btop | 1.4.8 | `presets/base` |
 | busybox | 1.37.0 | `presets/base` |
-| curl | 8.22.0 | `presets/base` |
+| curl | 8.23.0 | `presets/base` |
 | dev-shell |  | `presets/base` |
-| fzf | 0.74.5 | `presets/base` |
-| git | 2.56.0 | `presets/base` |
-| glib | 2.88.3 | `presets/base` |
+| fzf | 0.75.0 | `presets/base` |
+| git | 2.56.1 | `presets/base` |
+| glib | 2.90.1 | `presets/base` |
 | glibc | 2.44 | `presets/base` |
-| jc | 1.26.0 | `presets/base` |
+| jc | 1.26.3 | `presets/base` |
 | jq | 1.8.2 | `presets/base` |
 | just | 1.59.0 | `presets/base` |
-| libsecret | 0.21.7 | `presets/base` |
+| libsecret | 0.21.8.2 | `presets/base` |
 | lsd | 1.2.0 | `presets/base` |
 | lshw | 02.20 | `presets/base` |
 | nil | 2026-07-23 | `presets/base` |
 | nixd | 2.9.4 | `presets/base` |
 | nixos-upgrade |  | `presets/base` |
-| nushell | 0.116.1 | `presets/base` |
+| nushell | 0.117.0 | `presets/base` |
 | pigz | 2.8 | `presets/base` |
-| pv | 1.12.0 | `presets/base` |
-| ripgrep | 15.2.0 | `presets/base` |
+| pv | 1.12.7 | `presets/base` |
+| ripgrep | 16.0.0 | `presets/base` |
 | search-package-files |  | `presets/base` |
 | system-upgrade |  | `presets/base` |
 | tlrc | 1.13.1 | `presets/base` |
@@ -41,13 +41,13 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | tmux-session |  | `presets/base` |
 | unzip | 6.0 | `presets/base` |
 | wget | 1.25.0 | `presets/base` |
-| zoxide | 0.10.0 | `presets/base` |
+| zoxide | 0.11.0 | `presets/base` |
 | bluez | 5.87 | `presets/desktop` |
 | bluez-tools | 0-unstable-2020-10-24 | `presets/desktop` |
 | cava | 1.0.0 | `presets/desktop` |
 | dms-shell | 2.2-beta+date=2026-11-30_f1cb534 | `presets/desktop` |
-| glib | 2.88.3 | `presets/desktop` |
-| hunspell | 1.7.3 | `presets/desktop` |
+| glib | 2.90.1 | `presets/desktop` |
+| hunspell | 1.7.5 | `presets/desktop` |
 | hunspell-dict-en-us-wordlist | 2026.02.25 | `presets/desktop` |
 | khal | 0.14.1 | `presets/desktop` |
 | libinput | 1.31.3 | `presets/desktop` |
@@ -57,36 +57,36 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | wmctrl | 1.07 | `presets/desktop` |
 | maliit-framework | 2.3.0-unstable-2024-06-24 | `hosts/lenovo-legion-go` |
 | maliit-keyboard | 2.3.1-unstable-2024-09-04 | `hosts/lenovo-legion-go` |
-| protonplus | 0.6.8 | `hosts/lenovo-legion-go` |
+| protonplus | 0.6.10 | `hosts/lenovo-legion-go` |
 | qtvirtualkeyboard | 6.12.0 | `hosts/lenovo-legion-go` |
 | wvkbd | 0.21 | `hosts/lenovo-legion-go` |
 | docker-buildx | 0.38.1 | `modules/nixos/programs/docker` |
-| docker-credential-helpers | 0.9.12 | `modules/nixos/programs/docker` |
-| gamescope | 3.16.30.1 | `modules/steam/steam.nix` |
-| gamescope-session | 3.16.30-3 | `modules/steam/steam.nix` |
-| holo-polkit-helpers | 20260930.1 | `modules/steam/steam.nix` |
+| docker-credential-helpers | 0.9.13 | `modules/nixos/programs/docker` |
+| gamescope | 3.17.0 | `modules/steam/steam.nix` |
+| gamescope-session | 3.17.0-3 | `modules/steam/steam.nix` |
+| holo-polkit-helpers | 20261028.1 | `modules/steam/steam.nix` |
 | steamos-manager | 26.4.1 | `modules/steam/steam.nix` |
 | cecd | 0.3.0 | `modules/steamos/cec.nix` |
 | kbd | 2.9.0 | `nixos/modules/config/console.nix` |
 | fontconfig | 2.18.3 | `nixos/modules/config/fonts/fontconfig.nix` |
 | X11-fonts |  | `nixos/modules/config/fonts/fontdir.nix` |
 | glibc-locales | 2.44 | `nixos/modules/config/i18n.nix` |
-| nix | 2.34.9 | `nixos/modules/config/nix.nix` |
+| nix | 2.35.6 | `nixos/modules/config/nix.nix` |
 | nix-bash-completions | 0.6.8 | `nixos/modules/config/nix.nix` |
 | nix-info |  | `nixos/modules/config/nix.nix` |
-| breeze | 6.8.2 | `nixos/modules/config/qt.nix` |
-| kio | 6.31.0 | `nixos/modules/config/qt.nix` |
-| plasma-integration | 6.8.2 | `nixos/modules/config/qt.nix` |
-| systemsettings | 6.8.2 | `nixos/modules/config/qt.nix` |
+| breeze | 6.8.4 | `nixos/modules/config/qt.nix` |
+| kio | 6.32.0 | `nixos/modules/config/qt.nix` |
+| plasma-integration | 6.8.4 | `nixos/modules/config/qt.nix` |
+| systemsettings | 6.8.4 | `nixos/modules/config/qt.nix` |
 | openresolv | 3.17.4 | `nixos/modules/config/resolvconf.nix` |
 | acl | 2.4.0 | `nixos/modules/config/system-path.nix` |
 | attr | 2.6.0 | `nixos/modules/config/system-path.nix` |
 | bash-interactive | 5.3p20 | `nixos/modules/config/system-path.nix` |
-| bind | 9.20.30 | `nixos/modules/config/system-path.nix` |
+| bind | 9.20.31 | `nixos/modules/config/system-path.nix` |
 | bzip2 | 1.0.8 | `nixos/modules/config/system-path.nix` |
 | coreutils-full | 9.12 | `nixos/modules/config/system-path.nix` |
 | cpio | 2.15 | `nixos/modules/config/system-path.nix` |
-| curl | 8.22.0 | `nixos/modules/config/system-path.nix` |
+| curl | 8.23.0 | `nixos/modules/config/system-path.nix` |
 | diffutils | 3.12 | `nixos/modules/config/system-path.nix` |
 | findutils | 4.11.0 | `nixos/modules/config/system-path.nix` |
 | gawk | 5.4.1 | `nixos/modules/config/system-path.nix` |
@@ -96,18 +96,18 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | gnutar | 1.35 | `nixos/modules/config/system-path.nix` |
 | gzip | 1.15 | `nixos/modules/config/system-path.nix` |
 | hostname-debian | 3.25 | `nixos/modules/config/system-path.nix` |
-| iproute2 | 7.2.0 | `nixos/modules/config/system-path.nix` |
+| iproute2 | 7.3.0 | `nixos/modules/config/system-path.nix` |
 | iputils | 20250605 | `nixos/modules/config/system-path.nix` |
 | less | 710 | `nixos/modules/config/system-path.nix` |
 | libcap | 2.78 | `nixos/modules/config/system-path.nix` |
-| libressl | 4.3.2 | `nixos/modules/config/system-path.nix` |
+| libressl | 4.4.1 | `nixos/modules/config/system-path.nix` |
 | mkpasswd | 5.6.6 | `nixos/modules/config/system-path.nix` |
 | ncurses | 6.6 | `nixos/modules/config/system-path.nix` |
-| openssh | 10.6p1 | `nixos/modules/config/system-path.nix` |
-| patch | 2.8 | `nixos/modules/config/system-path.nix` |
+| openssh | 10.6p2 | `nixos/modules/config/system-path.nix` |
+| patch | 2.8.1 | `nixos/modules/config/system-path.nix` |
 | perl | 5.42.3 | `nixos/modules/config/system-path.nix` |
 | procps | 4.0.7 | `nixos/modules/config/system-path.nix` |
-| rsync | 3.5.0 | `nixos/modules/config/system-path.nix` |
+| rsync | 3.5.2 | `nixos/modules/config/system-path.nix` |
 | shadow | 4.20.3 | `nixos/modules/config/system-path.nix` |
 | strace | 7.3 | `nixos/modules/config/system-path.nix` |
 | time | 1.10 | `nixos/modules/config/system-path.nix` |
@@ -118,165 +118,166 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | fallback-cursor-theme |  | `nixos/modules/config/xdg/icons.nix` |
 | hicolor-icon-theme | 0.18 | `nixos/modules/config/xdg/icons.nix` |
 | shared-mime-info | 2.5.1 | `nixos/modules/config/xdg/mime.nix` |
-| gamescope-session | 3.16.30-3 | `nixos/modules/config/xdg/portal.nix` |
-| kwallet | 6.31.0 | `nixos/modules/config/xdg/portal.nix` |
-| plasma-workspace | 6.8.2 | `nixos/modules/config/xdg/portal.nix` |
+| gamescope-session | 3.17.0-3 | `nixos/modules/config/xdg/portal.nix` |
+| kwallet | 6.32.0 | `nixos/modules/config/xdg/portal.nix` |
+| plasma-workspace | 6.8.4 | `nixos/modules/config/xdg/portal.nix` |
 | xdg-desktop-portal | 1.22.1 | `nixos/modules/config/xdg/portal.nix` |
 | xdg-desktop-portal-gtk | 1.15.3 | `nixos/modules/config/xdg/portal.nix` |
-| xdg-desktop-portal-kde | 6.8.2 | `nixos/modules/config/xdg/portal.nix` |
+| xdg-desktop-portal-kde | 6.8.4 | `nixos/modules/config/xdg/portal.nix` |
 | xdg-utils | 1.2.1 | `nixos/modules/config/xdg/portal.nix` |
 | sound-theme-freedesktop | 0.8 | `nixos/modules/config/xdg/sounds.nix` |
 | nixos-build-vms |  | `nixos/modules/installer/tools/tools.nix` |
 | nixos-enter |  | `nixos/modules/installer/tools/tools.nix` |
 | nixos-generate-config |  | `nixos/modules/installer/tools/tools.nix` |
 | nixos-install |  | `nixos/modules/installer/tools/tools.nix` |
-| nixos-option | 26.11 | `nixos/modules/installer/tools/tools.nix` |
-| nixos-rebuild-ng | 26.11 | `nixos/modules/installer/tools/tools.nix` |
+| nixos-option | 27.05 | `nixos/modules/installer/tools/tools.nix` |
+| nixos-rebuild-ng | 27.05 | `nixos/modules/installer/tools/tools.nix` |
 | nixos-version |  | `nixos/modules/installer/tools/tools.nix` |
 | man-db | 2.13.1 | `nixos/modules/misc/man-db.nix` |
-| 1password | 8.12.42 | `nixos/modules/programs/_1password-gui.nix` |
-| 1password-cli | 2.41.1 | `nixos/modules/programs/_1password.nix` |
-| dconf | 0.49.0 | `nixos/modules/programs/dconf.nix` |
+| 1password | 8.12.48 | `nixos/modules/programs/_1password-gui.nix` |
+| 1password-cli | 2.42.0 | `nixos/modules/programs/_1password.nix` |
+| dconf | 51.0 | `nixos/modules/programs/dconf.nix` |
 | direnv | 2.38.2 | `nixos/modules/programs/direnv.nix` |
 | fuse | 3.18.2 | `nixos/modules/programs/fuse.nix` |
-| gpu-screen-recorder | 6.1.6 | `nixos/modules/programs/gpu-screen-recorder.nix` |
-| akonadi | 26.08.2 | `nixos/modules/programs/kde-pim.nix` |
-| akonadi-contacts | 26.08.2 | `nixos/modules/programs/kde-pim.nix` |
-| akonadi-import-wizard | 26.08.2 | `nixos/modules/programs/kde-pim.nix` |
-| akonadi-search | 26.08.2 | `nixos/modules/programs/kde-pim.nix` |
-| akonadiconsole | 26.08.2 | `nixos/modules/programs/kde-pim.nix` |
-| kcontacts | 6.31.0 | `nixos/modules/programs/kde-pim.nix` |
-| kdepim-runtime | 26.08.2 | `nixos/modules/programs/kde-pim.nix` |
-| kmail | 26.08.2 | `nixos/modules/programs/kde-pim.nix` |
-| kmail-account-wizard | 26.08.2 | `nixos/modules/programs/kde-pim.nix` |
-| kontact | 26.08.2 | `nixos/modules/programs/kde-pim.nix` |
-| merkuro | 26.08.2 | `nixos/modules/programs/kde-pim.nix` |
+| gpu-screen-recorder | 6.2.1 | `nixos/modules/programs/gpu-screen-recorder.nix` |
+| akonadi | 26.08.3 | `nixos/modules/programs/kde-pim.nix` |
+| akonadi-contacts | 26.08.3 | `nixos/modules/programs/kde-pim.nix` |
+| akonadi-import-wizard | 26.08.3 | `nixos/modules/programs/kde-pim.nix` |
+| akonadi-search | 26.08.3 | `nixos/modules/programs/kde-pim.nix` |
+| akonadiconsole | 26.08.3 | `nixos/modules/programs/kde-pim.nix` |
+| kcontacts | 6.32.0 | `nixos/modules/programs/kde-pim.nix` |
+| kdepim-runtime | 26.08.3 | `nixos/modules/programs/kde-pim.nix` |
+| kmail | 26.08.3 | `nixos/modules/programs/kde-pim.nix` |
+| kmail-account-wizard | 26.08.3 | `nixos/modules/programs/kde-pim.nix` |
+| kontact | 26.08.3 | `nixos/modules/programs/kde-pim.nix` |
+| merkuro | 26.08.3 | `nixos/modules/programs/kde-pim.nix` |
 | less | 710 | `nixos/modules/programs/less.nix` |
 | nano | 9.3 | `nixos/modules/programs/nano.nix` |
-| nh | 4.4.2 | `nixos/modules/programs/nh.nix` |
+| nh | 4.5.2 | `nixos/modules/programs/nh.nix` |
 | ld-library-path |  | `nixos/modules/programs/nix-ld.nix` |
 | bash-interactive | 5.3p20 | `nixos/modules/programs/shadow.nix` |
 | steam | 1.0.0.87 | `nixos/modules/programs/steam.nix` |
 | steam-run | 1.0.0.87 | `nixos/modules/programs/steam.nix` |
-| code | 1.144.0 | `nixos/modules/programs/vscode.nix` |
-| xwayland | 24.1.14 | `nixos/modules/programs/xwayland.nix` |
+| code | 1.150.0 | `nixos/modules/programs/vscode.nix` |
+| xwayland | 24.1.15 | `nixos/modules/programs/xwayland.nix` |
 | nix-zsh-completions | 0.5.1-unstable-2025-12-12 | `nixos/modules/programs/zsh/zsh.nix` |
 | zsh | 5.9.2 | `nixos/modules/programs/zsh/zsh.nix` |
 | linux-pam | 1.7.2 | `nixos/modules/security/pam.nix` |
-| polkit | 127 | `nixos/modules/security/polkit.nix` |
+| polkit | 128 | `nixos/modules/security/polkit.nix` |
 | rtkit | 0.14 | `nixos/modules/security/rtkit.nix` |
 | sudo | 1.9.17p2 | `nixos/modules/security/sudo.nix` |
-| orca | 50.2 | `nixos/modules/services/accessibility/orca.nix` |
+| orca | 51.1 | `nixos/modules/services/accessibility/orca.nix` |
 | speech-dispatcher | 0.12.1 | `nixos/modules/services/accessibility/speechd.nix` |
-| ark | 26.08.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| aurorae | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| baloo | 6.31.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| baloo-widgets | 26.08.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| bluedevil | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| bluez-qt | 6.31.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| breeze | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| breeze-gtk | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| breeze-icons | 6.31.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| discover | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| dolphin | 26.08.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| dolphin-plugins | 26.08.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| drkonqi | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| elisa | 26.08.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| ffmpegthumbs | 26.08.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| flatpak-kcm | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| frameworkintegration | 6.31.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| gwenview | 26.08.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| ark | 26.08.3 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| aurorae | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| baloo | 6.32.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| baloo-widgets | 26.08.3 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| bluedevil | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| bluez-qt | 6.32.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| breeze | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| breeze-gtk | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| breeze-icons | 6.32.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| colord-kde | 26.08.3 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| discover | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| dolphin | 26.08.3 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| dolphin-plugins | 26.08.3 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| drkonqi | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| elisa | 26.08.3 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| ffmpegthumbs | 26.08.3 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| flatpak-kcm | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| frameworkintegration | 6.32.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| gwenview | 26.08.3 | `nixos/modules/services/desktop-managers/plasma6.nix` |
 | hicolor-icon-theme | 0.18 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| kactivitymanagerd | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| kate | 26.08.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| kauth | 6.31.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| kcmutils | 6.31.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| kconfig | 6.31.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| kcoreaddons | 6.31.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| kde-cli-tools | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| kde-gtk-config | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| kde-inotify-survey | 26.08.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| kded | 6.31.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| kdegraphics-thumbnailers | 26.08.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| kdeplasma-addons | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| kfilemetadata | 6.31.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| kglobalacceld | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| kguiaddons | 6.31.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| khelpcenter | 26.08.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| kiconthemes | 6.31.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| kimageformats | 6.31.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| kinfocenter | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| kio | 6.31.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| kio-admin | 26.08.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| kio-extras | 26.08.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| kactivitymanagerd | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| kate | 26.08.3 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| kauth | 6.32.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| kcmutils | 6.32.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| kconfig | 6.32.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| kcoreaddons | 6.32.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| kde-cli-tools | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| kde-gtk-config | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| kde-inotify-survey | 26.08.3 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| kded | 6.32.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| kdegraphics-thumbnailers | 26.08.3 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| kdeplasma-addons | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| kfilemetadata | 6.32.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| kglobalacceld | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| kguiaddons | 6.32.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| khelpcenter | 26.08.3 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| kiconthemes | 6.32.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| kimageformats | 6.32.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| kinfocenter | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| kio | 6.32.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| kio-admin | 26.08.3 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| kio-extras | 26.08.3 | `nixos/modules/services/desktop-managers/plasma6.nix` |
 | kio-extras-kf5 | 24.02.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
 | kio-fuse | 5.1.1 | `nixos/modules/services/desktop-managers/plasma6.nix` |
 | kio5-plugins-only |  | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| kmenuedit | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| knighttime | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| konsole | 26.08.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| kpackage | 6.31.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| krdp | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| kscreen | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| kscreenlocker | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| kservice | 6.31.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| ksystemstats | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| ktexteditor | 6.31.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| kunifiedpush | 26.08.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| kwallet | 6.31.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| kwallet-pam | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| kwalletmanager | 26.08.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| kwayland-integration | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| kwin | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| kwrited | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| libkscreen | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| libksysguard | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| libplasma | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| milou | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| kmenuedit | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| knighttime | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| konsole | 26.08.3 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| kpackage | 6.32.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| krdp | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| kscreen | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| kscreenlocker | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| kservice | 6.32.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| ksystemstats | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| ktexteditor | 6.32.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| kunifiedpush | 26.08.3 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| kwallet | 6.32.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| kwallet-pam | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| kwalletmanager | 26.08.3 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| kwayland-integration | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| kwin | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| kwrited | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| libkscreen | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| libksysguard | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| libplasma | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| milou | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
 | obexftp | 0.24.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| ocean-sound-theme | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| okular | 26.08.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| ocean-sound-theme | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| okular | 26.08.3 | `nixos/modules/services/desktop-managers/plasma6.nix` |
 | openobex | 1.7.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
 | phonon-vlc | 0.12.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| plasma-activities | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| plasma-browser-integration | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| plasma-desktop | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| plasma-integration | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| plasma-keyboard | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| plasma-nm | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| plasma-pa | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| plasma-systemmonitor | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| plasma-workspace | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| plasma-workspace-wallpapers | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| polkit-kde-agent-1 | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| powerdevil | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| print-manager | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| qqc2-breeze-style | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| qqc2-desktop-style | 6.31.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| qrca | 26.08.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| plasma-activities | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| plasma-browser-integration | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| plasma-desktop | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| plasma-integration | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| plasma-keyboard | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| plasma-nm | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| plasma-pa | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| plasma-systemmonitor | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| plasma-workspace | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| plasma-workspace-wallpapers | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| polkit-kde-agent-1 | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| powerdevil | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| print-manager | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| qqc2-breeze-style | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| qqc2-desktop-style | 6.32.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| qrca | 26.08.3 | `nixos/modules/services/desktop-managers/plasma6.nix` |
 | qtbase | 6.12.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
 | qtimageformats | 6.12.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
 | qtsvg | 6.12.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
 | qttools | 6.12.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
 | qtvirtualkeyboard | 6.12.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
 | qtwayland | 6.12.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| solid | 6.31.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| spectacle | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| systemsettings | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| union | 6.8.2 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| solid | 6.32.0 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| spectacle | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| systemsettings | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
+| union | 6.8.4 | `nixos/modules/services/desktop-managers/plasma6.nix` |
 | xdg-user-dirs | 0.20 | `nixos/modules/services/desktop-managers/plasma6.nix` |
 | accountsservice | 26.27.3 | `nixos/modules/services/desktops/accountsservice.nix` |
-| flatpak | 1.18.4 | `nixos/modules/services/desktops/flatpak.nix` |
+| flatpak | 1.18.6 | `nixos/modules/services/desktops/flatpak.nix` |
 | fuse | 3.18.2 | `nixos/modules/services/desktops/flatpak.nix` |
 | geoclue | 2.8.2 | `nixos/modules/services/desktops/geoclue2.nix` |
-| at-spi2-core | 2.60.6 | `nixos/modules/services/desktops/gnome/at-spi2-core.nix` |
-| gvfs | 1.60.3 | `nixos/modules/services/desktops/gvfs.nix` |
-| pipewire | 1.6.8-1.6 | `nixos/modules/services/desktops/pipewire/pipewire.nix` |
-| wireplumber | 0.5.18-1.2 | `nixos/modules/services/desktops/pipewire/wireplumber.nix` |
+| at-spi2-core | 2.62.1 | `nixos/modules/services/desktops/gnome/at-spi2-core.nix` |
+| gvfs | 1.62.0 | `nixos/modules/services/desktops/gvfs.nix` |
+| pipewire | 1.6.11-jupiter0-jovian2 | `nixos/modules/services/desktops/pipewire/pipewire.nix` |
+| wireplumber | 0.5.18-1.4 | `nixos/modules/services/desktops/pipewire/wireplumber.nix` |
 | seatd | 0.9.3 | `nixos/modules/services/desktops/seatd.nix` |
 | sddm | 0.21.0 | `nixos/modules/services/display-managers/sddm.nix` |
 | bluez | 5.87 | `nixos/modules/services/hardware/bluetooth.nix` |
-| fwupd | 2.1.9 | `nixos/modules/services/hardware/fwupd.nix` |
+| fwupd | 2.1.10 | `nixos/modules/services/hardware/fwupd.nix` |
 | handheld-daemon | 4.1.12 | `nixos/modules/services/hardware/handheld-daemon.nix` |
 | handheld-daemon-ui | 3.4.2 | `nixos/modules/services/hardware/handheld-daemon.nix` |
 | inputplumber | 0.78.0 | `nixos/modules/services/hardware/inputplumber.nix` |
@@ -289,26 +290,26 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | modemmanager | 1.24.2 | `nixos/modules/services/networking/modemmanager.nix` |
 | networkmanager | 1.58.1 | `nixos/modules/services/networking/networkmanager.nix` |
 | wpa_supplicant | 2.12 | `nixos/modules/services/networking/wpa_supplicant.nix` |
-| cups | 2.4.19 | `nixos/modules/services/printing/cupsd.nix` |
+| cups | 2.4.20 | `nixos/modules/services/printing/cupsd.nix` |
 | cups-pk-helper | 0.2.6 | `nixos/modules/services/printing/cupsd.nix` |
 | xdg-utils | 1.2.1 | `nixos/modules/services/printing/cupsd.nix` |
-| scx_rustscheds | 1.1.4 | `nixos/modules/services/scheduling/scx.nix` |
-| dbus | 1.16.2 | `nixos/modules/services/system/dbus.nix` |
+| dbus | 1.16.4 | `nixos/modules/services/system/dbus.nix` |
 | dbus-broker | 37 | `nixos/modules/services/system/dbus.nix` |
+| colord | 1.4.8 | `nixos/modules/services/x11/colord.nix` |
 | kexec-tools | 2.0.32 | `nixos/modules/system/boot/kexec.nix` |
 | kmod | 31 | `nixos/modules/system/boot/modprobe.nix` |
 | plymouth | 26.134.222 | `nixos/modules/system/boot/plymouth.nix` |
-| systemd | 262 | `nixos/modules/system/boot/systemd.nix` |
+| systemd | 262.2 | `nixos/modules/system/boot/systemd.nix` |
 | bcache-tools | 1.1 | `nixos/modules/tasks/bcache.nix` |
-| cpupower | 7.3.0 | `nixos/modules/tasks/cpu-freq.nix` |
+| cpupower | 7.3.6 | `nixos/modules/tasks/cpu-freq.nix` |
 | dosfstools | 4.2 | `nixos/modules/tasks/filesystems.nix` |
 | e2fsprogs | 1.47.4 | `nixos/modules/tasks/filesystems.nix` |
-| mtools | 4.0.49 | `nixos/modules/tasks/filesystems.nix` |
-| envfs | 1.2.0 | `nixos/modules/tasks/filesystems/envfs.nix` |
+| mtools | 4.0.50 | `nixos/modules/tasks/filesystems.nix` |
+| envfs | 1.3.1 | `nixos/modules/tasks/filesystems/envfs.nix` |
 | lvm2 | 2.03.41 | `nixos/modules/tasks/lvm.nix` |
-| docker | 29.9.2 | `nixos/modules/virtualisation/docker.nix` |
+| docker | 29.10.1 | `nixos/modules/virtualisation/docker.nix` |
 | iptables | 1.8.13 | `nixos/modules/virtualisation/libvirtd.nix` |
-| libressl | 4.3.2 | `nixos/modules/virtualisation/libvirtd.nix` |
+| libressl | 4.4.1 | `nixos/modules/virtualisation/libvirtd.nix` |
 | libvirt | 12.8.0 | `nixos/modules/virtualisation/libvirtd.nix` |
 | qemu | 11.1.2 | `nixos/modules/virtualisation/libvirtd.nix` |
 
@@ -341,7 +342,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | `programs.fuse` | `nixos/modules/services/desktop-managers/plasma6.nix`, `nixos/modules/services/desktops/gvfs.nix`, `nixos/modules/services/desktops/flatpak.nix`, `nixos/modules/config/xdg/portal.nix` |
 | `programs.gpu-screen-recorder` | `presets/desktop` |
 | `programs.kde-pim` | `nixos/modules/services/desktop-managers/plasma6.nix` |
-| `programs.less` | `nixos/modules/programs/environment.nix` |
+| `programs.less` | `nixos/modules/programs/less.nix` |
 | `programs.nano` | `nixos/modules/programs/nano.nix` |
 | `programs.nh` | `presets/base` |
 | `programs.nix-ld` | `modules/nixos/programs/ld` |
@@ -356,6 +357,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | --- | --- |
 | `services.accounts-daemon` | `nixos/modules/services/desktop-managers/plasma6.nix` |
 | `services.avahi` | `presets/desktop` |
+| `services.colord` | `nixos/modules/services/printing/cupsd.nix` |
 | `services.dbus` | `nixos/modules/system/boot/systemd.nix`, `nixos/modules/services/networking/avahi-daemon.nix` |
 | `services.desktopManager.plasma6` | `hosts/lenovo-legion-go` |
 | `services.displayManager` | `nixos/modules/services/display-managers/sddm.nix`, `nixos/modules/services/display-managers/generic.nix` |
@@ -379,7 +381,6 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | `services.orca` | `modules/steam/steam.nix`, `nixos/modules/services/desktop-managers/plasma6.nix` |
 | `services.pipewire` | `modules/nixos/core/sound`, `modules/devices/steamdeck/sound.nix` |
 | `services.printing` | `presets/desktop` |
-| `services.scx` | `modules/steam/steam.nix` |
 | `services.seatd` | `hosts/lenovo-legion-go` |
 | `services.speechd` | `nixos/modules/services/accessibility/orca.nix` |
 | `services.system-config-printer` | `nixos/modules/services/desktop-managers/plasma6.nix` |
@@ -407,31 +408,31 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | dms-shell | 2.2-beta+date=2026-11-30_f1cb534 | `presets/desktop` |
 | ffmpeg | 9.0.2 | `presets/desktop` |
 | file | 5.48 | `presets/desktop` |
-| glib | 2.88.3 | `presets/desktop` |
+| glib | 2.90.1 | `presets/desktop` |
 | khal | 0.14.1 | `presets/desktop` |
-| libnotify | 0.8.8 | `presets/desktop` |
+| libnotify | 0.8.9 | `presets/desktop` |
 | matugen | 4.2.0 | `presets/desktop` |
 | networkmanager | 1.58.1 | `presets/desktop` |
 | pulseaudio | 17.0 | `presets/desktop` |
 | slurp | +a3998d3 | `presets/desktop` |
-| sqlite | 3.53.3 | `presets/desktop` |
-| 1password | 8.12.42 | `modules/home-manager/functionality/defaults` |
-| ghostty | 1.4.1-dev+03bd7e7-nix | `modules/home-manager/functionality/defaults` |
-| nautilus | 50.2.2 | `modules/home-manager/functionality/defaults` |
+| sqlite | 3.54.0 | `presets/desktop` |
+| 1password | 8.12.48 | `modules/home-manager/functionality/defaults` |
+| ghostty | 1.4.1-dev+3ffe84d-nix | `modules/home-manager/functionality/defaults` |
+| nautilus | 51.1 | `modules/home-manager/functionality/defaults` |
 | showtime | 50.0 | `modules/home-manager/functionality/defaults` |
-| vivaldi-custom-ui | 8.4.4250.3 | `modules/home-manager/functionality/defaults` |
-| vscode | 1.144.0 | `modules/home-manager/functionality/defaults` |
+| vivaldi-custom-ui | 8.4.4254.33 | `modules/home-manager/functionality/defaults` |
+| vscode | 1.150.0 | `modules/home-manager/functionality/defaults` |
 | eza | 0.23.5 | `modules/home-manager/programs/sesh` |
 | sesh | 2.34.0 | `modules/home-manager/programs/sesh` |
 | sesh-list |  | `modules/home-manager/programs/sesh` |
-| vivaldi-custom-ui | 8.4.4250.3 | `modules/home-manager/programs/vivaldi` |
+| vivaldi-custom-ui | 8.4.4254.33 | `modules/home-manager/programs/vivaldi` |
 | wt-dashboard |  | `modules/home-manager/programs/worktrunk` |
-| 1password-cli | 2.41.1 | `modules/nixos/programs/one-password` |
-| jujutsu | 0.46.0 | `flakes/home/modules/jujutsu` |
+| 1password-cli | 2.42.0 | `modules/nixos/programs/one-password` |
+| jujutsu | 0.48.0 | `flakes/home/modules/jujutsu` |
 | lazyjj | 0.6.1 | `flakes/home/modules/jujutsu` |
 | meld | 3.24.1 | `flakes/home/modules/jujutsu` |
 | mergiraf | 0.20.0 | `flakes/home/modules/jujutsu` |
-| jj-starship | 0.7.1-292224a | `flakes/home/modules/starship` |
+| jj-starship | 0.7.4-10e1e20 | `flakes/home/modules/starship` |
 | starship-smart-dir |  | `flakes/home/modules/starship` |
 | bibata-cursors | 2.0.7 | `modules/config/home-cursor.nix` |
 | index.theme |  | `modules/config/home-cursor.nix` |
@@ -449,39 +450,39 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | kora-icon-theme | 1.6.5 | `modules/misc/gtk` |
 | qt5ct | 1.9 | `modules/misc/qt` |
 | qt6ct | 0.11 | `modules/misc/qt` |
-| qtstyleplugin-kvantum | 1.1.8 | `modules/misc/qt` |
-| qtstyleplugin-kvantum5 | 1.1.8 | `modules/misc/qt` |
+| qtstyleplugin-kvantum | 1.1.9 | `modules/misc/qt` |
+| qtstyleplugin-kvantum5 | 1.1.9 | `modules/misc/qt` |
 | dummy-xdg-mime-dirs1 |  | `modules/misc/xdg/mime.nix` |
 | dummy-xdg-mime-dirs2 |  | `modules/misc/xdg/mime.nix` |
 | shared-mime-info | 2.5.1 | `modules/misc/xdg/mime.nix` |
-| atuin | 18.24.4 | `modules/programs/atuin.nix` |
+| atuin | 18.26.0 | `modules/programs/atuin.nix` |
 | bash-interactive | 5.3p20 | `modules/programs/bash.nix` |
 | btop | 1.4.8 | `modules/programs/btop.nix` |
-| carapace | 1.8.1 | `modules/programs/carapace.nix` |
-| vivaldi-custom-ui | 8.4.4250.3 | `modules/programs/chromium.nix` |
+| carapace | 1.8.5 | `modules/programs/carapace.nix` |
+| vivaldi-custom-ui | 8.4.4254.33 | `modules/programs/chromium.nix` |
 | direnv | 2.38.2 | `modules/programs/direnv.nix` |
 | fish | 4.9.3 | `modules/programs/fish.nix` |
 | hm-session-vars.fish |  | `modules/programs/fish.nix` |
-| fzf | 0.74.5 | `modules/programs/fzf.nix` |
-| gh | 2.103.3 | `modules/programs/gh.nix` |
-| ghostty | 1.4.1-dev+03bd7e7-nix | `modules/programs/ghostty.nix` |
-| git | 2.56.0 | `modules/programs/git.nix` |
+| fzf | 0.75.0 | `modules/programs/fzf.nix` |
+| gh | 2.106.1 | `modules/programs/gh.nix` |
+| ghostty | 1.4.1-dev+3ffe84d-nix | `modules/programs/ghostty.nix` |
+| git | 2.56.1 | `modules/programs/git.nix` |
 | helix | 25.07.1 | `modules/programs/helix.nix` |
 | herdr | 0.9.5 | `modules/programs/herdr.nix` |
-| hstr | 3.2 | `modules/programs/hstr.nix` |
-| jujutsu | 0.46.0 | `modules/programs/jujutsu.nix` |
-| kitty | 0.49.2 | `modules/programs/kitty.nix` |
+| hstr | 3.3 | `modules/programs/hstr.nix` |
+| jujutsu | 0.48.0 | `modules/programs/jujutsu.nix` |
+| kitty | 0.51.1 | `modules/programs/kitty.nix` |
 | nerd-fonts-fira-code | 3.5.0+6.2 | `modules/programs/kitty.nix` |
-| nushell | 0.116.1 | `modules/programs/nushell.nix` |
+| nushell | 0.117.0 | `modules/programs/nushell.nix` |
 | starship | 1.27.0 | `modules/programs/starship.nix` |
 | tmux | 3.8 | `modules/programs/tmux.nix` |
 | tmuxinator | 3.4.2 | `modules/programs/tmuxinator.nix` |
-| wezterm | 0-unstable-2026-10-26 | `modules/programs/wezterm.nix` |
-| worktrunk | 0.83.0 | `modules/programs/worktrunk.nix` |
-| zoxide | 0.10.0 | `modules/programs/zoxide.nix` |
+| wezterm | 0-unstable-2026-11-29 | `modules/programs/wezterm.nix` |
+| worktrunk | 0.85.1 | `modules/programs/worktrunk.nix` |
+| zoxide | 0.11.0 | `modules/programs/zoxide.nix` |
 | nix-zsh-completions | 0.5.1-unstable-2025-12-12 | `modules/programs/zsh` |
 | zsh | 5.9.2 | `modules/programs/zsh` |
-| oh-my-zsh | 2026-08-16 | `modules/programs/zsh/plugins/oh-my-zsh.nix` |
+| oh-my-zsh | 2026-12-04 | `modules/programs/zsh/plugins/oh-my-zsh.nix` |
 
 ### Modules (20)
 

@@ -54,6 +54,7 @@ Packages declared in this repo; upstream module defaults are in the per-host fil
 | busybox | `presets/base` | S | S | S | S | S | S |
 | cava | `presets/desktop` |  | H S | H S | H S | H S |  |
 | cf | `presets/dev/home.nix` | H | H | H | H |  | H |
+| chatgpt | `presets/personal/home.nix` |  | H | H | H |  |  |
 | chromium | `modules/home-manager/programs/webapps` |  |  | H |  |  |  |
 | claude-desktop | `presets/dev/home.nix` |  | H | H | H |  |  |
 | claude-direct | `flakes/ai/hmModules/ai/proxy.nix` | H | H | H | H |  | H |
@@ -158,7 +159,6 @@ Packages declared in this repo; upstream module defaults are in the per-host fil
 | networkmanager | `presets/desktop` |  | H S | H S | H S | H S |  |
 | nil | `presets/base` | S | S | S | S | S | S |
 | niri | `presets/desktop` |  | S | S | S |  |  |
-| niri-scratchpad | `presets/desktop` |  | S | S | S |  |  |
 | nix-alien | `presets/dev/home.nix` | H | H | H | H |  | H |
 | nix-init | `presets/dev/home.nix` | H | H | H | H |  | H |
 | nixd | `presets/base` | S | S | S | S | S | S |
@@ -231,6 +231,7 @@ Packages declared in this repo; upstream module defaults are in the per-host fil
 | webapp-manage | `modules/home-manager/programs/webapps` |  |  | H |  |  |  |
 | webapp-whatsapp | `modules/home-manager/programs/webapps` |  |  | H |  |  |  |
 | wget | `presets/base` | S | S | S | S | S | S |
+| whatsapp | `hosts/asus-zephyrus-gu603/home.nix`, `hosts/home-desktop/home.nix` |  | H |  | H |  |  |
 | winboat | `hosts/dostov-dev` |  |  | S |  |  |  |
 | wine-wow64 | `modules/nixos/functionality/gaming` |  | S |  | S |  |  |
 | winetricks | `modules/nixos/functionality/gaming` |  | S |  | S |  |  |
