@@ -96,13 +96,22 @@ in {
 
   # optionalAttrs, not mkIf: the niri option path doesn't exist on hosts without niri (wsl).
   programs = optionalAttrs (options.programs ? niri) {
-    # Blur behind comes from DMS's custom.kdl floating rule; niri-flake has no background-effect option.
+    # Blur is a DMS window rule (dms/windowrules.kdl): niri-flake has no background-effect option.
     niri.settings.window-rules = mkIf (desktop && osConfig.programs.niri.enable) [
       {
         matches = [{app-id = "^chatgpt$";}];
         open-floating = true;
         default-column-width.fixed = 480;
         default-window-height.fixed = 791;
+        opacity = 0.9;
+      }
+      {
+        matches = [
+          {
+            app-id = "^chatgpt$";
+            is-floating = true;
+          }
+        ];
         opacity = 0.8;
       }
     ];
