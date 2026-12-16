@@ -5,6 +5,7 @@
     platformio
     local.betterbird
     whatsapp-electron
+    headsetcontrol
   ];
 
   modules.programs.t3code.serve.tailscaleServe = true;

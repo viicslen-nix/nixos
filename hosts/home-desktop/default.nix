@@ -21,7 +21,7 @@ with lib; {
 
   services = {
     displayManager.defaultSession = "niri";
-    udev.packages = [pkgs.platformio-core.udev];
+    udev.packages = [pkgs.platformio-core.udev pkgs.headsetcontrol];
     tailscale = {
       enable = true;
       openFirewall = true;
