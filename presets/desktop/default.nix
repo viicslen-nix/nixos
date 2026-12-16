@@ -111,6 +111,7 @@ in {
             "vivaldi-bin"
             "vivaldi-stable"
             "vivaldi-snapshot"
+            "ChatGPT"
           ];
         };
       };
