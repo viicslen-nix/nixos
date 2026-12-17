@@ -19,13 +19,23 @@
 
       # Add local bin to PATH
       sessionPath = ["$HOME/.local/bin"];
+
+      shellAliases.j = "just";
     };
 
     # xresources predates preferXdgDirectories and needs saying twice.
     xresources.path = "${config.xdg.configHome}/xresources";
 
-    # Allow home-manager to manage itself
-    programs.home-manager.enable = lib.mkDefault true;
+    programs = {
+      # Allow home-manager to manage itself
+      home-manager.enable = lib.mkDefault true;
+      man.enable = lib.mkDefault false;
+      # zsh, fish and nushell complete aliases on their own; bash needs the completer bound to `j`.
+      bash.initExtra = ''
+        eval "$(JUST_COMPLETE=bash just)"
+        complete -o nospace -o bashdefault -o nosort -F _clap_complete_just j
+      '';
+    };
 
     # Use sd-switch to manage systemd services
     systemd.user.startServices = lib.mkDefault "sd-switch";
@@ -35,6 +45,5 @@
 
     # Disable manual
     manual.manpages.enable = lib.mkDefault false;
-    programs.man.enable = lib.mkDefault false;
   };
 }

@@ -197,7 +197,7 @@ nix develop .#python       # Python 3
 ```
 
 `shell.nix` (loaded by `.envrc` via direnv, or `nix-shell`) carries the rebuild
-tools: `just` (also as `j`), `nh`, `nom`, `dix`, `git`, `jq`.
+tools: `just` (aliased to `j` by the `base` preset), `nh`, `nom`, `dix`, `git`, `jq`.
 
 ### Fresh install
 

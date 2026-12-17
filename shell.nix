@@ -3,8 +3,6 @@
 pkgs.mkShellNoCC {
   packages = with pkgs; [
     just
-    # A command, not an alias: direnv exports only environment variables.
-    (writeShellScriptBin "j" ''exec just "$@"'')
     nh
     nix-output-monitor
     dix
