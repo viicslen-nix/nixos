@@ -241,7 +241,12 @@ already happened. Treat every heavy Nix invocation as dangerous.
   `jq -r --arg i <input> '.nodes[.nodes[.root].inputs[$i]].locked.rev' flakes/<dir>/flake.lock`;
   `<root-input>` is the directory name except for `flakes/lib`, which the root
   calls `viicslen-lib`. A `follows` input has no node of its own and cannot
-  drift.
+  drift. **Commit a subflake's lock before the root re-locks it**: the copy
+  has been seen to take the submodule's committed `flake.lock` and ignore an
+  uncommitted update, which leaves the root on the old pins. The update
+  recipes commit it for you (`lock-subflake`). After a hand-run
+  `nix flake update --flake path:flakes/<x>`, commit inside the submodule
+  first, then run the root step and check the pins with the jq pair above.
   Also: the flake source is `git+file://`, so a **new** file in a
   subflake is invisible until `git add`ed — `nix build` fails with
   `does not provide attribute 'packages.<system>.<name>'` rather than anything
@@ -266,7 +271,9 @@ already happened. Treat every heavy Nix invocation as dangerous.
   `bump-outdated` of the `AI_PACKAGES` list in the root `Justfile` (add a new
   AI package there), then the root `ai` and `llm-agents` (which `ai` and `packages` follow, so
   `update-subflake ai` alone never moves it), plus `gitura`, whose input
-  carries the `gitura-*` skills.
+  carries the `gitura-*` skills. All three commit each subflake lock they
+  change (`chore: update flake inputs`, inside the submodule, not pushed)
+  before the root step, so expect unpushed submodule commits afterwards.
 - **omniflake.** 19 dependencies are no longer flake inputs: they are pins in
   [omniflake](https://github.com/fzakaria/omniflake)'s `index.json`, fetched
   lazily at evaluation. The wiring lives in `flakes/lib/omni.nix`

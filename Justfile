@@ -55,7 +55,7 @@ build-all *ARGS:
 # Update everything hosts build: subflake locks, vendored skills, outdated
 # local packages, then every root input (last, so it copies all of the above)
 update:
-  for d in flakes/*/; do nix flake update --flake "path:$d"; done
+  for d in flakes/*/; do {{just_executable()}} lock-subflake "$d"; done
   cd flakes/ai && just update-skills
   cd flakes/packages && just bump-outdated
   nix flake update
@@ -82,17 +82,21 @@ omniflake-search *TERM:
 
 # Update flake lock file of a specific subflake and refresh the root flake input
 # Usage: just update-subflake nixvim
-update-subflake NAME *ARGS:
-  nix flake update --flake "path:flakes/{{NAME}}"
+update-subflake NAME *ARGS: (lock-subflake "flakes/" + NAME)
   nix flake update "{{NAME}}" {{ARGS}}
+
+# Commit the lock too: the root's re-lock may copy the committed one, not the working tree's
+[private]
+lock-subflake DIR:
+  nix flake update --flake "path:{{DIR}}"
+  git -C "{{DIR}}" diff --quiet -- flake.lock || git -C "{{DIR}}" commit -q -m "chore: update flake inputs" -- flake.lock
 
 AI_PACKAGES := "ccstatusline coderabbit open-code-review github.copilot-cli github.copilot-desktop nvim.mcp-hub openwiki openwork python.browser-harness python.cdp-use python.fetch-use python.jev-ultrafast python.mempalace superset.cli superset.desktop t3code.app-image t3code.nightly"
 
 # Update the AI stack: the ai subflake's inputs (opencode, pi, skill repos),
 # its vendored skills, the AI packages in flakes/packages, and the root
 # llm-agents + ai + gitura pins hosts actually build
-update-ai:
-  nix flake update --flake "path:flakes/ai"
+update-ai: (lock-subflake "flakes/ai")
   cd flakes/ai && just update-skills
   cd flakes/packages && just bump-outdated {{AI_PACKAGES}}
   nix flake update ai llm-agents gitura

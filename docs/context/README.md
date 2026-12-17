@@ -90,6 +90,22 @@ the index keys on the *repository* name. Find the right-hand side with
   `x86_64-darwin` from transitive flake-parts flakes (nixpkgs 26.11 throws when
   its darwin set is evaluated).
 
+## `Justfile` — subflake locks are committed before the root re-lock
+
+On 2026-12-17, `just update-subflake ai` updated `flakes/ai/flake.lock`
+(opencode `f7fc66e` → `81e0162`), then the root `nix flake update ai`
+copied `f7fc66e`, the pin in the submodule's committed lock. The update was
+uncommitted at the time. Committing it and re-running the root step copied
+`81e0162`. That run also fetched the ai repo's recorded commit from GitHub.
+
+The cause was not pinned down. Afterwards, re-locking with
+`--output-lock-file` read the uncommitted lock every time. That held for both
+`.` and `path:.`, and for a submodule HEAD both equal to and ahead of the
+commit the root records. A switch to `path:.` therefore had nothing to
+prove it fixed. Committing makes the committed and working-tree locks
+identical, so either source gives the same pins. That is what the private
+`lock-subflake` recipe does for `update`, `update-ai` and `update-subflake`.
+
 ## `flake.nix` — the `parts/` auto-import
 
 Every file under `./parts` is a flake-parts module and is picked up
