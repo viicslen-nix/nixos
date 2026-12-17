@@ -107,6 +107,7 @@ Packages declared in this repo; upstream module defaults are in the per-host fil
 | gosec | `presets/dev/home.nix` | H | H | H | H |  | H |
 | goverlay | `modules/nixos/functionality/gaming` |  | S |  | S |  |  |
 | graphviz | `presets/dev/home.nix` | H | H | H | H |  | H |
+| headsetcontrol | `hosts/home-desktop/home.nix` |  |  |  | H |  |  |
 | heroic | `modules/nixos/functionality/gaming` |  | S |  | S |  |  |
 | hunkdiff | `flakes/home/modules/hunk` | H | H | H | H |  | H |
 | hunspell | `presets/desktop` |  | S | S | S | S |  |
@@ -258,6 +259,7 @@ Packages declared in this repo; upstream module defaults are in the per-host fil
 | `modules.containers.actions-runner` | `hosts/dostov-dev` |  |  | S |  |  |  |
 | `modules.containers.buggregator` | `modules/nixos/containers/buggregator` | S | S | S | S |  | S |
 | `modules.containers.centrifugo` | `modules/nixos/containers/centrifugo` | S | S | S | S |  | S |
+| `modules.containers.comfyui` | `modules/nixos/containers/comfyui` |  |  |  | S |  |  |
 | `modules.containers.homarr` | `presets/personal` |  | S | S | S |  |  |
 | `modules.containers.meilisearch` | `modules/nixos/containers/meilisearch` | S | S | S | S |  | S |
 | `modules.containers.mysql` | `modules/nixos/containers/mysql` | S | S | S | S |  | S |
@@ -292,6 +294,7 @@ Packages declared in this repo; upstream module defaults are in the per-host fil
 | `modules.programs.ai.integrations.open-code-review` | `flakes/ai/hmModules/profile.nix` | H | H | H | H |  | H |
 | `modules.programs.ai.integrations.openwiki` | `flakes/ai/hmModules/profile.nix` | H | H | H | H |  | H |
 | `modules.programs.ai.integrations.ponytail` | `flakes/ai/hmModules/profile.nix` | H | H | H | H |  | H |
+| `modules.programs.ai.integrations.print3d` | `hosts/home-desktop/home.nix` |  |  |  | H |  |  |
 | `modules.programs.aiProfile` | `presets/ai/home.nix` | H | H | H | H |  | H |
 | `modules.programs.atuin` | `flakes/home/modules/atuin` | H | H | H | H | H | H |
 | `modules.programs.bash` | `flakes/home/modules/bash` | H | H | H | H | H | H |
@@ -445,6 +448,7 @@ Only those enabled from this repo.
 | `actions-runner-3` | `localhost/actions-runner:mlh` |  |  | ✓ |  |  |  |
 | `buggregator` | `ghcr.io/buggregator/server:latest` | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | `centrifugo` | `centrifugo/centrifugo:latest` | ✓ | ✓ | ✓ | ✓ |  | ✓ |
+| `comfyui` | `docker.io/yanwk/comfyui-boot:cu130-slim-v2` |  |  |  | ✓ |  |  |
 | `homarr` | `ghcr.io/ajnart/homarr:latest` |  | ✓ | ✓ | ✓ |  |  |
 | `macos-sequoia` | `localhost/dockurr-macos:16a5b470cdd6` |  |  | ✓ |  |  |  |
 | `macos-tahoe` | `localhost/dockurr-macos:16a5b470cdd6` |  |  | ✓ |  |  |  |

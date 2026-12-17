@@ -213,7 +213,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | generate-cert |  | `presets/dev/home.nix` |
 | gh-dash | 4.27.0 | `presets/dev/home.nix` |
 | git-carve-submodule |  | `presets/dev/home.nix` |
-| gitura-bridge | 2.7.0 | `presets/dev/home.nix` |
+| gitura-bridge | 2.8.2 | `presets/dev/home.nix` |
 | glab | 1.135.0 | `presets/dev/home.nix` |
 | gnumake | 4.4.1 | `presets/dev/home.nix` |
 | go | 1.27.4 | `presets/dev/home.nix` |
@@ -269,7 +269,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | opencode-default |  | `flakes/ai/hmModules/opencode/v2.nix` |
 | opencode2 |  | `flakes/ai/hmModules/opencode/v2.nix` |
 | t3 |  | `flakes/ai/hmModules/t3code` |
-| t3code | 0.1.17-nightly.20261215.6253 | `flakes/ai/hmModules/t3code` |
+| t3code | 0.1.17-nightly.20261216.6316 | `flakes/ai/hmModules/t3code` |
 | hunkdiff | 0.24.1 | `flakes/home/modules/hunk` |
 | jujutsu | 0.48.0 | `flakes/home/modules/jujutsu` |
 | lazyjj | 0.6.1 | `flakes/home/modules/jujutsu` |
@@ -290,12 +290,12 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | dummy-xdg-mime-dirs1 |  | `modules/misc/xdg/mime.nix` |
 | dummy-xdg-mime-dirs2 |  | `modules/misc/xdg/mime.nix` |
 | shared-mime-info | 2.5.1 | `modules/misc/xdg/mime.nix` |
-| antigravity-cli | 1.5.30 | `modules/programs/antigravity-cli.nix` |
+| antigravity-cli | 1.5.32 | `modules/programs/antigravity-cli.nix` |
 | atuin | 18.26.0 | `modules/programs/atuin.nix` |
 | bash-interactive | 5.3p20 | `modules/programs/bash.nix` |
 | btop | 1.4.8 | `modules/programs/btop.nix` |
 | carapace | 1.8.5 | `modules/programs/carapace.nix` |
-| claude-code | 2.1.346 | `modules/programs/claude-code` |
+| claude-code | 2.1.348 | `modules/programs/claude-code` |
 | codex | 0.177.3 | `modules/programs/codex` |
 | direnv | 2.38.2 | `modules/programs/direnv.nix` |
 | fish | 4.9.3 | `modules/programs/fish.nix` |
@@ -303,7 +303,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | fzf | 0.75.0 | `modules/programs/fzf.nix` |
 | gh | 2.106.1 | `modules/programs/gh.nix` |
 | git | 2.56.1 | `modules/programs/git.nix` |
-| copilot-cli | 1.0.125 | `modules/programs/github-copilot-cli.nix` |
+| copilot-cli | 1.0.127 | `modules/programs/github-copilot-cli.nix` |
 | helix | 25.07.1 | `modules/programs/helix.nix` |
 | herdr | 0.9.5 | `modules/programs/herdr.nix` |
 | hstr | 3.3 | `modules/programs/hstr.nix` |
