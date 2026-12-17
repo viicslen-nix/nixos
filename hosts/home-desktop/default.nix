@@ -17,6 +17,7 @@ with lib; {
     nixosModules.hardware.nvidia
     nixosModules.hardware.razer
     nixosModules.functionality.gaming
+    nixosModules.features.print3d
   ];
 
   services = {
@@ -46,6 +47,7 @@ with lib; {
   modules = {
     boot.refind.enable = true;
     hardware.nvidia.latest = true;
+    features.print3d.organic.enable = true;
 
     desktop = {
       niri.enable = true;
