@@ -56,21 +56,35 @@ in {
 
   programs = {
     niri.settings = lib.mkIf osConfig.programs.niri.enable {
+      # Keys set the order: niri-flake creates workspaces sorted by key.
       workspaces = {
-        "browser" = {
+        "1-browser" = {
           name = "Browser";
           open-on-output = "DP-1";
         };
-        "code" = {
+        "2-code" = {
           name = "Code";
           open-on-output = "DP-1";
         };
-        "communication" = {
+        "3-tools" = {
+          name = "Tools";
+          open-on-output = "DP-1";
+        };
+        "1-communication" = {
           name = "Communication";
           open-on-output = "DP-2";
         };
-        "system" = {
+        "2-system" = {
           name = "System";
+          open-on-output = "DP-2";
+        };
+        "3-notes" = {
+          name = "Notes";
+          open-on-output = "DP-2";
+        };
+        # Must stay "scratchpad": DMS finds its niri pad by this name.
+        "4-scratchpad" = {
+          name = "scratchpad";
           open-on-output = "DP-2";
         };
       };

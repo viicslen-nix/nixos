@@ -70,3 +70,16 @@ what happened after the 2026-10-21 fix: on 2026-11-02 the adapter still read
 `auto`, had been runtime-suspended ~10.8 of 13.9 days uptime, and both devices
 were still reconnecting every 10–60 min with `wlp5s0` down. So the udev fix was
 untested until then, and coexistence cannot explain drops while Wi-Fi is off.
+
+## The DMS scratchpad is pinned to DP-2
+
+niri has no workspace without an output, so the DMS scratchpad has to live on
+one monitor. Left alone, DMS names the trailing empty workspace of whichever
+monitor is focused on first use, so the pad wandered between monitors.
+Declaring `scratchpad` with `open-on-output "DP-2"` fixes it as DP-2's 4th
+workspace; `Mod+4` there lands on it. Showing a pad moves its windows to the
+focused workspace, so where the pad lives never limits where it appears.
+
+Unverified: DMS unsets the pad's name once it is empty. If niri allows that on
+a config-declared workspace, the next park recreates the pad on the focused
+monitor and the pin no longer holds.
