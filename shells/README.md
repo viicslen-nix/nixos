@@ -1,52 +1,31 @@
-# Development Shells
+# 🐚 Development shells
 
-This directory contains pre-configured development environments for different workflows.
+`nix develop` environments, exported as `devShells.<system>.<name>` by
+[`parts/shells.nix`](../parts/shells.nix). Each one installs the repo's
+pre-commit hooks on entry, then `exec`s zsh.
 
-## Available Shells
+| Shell | Command | Brings |
+| --- | --- | --- |
+| **laravel** | `nix develop .#laravel` | PHP with xdebug, imagick and redis, Composer, Node 22 + corepack, Bun, Stripe CLI, DDEV, Cypress (system binary) |
+| **kubernetes** | `nix develop .#kubernetes` | kubectl, Helm + helm-secrets (vals backend), k9s, popeye, stern, minikube |
+| **python** | `nix develop .#python` | Python 3 |
 
-### Kubernetes Development
+> [!NOTE]
+> There is no default `devShell`. The repo's own rebuild tools (`just`, `nh`,
+> `nom`, `dix`) come from [`shell.nix`](../shell.nix), which `.envrc` loads
+> through direnv.
+
+## Using one elsewhere
+
+From another project's `.envrc`:
+
 ```bash
-nix develop .#kubernetes
-```
-Development environment for Kubernetes work with kubectl, helm, and related tools.
-
-### Laravel/PHP Development
-```bash
-nix develop .#laravel
-```
-PHP development environment with Laravel-specific tooling and dependencies.
-
-### Python Development
-```bash
-nix develop .#python
-```
-Python development environment with common tools and libraries.
-
-### Default Shell
-```bash
-nix develop
-```
-General-purpose development environment.
-
-## Usage
-
-Enter a development shell:
-```bash
-nix develop .#<shell-name>
+use flake /etc/nixos#laravel
 ```
 
-Or use direnv with `.envrc`:
-```bash
-use flake .#<shell-name>
-```
+## Adding a shell
 
-## Adding a New Shell
-
-1. Create a new file: `shells/my-shell.nix`
-2. Define your shell environment
-3. Add to `shells/default.nix` exports
-4. Test with: `nix develop .#my-shell`
-
----
-
-*For more information, see the main README.md*
+1. Write `shells/<name>.nix` as `{pkgs, ...}: pkgs.mkShell { … }`.
+2. Add it to [`default.nix`](default.nix), passing the `pkgs` it receives —
+   re-importing nixpkgs there loses `allowUnfree`.
+3. `git add` it, then `nix develop .#<name>`.

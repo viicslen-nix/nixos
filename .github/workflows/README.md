@@ -1,50 +1,53 @@
-# GitHub Workflows
+# ⚙️ GitHub workflows
 
-## Checks (`checks.yml`)
+| Workflow | Runs on | Does |
+| --- | --- | --- |
+| [**Checks**](checks.yml) | push to `main`, PRs, manual | Format, lint and evaluate the hosts — the primary gate |
+| [**Cache**](cache.yml) | push to `main` touching build inputs, manual | Build allowlisted derivations and push them to Cachix |
+| [**Secret scan**](gitleaks.yml) | push to `main`, PRs, manual | gitleaks over the working tree |
+| [**Build NixOS host**](build-host.yml) | manual | Build one host or all, upload the closure as a NAR |
+| [**Mirror to GitLab**](gitlab-mirror.yml) | every push and branch delete, manual | Mirror all branches and tags to the GitLab instance |
 
-Runs on every push to `main`, on pull requests, and on demand. It runs the
-flake's own `checks` outputs, so CI and a local `nix flake check` agree:
+## Checks
 
-- **`format-and-lint`** — builds `checks.x86_64-linux.{treefmt,pre-commit}`:
+Runs the flake's own `checks` outputs, so CI and a local `nix flake check` agree.
+
+- **`format-and-lint`** builds `checks.x86_64-linux.{treefmt,pre-commit}`:
   treefmt (deadnix, statix, alejandra, shfmt) must leave the tree unchanged,
-  and the gitleaks / detect-private-keys / `statix check` pre-commit hooks
-  must pass. Fast; the primary gate.
-- **`eval-hosts`** — matrix that evaluates each evaluable host's toplevel to a
-  derivation (fast gate; does not build). `wsl` and `lenovo-legion-go` are
-  excluded (see `parts/checks.nix`) because they currently fail to evaluate for
-  pre-existing reasons. Targets the check attributes directly rather than
-  `nix flake check`, which would evaluate *every* `nixosConfiguration` and trip
-  over those two.
+  and the gitleaks, detect-private-keys and `statix check` pre-commit hooks
+  must pass. Fast.
+- **`eval-hosts`** is a matrix that evaluates each host's toplevel to a
+  derivation without building it. `wsl` and `lenovo-legion-go` are left out
+  (see `parts/checks.nix`): they fail to evaluate for pre-existing reasons, and
+  that is why the job targets the check attributes rather than running
+  `nix flake check`, which would evaluate every `nixosConfiguration`.
 
-This workflow is eval-only; caching is `cache.yml`'s job.
+Checks never cache; that is `cache.yml`'s job.
 
-## Cache (`cache.yml`)
+## Cache
 
-Runs on demand and on pushes to `main` that touch something a host builds
-from: pushes that change only Markdown, `docs/` or other workflows skip it.
-It is also the only job that saves the flake input cache (see below).
-`.github/scripts/cache.sh`
-dry-runs each evaluable host's toplevel, keeps the derivations that would be
-built whose names match `.github/cache-allowlist`, builds them and pushes
+Skips pushes that change only Markdown, `docs/` or other workflows, and is the
+only job that saves the flake-input cache.
+[`.github/scripts/cache.sh`](../scripts/cache.sh) dry-runs each evaluable
+host's toplevel, keeps the derivations that would be built and whose names
+match [`.github/cache-allowlist`](../cache-allowlist), builds them, and pushes
 their closures to the public `viicslen-nix` Cachix cache (5 GB free tier).
-Paths already on cache.nixos.org are skipped by Cachix itself.
+Cachix skips paths already on cache.nixos.org.
 
-To cache another package, add its name to the allowlist — free software
-only, the cache is public. Needs the `CACHIX_AUTH_TOKEN` repository secret.
+> [!TIP]
+> To cache another package, add its name to the allowlist. Free software only:
+> the cache is public. Needs the `CACHIX_AUTH_TOKEN` repository secret.
 
-## Secret Scan (`gitleaks.yml`)
+## Mirror to GitLab
 
-Runs gitleaks over the working tree, the same scan the pre-commit hook runs
-locally.
+Clones the repo bare and force-pushes every branch and tag, pruning deleted
+ones. Dependabot runs get no secrets and are skipped; the next push mirrors
+their branches. Needs the `GITLAB_TOKEN` repository secret.
 
-## Build NixOS Host (`build-host.yml`)
+## Shared setup
 
-Manually triggered. Builds one host, or all of them, and uploads the closure as
-a NAR artifact, kept for `artifact_retention_days`.
-
-## Shared setup (`.github/actions/setup-nix-build`)
-
-Composite action used by the jobs above: installs Nix with flakes, configures
+[`.github/actions/setup-nix-build`](../actions/setup-nix-build) is the
+composite action behind the build jobs: it installs Nix with flakes, configures
 the nix-community Cachix cache, and restores `~/.cache/nix` (the fetched flake
 inputs) keyed on every `flake.lock`. Pass `free-disk-space: 'true'` to delete
 the runner's preinstalled toolchains first; only `build-host.yml` does.
