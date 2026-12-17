@@ -135,6 +135,8 @@ in {
           glibc
           glib
           just
+          dix
+          nix-output-monitor
           tlrc
           busybox
 
