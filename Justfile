@@ -194,23 +194,28 @@ deploy HOST COMMAND='switch' *ARGS:
 
 DEPLOY_HOSTS := "agents home-desktop dostov-dev"
 
-# Deploy to several hosts in turn (default: DEPLOY_HOSTS); this machine switches
-# locally, the rest over SSH. A failed host is reported at the end instead of
-# stopping the rest
+# Build every host in one nom build, then activate each with nh (diff + ask):
+# this machine locally, the rest over SSH. A build failure deploys nothing; a
+# failed activation is reported at the end instead of stopping the rest
 # Usage: just deploy-all [switch|boot|test|build] [HOST...]
 deploy-all COMMAND='switch' *HOSTS:
   #!/usr/bin/env bash
   set -uo pipefail
   case {{COMMAND}} in switch|boot|test|build) ;; *) echo "Command first: just deploy-all [switch|boot|test|build] [HOST...]" >&2; exit 2 ;; esac
   hosts=({{ if HOSTS == "" { DEPLOY_HOSTS } else { HOSTS } }})
+  out=$(mktemp -d)
+  trap 'rm -rf "$out"' EXIT
+  attrs=(); for h in "${hosts[@]}"; do attrs+=("path:.#nixosConfigurations.$h.config.system.build.toplevel"); done
+  nom build --out-link "$out/sys" --accept-flake-config "${attrs[@]}" || exit 1
+  self=$(hostname)
   failed=()
-  for h in "${hosts[@]}"; do
+  for i in "${!hosts[@]}"; do
+    h=${hosts[$i]}
+    # nix names the links sys, sys-1, sys-2, … in installable order
+    link="$out/sys"; [ "$i" -gt 0 ] && link+="-$i"
     echo "==> $h"
-    if [ "$h" = "$(hostname)" ]; then
-      just upgrade {{COMMAND}} || failed+=("$h")
-    else
-      just deploy "$h" {{COMMAND}} || failed+=("$h")
-    fi
+    target=(); [ "$h" != "$self" ] && target=(--target-host "$h")
+    nh os {{COMMAND}} --ask "$link" "${target[@]}" || failed+=("$h")
   done
   if [ ${#failed[@]} -gt 0 ]; then
     echo "Failed: ${failed[*]}" >&2

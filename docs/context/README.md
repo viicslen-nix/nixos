@@ -106,6 +106,17 @@ prove it fixed. Committing makes the committed and working-tree locks
 identical, so either source gives the same pins. That is what the private
 `lock-subflake` recipe does for `update`, `update-ai` and `update-subflake`.
 
+## `Justfile` — `deploy-all` builds once, then hands nh store paths
+
+`nh os` builds one system per call (`-H`), so looping `just deploy` built the
+hosts one after another, never in parallel.
+`deploy-all` instead builds every toplevel in a single `nom build`, then passes
+each out-link to `nh os <cmd>` as a store-path installable: nh skips eval and
+build but still copies, shows the dix diff, asks, and activates. nix names the
+links `sys`, `sys-1`, … in installable order (a toplevel has only `out`), which
+is how the loop maps them back to hosts. Remote diffs need `dix` on the target
+unless both closures are in the local store, hence `dix` in `base`.
+
 ## `flake.nix` — the `parts/` auto-import
 
 Every file under `./parts` is a flake-parts module and is picked up
