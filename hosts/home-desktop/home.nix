@@ -1,10 +1,4 @@
-{
-  lib,
-  pkgs,
-  ...
-}: let
-  orcaslicer-mcp = pkgs.inputs.packages.python.orcaslicer-mcp;
-
+{pkgs, ...}: let
   # DMABUF: WebKitGTK's DMA-BUF renderer leaves the Device tab blank on NVIDIA.
   # DPI_SCALE: Orca sizes its whole UI from the GTK font, which stylix sets to 12pt.
   orca-slicer = pkgs.symlinkJoin {
@@ -28,8 +22,6 @@ in {
   ];
 
   modules.programs.ai = {
-    mcps.orcaslicer.command = lib.getExe orcaslicer-mcp;
-    skills.orcaslicer-mcp = orcaslicer-mcp.skill;
     integrations.print3d = {
       enable = true;
       organic.enable = true;
