@@ -192,21 +192,25 @@ upgrade COMMAND='switch' *ARGS:
 deploy HOST COMMAND='switch' *ARGS:
   nh os {{COMMAND}} --ask "path:." -H {{HOST}} --target-host {{HOST}} {{ARGS}} --accept-flake-config
 
-# Deploy to several hosts in turn (default: every host but this one); a failed
-# host is reported at the end instead of stopping the rest
-# Usage: just deploy-all [switch|boot|test] [HOST...]
+DEPLOY_HOSTS := "agents home-desktop dostov-dev"
+
+# Deploy to several hosts in turn (default: DEPLOY_HOSTS); this machine switches
+# locally, the rest over SSH. A failed host is reported at the end instead of
+# stopping the rest
+# Usage: just deploy-all [switch|boot|test|build] [HOST...]
 deploy-all COMMAND='switch' *HOSTS:
   #!/usr/bin/env bash
   set -uo pipefail
   case {{COMMAND}} in switch|boot|test|build) ;; *) echo "Command first: just deploy-all [switch|boot|test|build] [HOST...]" >&2; exit 2 ;; esac
-  hosts=({{HOSTS}})
-  if [ ${#hosts[@]} -eq 0 ]; then
-    mapfile -t hosts < <(nix eval --impure --raw --expr 'builtins.concatStringsSep "\n" (builtins.attrNames (import ./hosts/default.nix {}).hosts)' | grep -vx "$(hostname)")
-  fi
+  hosts=({{ if HOSTS == "" { DEPLOY_HOSTS } else { HOSTS } }})
   failed=()
   for h in "${hosts[@]}"; do
     echo "==> $h"
-    just deploy "$h" {{COMMAND}} || failed+=("$h")
+    if [ "$h" = "$(hostname)" ]; then
+      just upgrade {{COMMAND}} || failed+=("$h")
+    else
+      just deploy "$h" {{COMMAND}} || failed+=("$h")
+    fi
   done
   if [ ${#failed[@]} -gt 0 ]; then
     echo "Failed: ${failed[*]}" >&2
