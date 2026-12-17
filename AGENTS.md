@@ -43,6 +43,10 @@ already happened. Treat every heavy Nix invocation as dangerous.
 
 - Be concise. Confirm completions in a line; reserve detail for errors or when
   asked.
+- **Pull before the first edit.** Run `just pull` once per task, before
+  changing any file: it pulls the root, then checks out and pulls `main` in
+  every submodule. If it stops on a dirty tree or a conflict, report it to the
+  user and leave their changes as they are.
 - Fix root causes, not symptoms — grep every caller before patching one path.
 - If a change is shown not to work, roll it back before layering another fix.
   Don't stack speculative fixes.
