@@ -30,6 +30,10 @@ in {
   modules.programs.ai = {
     mcps.orcaslicer.command = lib.getExe orcaslicer-mcp;
     skills.orcaslicer-mcp = orcaslicer-mcp.skill;
+    integrations.print3d = {
+      enable = true;
+      organic.enable = true;
+    };
   };
 
   modules.programs.t3code.serve.tailscaleServe = true;
