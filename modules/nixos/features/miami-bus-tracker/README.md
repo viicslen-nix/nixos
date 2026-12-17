@@ -37,6 +37,8 @@ position.
     notification = true;     # desktop notification
     notifyMinutes = 5;       # within this many minutes
     overlay = true;          # also show the map overlay (default true, needs notification)
+    mapZoom = 15.0;          # overlay zoom (street names need >= 15)
+    mapCenter = null;        # { lat = …; lon = …; }, null = the stop
   };
 }
 ```

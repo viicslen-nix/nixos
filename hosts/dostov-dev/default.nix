@@ -84,6 +84,11 @@ with lib; {
       notifyMinutes = 10;
       activeTimeStart = "16:30";
       activeTimeEnd = "20:00";
+      mapZoom = 15.2;
+      mapCenter = {
+        lat = 25.77475;
+        lon = -80.19615;
+      };
     };
 
     openssh = {

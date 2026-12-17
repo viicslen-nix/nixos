@@ -7,7 +7,7 @@
   }:
     with lib; let
       cfg = config.services.miami-bus-tracker;
-      bins = pkgs.callPackage ./packages.nix {inherit (cfg) routeId direction stopId notifyMinutes activeTimeStart activeTimeEnd apiKeyFile;};
+      bins = pkgs.callPackage ./packages.nix {inherit (cfg) routeId direction stopId notifyMinutes activeTimeStart activeTimeEnd apiKeyFile mapZoom mapCenter;};
     in {
       options.services.miami-bus-tracker = {
         enable = mkEnabledOption "Miami-Dade Transit Bus Tracker";
@@ -73,6 +73,27 @@
           default = "23:59";
           example = "23:00";
           description = "End of the active checking window (HH:MM); may be before the start to cross midnight.";
+        };
+
+        mapZoom = mkOption {
+          type = types.float;
+          default = 15.0;
+          description = "Overlay map zoom level; street names only show from 15 up.";
+        };
+
+        mapCenter = mkOption {
+          type = types.nullOr (types.submodule {
+            options = {
+              lat = mkOption {type = types.float;};
+              lon = mkOption {type = types.float;};
+            };
+          });
+          default = null;
+          example = {
+            lat = 25.7748;
+            lon = -80.1961;
+          };
+          description = "Overlay map center; null centers on the stop.";
         };
       };
 

@@ -25,6 +25,8 @@
   activeTimeStart,
   activeTimeEnd,
   apiKeyFile,
+  mapZoom,
+  mapCenter,
 }: let
   env = ''
     export ROUTE_ID="${routeId}" DIR="${direction}" STOP_ID="${stopId}" NOTIFY_MINUTES="${toString notifyMinutes}"
@@ -115,6 +117,8 @@ in {
         --set MIAMI_BUS_KEY_FILE "${apiKeyFile}"
         --set-default ROUTE_ID "${routeId}" --set-default DIR "${direction}"
         --set-default STOP_ID "${stopId}" --set-default NOTIFY_MINUTES "${toString notifyMinutes}"
+        --set-default MAP_ZOOM "${toString mapZoom}"
+        ${lib.optionalString (mapCenter != null) ''--set-default MAP_CENTER "${toString mapCenter.lat},${toString mapCenter.lon}"''}
       )
     '';
   };
