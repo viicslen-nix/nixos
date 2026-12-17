@@ -20,6 +20,8 @@
           name = "${name}${suffix n}";
           runnerName = "${config.networking.hostName}${suffix n}";
           dataDir = "/var/lib/${name}${suffix n}";
+          # shortcut: assumes count * 8 <= host threads; podman refuses to start a runner past that.
+          cpuset = "${toString (i * 8)}-${toString (i * 8 + 7)}";
         })
         cfg.count;
 
@@ -105,7 +107,10 @@
               # Job services publish on the host; steps reach them via 127.0.0.1.
               "--network=host"
               "--memory=4g"
-              "--cpus=16"
+              # Equal to --memory: no swap, so a runaway job is OOM-killed instead of thrashing the host.
+              "--memory-swap=4g"
+              # A cpuset, not --cpus: ParaTest sizes `pest --parallel` from CPU affinity, and 32 workers overrun --memory.
+              "--cpuset-cpus=${r.cpuset}"
             ];
             log-driver = config.modules.containers.settings.log-driver;
           })

@@ -232,5 +232,14 @@ encrypted copy would already be dead by the next registration.
 time. Runner 1 keeps the original unsuffixed names (`actions-runner`,
 `/var/lib/actions-runner`, runner name = hostname) so raising `count` doesn't
 orphan its registration; runner N is `actions-runner-N` everywhere, and each
-registers separately. Each keeps the `--memory`/`--cpus` cap, so the caps
-multiply with `count`.
+registers separately. Each keeps the `--memory` cap, so the caps multiply
+with `count`.
+
+Each runner gets its own 8-thread `--cpuset-cpus` slice rather than a
+`--cpus` quota. `pest --parallel` without `--processes` starts one worker per
+CPU in the process's affinity mask, and a quota leaves that at all 32 host
+threads: 32 workers of ~230 MB each overran the 4 GB cap on every Pest job.
+`--memory-swap` equals `--memory` because podman's default doubles it into
+swap, and three runners pushing jobs into swap thrashed the whole desktop for
+minutes before each OOM kill. Now an oversized job dies at once. `count` went
+from 3 to 2 on `dostov-dev` for the same reason.
