@@ -61,8 +61,8 @@ in {
           name = "Browser";
           open-on-output = "DP-1";
         };
-        "editor" = {
-          name = "Editor";
+        "code" = {
+          name = "Code";
           open-on-output = "DP-1";
         };
         "communication" = {
@@ -88,10 +88,11 @@ in {
           # Pinned only — nothing launches these at login.
           matches = [
             {app-id = "^jetbrains-phpstorm$";}
-            {app-id = "^t3code(-nightly)?$";}
+            {app-id = "^com\\.t3tools\\.T3Code";}
+            {app-id = "^org\\.wails\\.gitura$";}
             {app-id = "(?i)^superset$";}
           ];
-          open-on-workspace = "Editor";
+          open-on-workspace = "Code";
         }
         {
           matches = [{app-id = "^chatgpt$";}];
