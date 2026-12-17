@@ -196,6 +196,9 @@ nix develop .#kubernetes   # kubectl, Helm + helm-secrets, k9s, stern, minikube
 nix develop .#python       # Python 3
 ```
 
+`shell.nix` (loaded by `.envrc` via direnv, or `nix-shell`) carries the rebuild
+tools: `just` (also as `j`), `nh`, `nom`, `dix`, `git`, `jq`.
+
 ### Fresh install
 
 From the NixOS live installer, in a clone of this repo (with submodules):
