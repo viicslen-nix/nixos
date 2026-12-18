@@ -31,9 +31,9 @@
         ${lib.concatMapStringsSep "\n" (dir: ''
             _dir="${dir}"
             _dir="''${_dir/#\~/$HOME}"
-            if [ -d "$_dir" ]; then
-              find "$_dir" -maxdepth 1 -mindepth 1 -type d | sed "s|$HOME|~|"
-            fi
+            for _d in $_dir; do
+              [ -d "$_d" ] && find "$_d" -maxdepth 1 -mindepth 1 -type d -not -name '.*' | sed "s|$HOME|~|"
+            done
           '')
           cfg.list.extraDirs}
       '';
@@ -56,8 +56,8 @@
 
           extraDirs = mkOption {
             type = types.listOf types.str;
-            default = ["~/Development"];
-            description = "Directories whose immediate subdirectories are appended to the session list.";
+            default = ["~/Projects/*"];
+            description = "Directories (globs allowed) whose immediate non-hidden subdirectories are appended to the session list.";
           };
         };
       };
