@@ -66,3 +66,17 @@ lxqt default. The plugin's prompt is also the only one of DMS's dialogs that
 works here: its polkit modal has the session problem described above, while
 `dms ipc` reaches the shell through a socket under `$XDG_RUNTIME_DIR`, which
 the `systemd --user` services share.
+
+## `keyring-unlock` exists because SSH can't unlock the keyring
+
+After a reboot, the gnome-keyring daemon is running but the login keyring
+stays locked until someone logs in at the greeter. `home-desktop` serves SSH
+through Tailscale SSH, which never sees a password, so `pam_gnome_keyring`
+has nothing to unlock with. The same is true of `sshd` with key auth.
+
+`gnome-keyring-daemon --unlock` looks like the tool for this, but it started a
+second daemon ("another secret service is running") and left the real one
+locked. The D-Bus `Secret.Service.Unlock` prompt is no better: it waits for a
+dialog that has no display to appear on. `keyring-unlock` calls gnome-keyring's
+`UnlockWithMasterPassword` on the running daemon instead, reading the password
+with `getpass`, so it never reaches argv or a file.
