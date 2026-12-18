@@ -92,6 +92,7 @@ with lib; {
           users = attrNames users;
           paths = [
             "Development"
+            "Projects"
             "Documents"
             "Pictures"
             "Videos"

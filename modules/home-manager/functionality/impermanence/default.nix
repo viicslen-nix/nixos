@@ -62,6 +62,7 @@
               cfg.directories
               [
                 "Development"
+                "Projects"
                 "Documents"
                 "Downloads"
                 "Pictures"
