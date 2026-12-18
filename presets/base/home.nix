@@ -20,7 +20,15 @@
       # Add local bin to PATH
       sessionPath = ["$HOME/.local/bin"];
 
-      shellAliases.j = "just";
+      sessionVariables = {
+        GNUPGHOME = "${config.xdg.dataHome}/gnupg";
+        CUDA_CACHE_PATH = "${config.xdg.cacheHome}/nv";
+      };
+
+      shellAliases = {
+        j = "just";
+        wget = ''wget --hsts-file="${config.xdg.dataHome}/wget-hsts"'';
+      };
     };
 
     # xresources predates preferXdgDirectories and needs saying twice.

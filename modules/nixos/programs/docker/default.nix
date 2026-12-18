@@ -83,7 +83,7 @@
         (persistence.mkHmPersistence {
           inherit options;
           users = attrNames users;
-          directories = [".docker"];
+          configDirs = ["docker"];
         })
         (persistence.mkNixosPersistence {
           inherit config;

@@ -58,6 +58,26 @@ in {
       GOPATH = "${config.xdg.dataHome}/go";
       GOMODCACHE = "${config.xdg.cacheHome}/go/mod";
       GOBIN = "${config.home.homeDirectory}/.local/bin";
+      CARGO_HOME = "${config.xdg.dataHome}/cargo";
+      RUSTUP_HOME = "${config.xdg.dataHome}/rustup";
+      NPM_CONFIG_USERCONFIG = "${config.xdg.configHome}/npm/npmrc";
+      NPM_CONFIG_CACHE = "${config.xdg.cacheHome}/npm";
+      NPM_CONFIG_INIT_MODULE = "${config.xdg.configHome}/npm/config/npm-init.js";
+      NPM_CONFIG_LOGS_DIR = "${config.xdg.stateHome}/npm/logs";
+      BUN_INSTALL = "${config.xdg.dataHome}/bun";
+      KUBECONFIG = "${config.xdg.configHome}/kube/config";
+      KUBECACHEDIR = "${config.xdg.cacheHome}/kube";
+      DOCKER_CONFIG = "${config.xdg.configHome}/docker";
+      ANSIBLE_HOME = "${config.xdg.dataHome}/ansible";
+      DOTNET_CLI_HOME = "${config.xdg.dataHome}/dotnet";
+      ANDROID_USER_HOME = "${config.xdg.dataHome}/android";
+      AWS_SHARED_CREDENTIALS_FILE = "${config.xdg.configHome}/aws/credentials";
+      AWS_CONFIG_FILE = "${config.xdg.configHome}/aws/config";
+      OCI_CLI_CONFIG_FILE = "${config.xdg.configHome}/oci/config";
+      WAKATIME_HOME = "${config.xdg.configHome}/wakatime";
+      MYSQL_HISTFILE = "${config.xdg.stateHome}/mysql_history";
+      CHECKPOINT_DISABLE = "1";
+      TF_PLUGIN_CACHE_DIR = "${config.xdg.cacheHome}/terraform/plugin-cache";
     };
     shellAliases = {
       k = "kubectl";
