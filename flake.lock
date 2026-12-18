@@ -955,11 +955,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797441506,
-        "narHash": "sha256-EwK5Px/cItbBdL6bFDB6K7wUBXfx4Qh3T8SQemFFfac=",
+        "lastModified": 1797543193,
+        "narHash": "sha256-NFLVdUz+o8qsBhneNqoeKFDpko7Lo/pfl+q9BHdgLvE=",
         "owner": "gitura-app",
         "repo": "gitura",
-        "rev": "f108c185bd637b76685c524f8a3456412f124d2d",
+        "rev": "eabe6ed24f8a6f6f35631f27ab9b9ac0ebab126d",
         "type": "github"
       },
       "original": {
@@ -1589,11 +1589,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797499250,
-        "narHash": "sha256-Ok2HCXOsiHl3UUceh8AZQFVYEk6N9x+XtvEjAAg00S4=",
+        "lastModified": 1797597011,
+        "narHash": "sha256-4sg7DfKQmSZuhx3QFCCiKb2En+0GtFQ7ZxTDH7EtRN8=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "9a7d0a883d1da85d420eb58839fba7b857b213c7",
+        "rev": "42cab1c1feb37d6cb2d29e65a0d8fc0138753202",
         "type": "github"
       },
       "original": {
