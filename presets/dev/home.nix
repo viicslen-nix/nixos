@@ -40,7 +40,7 @@ in {
 
   age.secrets.intelephense = {
     file = ../../secrets/intelephense/licence.age;
-    path = "${config.home.homeDirectory}/intelephense/licence.txt";
+    path = "${config.xdg.configHome}/intelephense/global/licence.txt";
   };
 
   # mkAfter keeps it after the shared zsh module's fzf-tab.
@@ -53,7 +53,12 @@ in {
   ];
 
   home = {
-    sessionVariables.GITURA_SERVER = gituraServer;
+    sessionVariables = {
+      GITURA_SERVER = gituraServer;
+      GOPATH = "${config.xdg.dataHome}/go";
+      GOMODCACHE = "${config.xdg.cacheHome}/go/mod";
+      GOBIN = "${config.home.homeDirectory}/.local/bin";
+    };
     shellAliases = {
       k = "kubectl";
       kga = "kubectl get all";
