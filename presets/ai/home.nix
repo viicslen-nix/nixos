@@ -75,6 +75,9 @@
         titan = thinking "anthropic" "Titan (Opus/Sol)";
         vanguard = thinking "anthropic" "Vanguard (Sonnet/Terra)";
         spark = thinking "anthropic" "Spark (Haiku/Luna)";
+        atlas = thinking "anthropic" "Atlas (free, large)";
+        ranger = thinking "anthropic" "Ranger (free, mid)";
+        dart = thinking "anthropic" "Dart (free, fast)";
       };
       launchers = {
         codex.model = "gpt-sol";
