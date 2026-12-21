@@ -141,10 +141,12 @@ upstream's default of a `<project>__worktrees` sibling per repo, which scatters
 one such directory next to each clone. `{project}` is the project root's
 directory name and may sit anywhere in the path, not just at the front.
 
-The leading dot is not cosmetic: the checkouts live in `~/Development`, which
-already holds a repo *named* `worktrees` (`viicslen/worktrees`). Undotted, every
-worktree would be created inside that project's working tree, showing up as
-untracked directories in it — its `.gitignore` does not cover them.
+The leading dot is not cosmetic. The checkouts live in `~/Projects/<owner>/`,
+and sesh lists every non-hidden directory one level under each owner. Undotted,
+`worktrees` would show up there as if it were a repo. The dot also prevents a
+clash with a real repo named `worktrees`. The old `~/Development` tree held
+one (`viicslen/worktrees`), and every worktree landed inside its working tree
+as untracked directories.
 
 worktrunk's `worktree-path` is pointed at the same tree, so both tools create
 `../.worktrees/<repo>/<branch>` and a worktree is in the same place whichever one
