@@ -4,11 +4,11 @@ disable_startup_command = true
 
 [[session]]
 name = "mylisterhub-main-app@master"
-path = "~/Development/mylisterhub-main-app"
+path = "~/Projects/fmtod/mylisterhub-main-app"
 
 [[session]]
 name = "mylisterhub-cloud-config"
-path = "~/Development/mylisterhub-cloud-config"
+path = "~/Projects/fmtod/mylisterhub-cloud-config"
 startup_command = "k9s"
 
 [[session]]
