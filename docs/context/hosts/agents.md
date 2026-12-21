@@ -57,6 +57,10 @@ None of this is declarative; redo it on a rebuilt container.
 
 - `/home/neoscode/.ssh/agenix`: the portable agenix key every secret is
   encrypted to. Nothing decrypts until it is there.
+- An on-disk `/bin/sh` → `/nix/var/nix/profiles/system/sw/bin/sh`, under
+  the envfs mount. `/sbin/init` is a `#!/bin/sh` script, and NixOS's `binsh`
+  activation writes through envfs, so without it a cold boot fails with
+  `Failed to exec "/sbin/init"`.
 - The `tailscale up --ssh` login.
 - `t3 connect link` as `neoscode`, which registers the server with T3 Connect;
   the authorization lives in the T3 Code state dir.
