@@ -23,11 +23,14 @@ with lib; let
   };
 
   # `pi-roam` starts the server unless it runs and prints a fresh owner sign-in link; Linux has no desktop app yet.
-  piRoamApp = pkgs.writeShellScriptBin "pi-roam-app" ''
-    url=$(${getExe pkgs.local.pi-roam} 2>/dev/null | sed -n 's/.*Open \(http[^ ]*\).*/\1/p' | tail -n 1)
-    exec ${getExe pkgs.chromium} --class=pi-roam --ozone-platform-hint=auto \
-      --app="''${url:-http://127.0.0.1:8799/}" "$@"
-  '';
+  piRoamApp = pkgs.mkWebApp {
+    name = "pi-roam";
+    url = "http://127.0.0.1:8799/";
+    urlCommand = "${getExe pkgs.local.pi-roam} 2>/dev/null | sed -n 's/.*Open \\(http[^ ]*\\).*/\\1/p' | tail -n 1";
+    desktopName = "Pi Roam";
+    icon = "pi-roam";
+    categories = ["Development"];
+  };
 in {
   imports = [inputs.ai.homeManagerModules.ai];
 
@@ -104,15 +107,6 @@ in {
   };
 
   services.flameshot.enable = mkIf desktop true;
-
-  xdg.desktopEntries.pi-roam = mkIf desktop {
-    name = "Pi Roam";
-    exec = "pi-roam-app";
-    icon = "pi-roam";
-    terminal = false;
-    categories = ["Development"];
-    settings.StartupWMClass = "pi-roam";
-  };
 
   # optionalAttrs, not mkIf: the niri option path doesn't exist on hosts without niri (wsl).
   programs = optionalAttrs (options.programs ? niri) {
