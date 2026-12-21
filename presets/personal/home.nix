@@ -21,16 +21,6 @@ with lib; let
         --run 'mkdir -p "$CODEX_HOME"'
     '';
   };
-
-  # `pi-roam` starts the server unless it runs and prints a fresh owner sign-in link; Linux has no desktop app yet.
-  piRoamApp = pkgs.mkWebApp {
-    name = "pi-roam";
-    url = "http://127.0.0.1:8799/";
-    urlCommand = "${getExe pkgs.local.pi-roam} 2>/dev/null | sed -n 's/.*Open \\(http[^ ]*\\).*/\\1/p' | tail -n 1";
-    desktopName = "Pi Roam";
-    icon = "pi-roam";
-    categories = ["Development"];
-  };
 in {
   imports = [inputs.ai.homeManagerModules.ai];
 
@@ -45,9 +35,6 @@ in {
 
       # Phone
       android-tools
-
-      # AI
-      local.pi-roam
     ]
     # GUI apps only on graphical hosts (excluded on WSL/headless).
     ++ lib.optionals desktop [
@@ -60,7 +47,6 @@ in {
       discord
       ferdium
       chatgpt
-      piRoamApp
 
       # Media
       ytmdesktop
@@ -89,6 +75,7 @@ in {
 
   modules.programs = {
     aiProfile.remoteMcps.enable = false;
+    pi.roam.enable = true;
     ai = {
       integrations = {
         browser-harness = {
