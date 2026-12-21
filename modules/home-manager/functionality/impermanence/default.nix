@@ -61,7 +61,6 @@
               (lists.forEach cfg.cache (dir: ".cache/${dir}"))
               cfg.directories
               [
-                "Development"
                 "Projects"
                 "Documents"
                 "Downloads"
