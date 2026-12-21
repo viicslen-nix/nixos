@@ -404,8 +404,10 @@ already happened. Treat every heavy Nix invocation as dangerous.
   Remember to commit in the submodule; `git add` any new file first, or the
   flake cannot see it.
 - **npm-registry packages carry a generated `package-lock.json`.** A registry
-  tarball ships none, so `openwiki` and `laravel.cloud-cli` keep one in their
-  `by-name/` dir, produced by running
+  tarball usually ships none, so `openwiki` and `laravel.cloud-cli` keep one in their
+  `by-name/` dir (a shipped `npm-shrinkwrap.json` outranks it for both npm and
+  `fetchNpmDeps`, so `postPatch` deletes it — openwiki 0.11 started shipping
+  one, and the symptom is an `npm-deps` hash mismatch on a fresh hash), produced by running
   `npm install --package-lock-only --ignore-scripts --legacy-peer-deps` against
   the published `package.json` with `devDependencies` and `scripts` stripped
   (npm errors with `Cannot read properties of null (reading 'edgesOut')` if they
