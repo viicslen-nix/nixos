@@ -183,6 +183,7 @@ in {
         outputs.overlays.unstable-packages
         outputs.overlays.flake-inputs
 
+        inputs.viicslen-lib.overlays.default
         inputs.nix-alien.overlays.default
         inputs.nix-cachyos-kernel.overlays.pinned
         inputs.llm-agents.overlays.shared-nixpkgs

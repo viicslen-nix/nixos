@@ -24,7 +24,8 @@ Hyprland float rules are built from the floating entries instead of matching
 
 ## The launchers
 
-`webapp-<name>` is a chromeless `--app` window. `--class` sets the Wayland
+`webapp-<name>` is a chromeless `--app` window built by `pkgs.mkWebApp` (the lib
+subflake's overlay), which also ships its desktop entry. `--class` sets the Wayland
 `app_id` so niri can float it. It uses the default chromium profile so the
 force-installed Violentmonkey is present.
 

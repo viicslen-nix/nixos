@@ -20,26 +20,17 @@
 
       # Don't pass --user-data-dir: the force-installed Violentmonkey lives in the default profile.
       mkLauncher = app:
-        pkgs.writeShellScriptBin "webapp-${app.name}" ''
-          exec ${chromium} --class=webapp-${app.name} --ozone-platform-hint=auto \
-            --app=${app.url} "$@"
-        '';
+        pkgs.mkWebApp {
+          inherit (app) name url icon;
+          browser = cfg.package;
+          desktopName = "Web App: ${app.name}";
+        };
 
       # Normal chromium window (toolbar) on the same profile, to manage Violentmonkey
       # and install userscripts — --app windows have no UI for that.
       manageLauncher = pkgs.writeShellScriptBin "webapp-manage" ''
         exec ${chromium} --ozone-platform-hint=auto "$@"
       '';
-
-      mkDesktopEntry = app:
-        nameValuePair "webapp-${app.name}" {
-          name = "Web App: ${app.name}";
-          exec = "webapp-${app.name}";
-          settings.StartupWMClass = "webapp-${app.name}";
-          terminal = false;
-          categories = ["Network"];
-          icon = mkIf (app.icon != null) app.icon;
-        };
     in {
       options.modules.${namespace}.${name} = {
         enable = mkEnabledOption (mdDoc name);
@@ -109,16 +100,12 @@
             nameValuePair ".config/webapps/${app.name}.user.js" {source = app.injectScript;})
           (filter (app: app.injectScript != null) cfg.apps));
 
-          xdg.desktopEntries =
-            listToAttrs (map mkDesktopEntry cfg.apps)
-            // {
-              webapp-manage = {
-                name = "Web Apps (manage)";
-                exec = "webapp-manage";
-                terminal = false;
-                categories = ["Network"];
-              };
-            };
+          xdg.desktopEntries.webapp-manage = {
+            name = "Web Apps (manage)";
+            exec = "webapp-manage";
+            terminal = false;
+            categories = ["Network"];
+          };
 
           # An empty `matches` would match every window, hence the non-empty guard.
           programs.niri.settings.window-rules = mkIf (osConfig.programs.niri.enable && floatingApps != []) [

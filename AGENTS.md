@@ -169,7 +169,10 @@ already happened. Treat every heavy Nix invocation as dangerous.
   `options` (`mkEnabledOption`, `mkDefaultAttrs`), `discovery` (`discover`,
   `mkTree`, `assertUnique`), `overlays` (`mkFlakeInputsOverlay`,
   `mkChannelOverlay`), `omni` (`mkInputs`), `persistence`,
-  `skills`. Reachable in modules as
+  `skills`. Its `overlays.default` (applied in `base`) adds
+  `pkgs.mkWebApp {name; url; …}`, a chromeless browser window + desktop entry,
+  `.override`-able like a derivation; `mkWebApp pkgs {…}` is the same without
+  the overlay. Reachable in modules as
   `inputs.self.lib`; from a `parts/` module use `inputs.viicslen-lib.lib`
   instead, since `parts/lib.nix` is what defines `self.lib`. Its `hosts.nix` and
   `modules.nix` have **no callers in this repo** — `parts/` and `discovery.nix`
