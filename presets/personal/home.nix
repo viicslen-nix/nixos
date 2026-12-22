@@ -47,6 +47,15 @@ in {
       discord
       ferdium
       chatgpt
+      (mkWebApp {
+        name = "gemini";
+        url = "https://gemini.google.com/agent";
+        desktopName = "Gemini";
+        icon = fetchurl {
+          url = "https://upload.wikimedia.org/wikipedia/commons/1/1d/Google_Gemini_icon_2025.svg";
+          hash = "sha256-zaLfZjHV+iJ94/oE7XjPNU+RC6kqnwhudFVlXBCtnQk=";
+        };
+      })
 
       # Media
       ytmdesktop
@@ -114,6 +123,11 @@ in {
           }
         ];
         opacity = 0.8;
+      }
+      {
+        matches = [{app-id = "^webapp-gemini$";}];
+        open-floating = true;
+        default-column-width.proportion = 0.5;
       }
     ];
   };
