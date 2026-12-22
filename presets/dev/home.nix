@@ -53,6 +53,7 @@ in {
   ];
 
   home = {
+    file."Projects/AGENTS.md".source = ./projects-AGENTS.md;
     sessionVariables = {
       GITURA_SERVER = gituraServer;
       GOPATH = "${config.xdg.dataHome}/go";

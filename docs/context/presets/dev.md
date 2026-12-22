@@ -14,7 +14,9 @@ holds what is not tied to an employer, so `work` keeps only employer access and
   vitess is not here: only `dostov-dev` imports it.
 - `home.nix`: everything else, as `home.packages` grouped under comment
   headers, plus zed, t3code, hunk, k9s/krr, the kubectl and sail aliases and
-  the intelephense licence. The AI harnesses are the `ai` preset's, which
+  the intelephense licence, and `~/Projects/AGENTS.md` (from
+  `projects-AGENTS.md`), the agent guide to the checkout and worktree layout.
+  The AI harnesses are the `ai` preset's, which
   `default.nix` imports.
 
 A package a module already installs is not listed here too: `vscode-fhs` is
