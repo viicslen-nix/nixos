@@ -36,8 +36,8 @@
             # Both keys, or the session is `wm-<name>` and workmux stops adopting worktrunk's.
             mode = "session";
             window_prefix = "";
-            # One shared tree beside the repo, not upstream's per-repo sibling default.
-            worktree_dir = "../.worktrees/{project}";
+            # One shared tree for every repo, not upstream's per-repo sibling default.
+            worktree_dir = "${config.home.homeDirectory}/Projects/.worktrees/{project}";
             # A repo with a CLAUDE.md otherwise gets upstream's agent pane, which runs `claude` on open.
             panes = [{focus = true;}];
             # Empty, not absent — the default fast-deletes node_modules on removal.

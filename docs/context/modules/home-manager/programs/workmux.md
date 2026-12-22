@@ -31,7 +31,7 @@ These two exist to make workmux's tmux target names identical to the ones
 worktrunk's `worktree-path` produces. With `mode: session` the target is a
 session rather than a window, and with an empty prefix the session name is the
 bare worktree directory basename — which, now that both tools create
-`../.worktrees/<repo>/<branch>`, is the branch.
+`~/Projects/.worktrees/<repo>/<branch>`, is the branch.
 
 That naming is what lets workmux *adopt* a session worktrunk already created
 instead of opening a rival one: a worktree carrying no `workmux.worktree.*` git
@@ -132,14 +132,17 @@ a worktree never run. Emptying the list keeps `wt` the only thing that deletes a
 worktree. Note that *omitting* the key does not disable the hook; it restores
 upstream's default.
 
-## `worktree_dir` — sibling of the repo, not inside it
+## `worktree_dir` — one shared tree under `~/Projects`, not inside the repo
 
 Only `workmux add` reads this; `open`, `list` and `resurrect` all resolve from
-`git worktree list` and ignore it entirely. `../.worktrees/{project}` collects
-every repo's worktrees under one directory beside the checkouts, rather than
-upstream's default of a `<project>__worktrees` sibling per repo, which scatters
-one such directory next to each clone. `{project}` is the project root's
-directory name and may sit anywhere in the path, not just at the front.
+`git worktree list` and ignore it entirely. `~/Projects/.worktrees/{project}`
+collects every repo's worktrees under one directory, rather than upstream's
+default of a `<project>__worktrees` sibling per repo, which scatters one such
+directory next to each clone. It is an absolute path so a repo outside
+`~/Projects/<owner>/` lands in the same tree; it is built from
+`home.homeDirectory` rather than `~` because workmux's tilde handling is
+unverified. `{project}` is the project root's directory name and may sit
+anywhere in the path, not just at the front.
 
 The leading dot is not cosmetic. The checkouts live in `~/Projects/<owner>/`,
 and sesh lists every non-hidden directory one level under each owner. Undotted,
@@ -149,7 +152,7 @@ one (`viicslen/worktrees`), and every worktree landed inside its working tree
 as untracked directories.
 
 worktrunk's `worktree-path` is pointed at the same tree, so both tools create
-`../.worktrees/<repo>/<branch>` and a worktree is in the same place whichever one
+`~/Projects/.worktrees/<repo>/<branch>` and a worktree is in the same place whichever one
 made it. The two templates are pinned separately in `parts/checks.nix` because
 the syntaxes differ — worktrunk takes a full per-branch path, workmux only a
 parent whose leaf is always the handle — so they cannot be compared directly and

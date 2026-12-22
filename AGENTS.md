@@ -649,7 +649,7 @@ already happened. Treat every heavy Nix invocation as dangerous.
   lines, and survive the tool's own installer being unable to write the symlink.
   `mempalace@mempalace` is the worked example.
 - **worktrunk owns worktrees and their tmux sessions; workmux is imported but
-  off.** `wt` creates under `../.worktrees/<repo>/<branch>`, the `wt tmux`
+  off.** `wt` creates under `~/Projects/.worktrees/<repo>/<branch>`, the `wt tmux`
   alias opens a session named `{{ repo }}@{{ branch | sanitize }}`, `pre-remove`
   kills it, and `prefix + W` opens `wt-dashboard` — an fzf popup over
   `wt list --format=json` (`modules/home-manager/programs/worktrunk/dashboard.sh`)

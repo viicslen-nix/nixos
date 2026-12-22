@@ -21,7 +21,7 @@ Three places derive the name and `parts/checks.nix` pins them together: the
 it for the mux column and the close/remove bindings. Qualified by repo so two
 repos' `main` do not collide. `sanitize` is worktrunk's filter — `/` and `\`
 become `-` — which is also why the worktree directory's basename equals it
-under `../.worktrees/<repo>/`; t3code's `t3code-<hash>` directories are the
+under `~/Projects/.worktrees/<repo>/`; t3code's `t3code-<hash>` directories are the
 exception, hence the `branch → dir` display.
 
 Targets are always `=name`: a bare tmux target prefix-matches, so `repo@feat`

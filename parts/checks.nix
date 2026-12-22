@@ -35,8 +35,8 @@ in {
 
             fail() { echo "worktrunk tmux wiring: $1" >&2; exit 1; }
 
-            grep -qF 'worktree-path = "../.worktrees/{{ repo }}/{{ branch | sanitize }}"' "$wt" \
-              || fail 'worktrunk must create under ../.worktrees/<repo>'
+            grep -qF 'worktree-path = "~/Projects/.worktrees/{{ repo }}/{{ branch | sanitize }}"' "$wt" \
+              || fail 'worktrunk must create under ~/Projects/.worktrees/<repo>'
 
             # The alias creates the session and pre-remove kills it; the dashboard derives the same name in jq.
             session='{{ repo }}@{{ branch | sanitize }}'
