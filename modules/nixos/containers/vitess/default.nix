@@ -110,7 +110,8 @@
             ];
             extraOptions = [
               "--health-cmd=mysqladmin ping -h127.0.0.1 -P${toString (cfg.port + 3)}"
-              "--health-interval=5s"
+              # Keep long: every check makes traefik re-inspect all containers.
+              "--health-interval=60s"
               "--health-timeout=2s"
               "--health-retries=5"
             ];

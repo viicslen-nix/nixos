@@ -185,6 +185,22 @@ Consequence worth remembering: these variables are `environment.sessionVariables
 written to `/etc/set-environment` and sourced by `/etc/profile` — login shells
 only. A new terminal tab inherits the old environment; it takes a fresh login.
 
+## Health check intervals
+
+Podman emits a `health_status` event for every check, where docker emits one
+only when the status changes. Traefik watches those events and answers each
+with a full relist plus an inspect of every container. With 15 worktree apps
+checking every 10s and vitess every 5s, that was ~45 API calls per second and
+165k journal lines an hour. Keep intervals at 60s or so.
+
+`healthcheck_events = false` in `containers.conf` is not the fix: traefik skips
+containers that are still starting, and would never hear that one became
+healthy. Podman also ignores compose's `start_interval`, so a routed container
+whose first check fails stays unrouted for a whole interval; make the check
+itself retry (`curl --retry`). Changing only `--health-interval` with
+`podman update` can mangle an exec-form check command, so pass `--health-cmd`
+again with it.
+
 ## actions-runner
 
 A self-hosted GitHub Actions runner registered to the `FmTod` org, added when
