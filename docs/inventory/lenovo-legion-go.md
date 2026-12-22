@@ -8,7 +8,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 
 ## System
 
-### Packages (300)
+### Packages (302)
 
 | Package | Version | Source |
 | --- | --- | --- |
@@ -17,6 +17,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | busybox | 1.37.0 | `presets/base` |
 | curl | 8.23.0 | `presets/base` |
 | dev-shell |  | `presets/base` |
+| dix | 3.0.0 | `presets/base` |
 | fzf | 0.75.0 | `presets/base` |
 | git | 2.56.1 | `presets/base` |
 | glib | 2.90.1 | `presets/base` |
@@ -28,6 +29,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | lsd | 1.2.0 | `presets/base` |
 | lshw | 02.20 | `presets/base` |
 | nil | 2026-07-23 | `presets/base` |
+| nix-output-monitor | 2.2.0 | `presets/base` |
 | nixd | 2.9.4 | `presets/base` |
 | nixos-upgrade |  | `presets/base` |
 | nushell | 0.117.0 | `presets/base` |
@@ -400,7 +402,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 
 ## User `neoscode`
 
-### Packages (79)
+### Packages (80)
 
 | Package | Version | Source |
 | --- | --- | --- |
@@ -416,6 +418,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | pulseaudio | 17.0 | `presets/desktop` |
 | slurp | +a3998d3 | `presets/desktop` |
 | sqlite | 3.54.0 | `presets/desktop` |
+| keyring-unlock |  | `presets/desktop/home.nix` |
 | 1password | 8.12.48 | `modules/home-manager/functionality/defaults` |
 | ghostty | 1.4.1-dev+3ffe84d-nix | `modules/home-manager/functionality/defaults` |
 | nautilus | 51.1 | `modules/home-manager/functionality/defaults` |

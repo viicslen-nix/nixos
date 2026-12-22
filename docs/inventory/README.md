@@ -74,6 +74,7 @@ Packages declared in this repo; upstream module defaults are in the per-host fil
 | devbox | `presets/dev/home.nix` | H | H | H | H |  | H |
 | discord | `presets/personal/home.nix` |  | H | H | H |  |  |
 | dive | `modules/nixos/programs/podman` |  |  | S | S |  |  |
+| dix | `presets/base` | S | S | S | S | S | S |
 | dms-shell | `presets/desktop` |  | H S | H S | H S | H S |  |
 | docker-buildx | `modules/nixos/programs/docker` | S | S |  |  | S | S |
 | docker-compose | `modules/nixos/programs/podman` |  |  | S | S |  |  |
@@ -122,6 +123,7 @@ Packages declared in this repo; upstream module defaults are in the per-host fil
 | jujutsu | `flakes/home/modules/jujutsu` | H | H | H | H | H | H |
 | just | `presets/base` | S | S | S | S | S | S |
 | keymapviz | `modules/nixos/programs/qmk` |  | S | S | S |  |  |
+| keyring-unlock | `presets/desktop/home.nix` |  | H | H | H | H |  |
 | khal | `presets/desktop` |  | H S | H S | H S | H S |  |
 | kooha | `presets/personal/home.nix` |  | H | H | H |  |  |
 | krr | `modules/home-manager/programs/krr` | H | H | H | H |  | H |
@@ -162,6 +164,7 @@ Packages declared in this repo; upstream module defaults are in the per-host fil
 | niri | `presets/desktop` |  | S | S | S |  |  |
 | nix-alien | `presets/dev/home.nix` | H | H | H | H |  | H |
 | nix-init | `presets/dev/home.nix` | H | H | H | H |  | H |
+| nix-output-monitor | `presets/base` | S | S | S | S | S | S |
 | nixd | `presets/base` | S | S | S | S | S | S |
 | nixos-upgrade | `presets/base` | S | S | S | S | S | S |
 | nixvim | `presets/personal/home.nix` | H | H | H | H |  | H |
@@ -186,6 +189,7 @@ Packages declared in this repo; upstream module defaults are in the per-host fil
 | perl5.42.3-Percona-Toolkit | `presets/dev/home.nix` | H | H | H | H |  | H |
 | php-with-extensions | `presets/dev/home.nix` | H | H | H | H |  | H |
 | pi | `presets/ai/home.nix` | H | H | H | H |  | H |
+| pi-roam-wrapped | `flakes/ai/hmModules/pi` | H | H | H | H |  | H |
 | pigz | `presets/base` | S | S | S | S | S | S |
 | pkg-config-wrapper | `presets/dev/home.nix` | H | H | H | H |  | H |
 | platformio | `hosts/home-desktop/home.nix` |  |  |  | H |  |  |
@@ -229,7 +233,9 @@ Packages declared in this repo; upstream module defaults are in the per-host fil
 | vivaldi-custom-ui | `modules/home-manager/functionality/defaults`, `modules/home-manager/programs/vivaldi` |  | H | H | H | H |  |
 | vkbasalt | `modules/nixos/functionality/gaming` |  | S |  | S |  |  |
 | vscode | `modules/home-manager/functionality/defaults` |  | H | H | H | H |  |
+| webapp-gemini | `presets/personal/home.nix` |  | H | H | H |  |  |
 | webapp-manage | `modules/home-manager/programs/webapps` |  |  | H |  |  |  |
+| webapp-pi-roam | `flakes/ai/hmModules/pi` |  | H | H | H |  |  |
 | webapp-whatsapp | `modules/home-manager/programs/webapps` |  |  | H |  |  |  |
 | wget | `presets/base` | S | S | S | S | S | S |
 | whatsapp | `hosts/asus-zephyrus-gu603/home.nix`, `hosts/home-desktop/home.nix` |  | H |  | H |  |  |
@@ -318,6 +324,7 @@ Packages declared in this repo; upstream module defaults are in the per-host fil
 | `modules.programs.nushell` | `flakes/home/modules/nushell` | H | H | H | H | H | H |
 | `modules.programs.onePassword` | `modules/nixos/programs/one-password` |  | S | S | S | S |  |
 | `modules.programs.opencode` | `presets/ai/home.nix` | H | H | H | H |  | H |
+| `modules.programs.pi.roam` | `presets/personal/home.nix` | H | H | H | H |  | H |
 | `modules.programs.podman` | `modules/nixos/programs/podman` |  |  | S | S |  |  |
 | `modules.programs.qmk` | `presets/personal` |  | S | S | S |  |  |
 | `modules.programs.sesh` | `modules/home-manager/programs/sesh` | H | H | H | H | H | H |
@@ -445,7 +452,6 @@ Only those enabled from this repo.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `actions-runner` | `localhost/actions-runner:mlh` |  |  | ✓ |  |  |  |
 | `actions-runner-2` | `localhost/actions-runner:mlh` |  |  | ✓ |  |  |  |
-| `actions-runner-3` | `localhost/actions-runner:mlh` |  |  | ✓ |  |  |  |
 | `buggregator` | `ghcr.io/buggregator/server:latest` | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | `centrifugo` | `centrifugo/centrifugo:latest` | ✓ | ✓ | ✓ | ✓ |  | ✓ |
 | `comfyui` | `docker.io/yanwk/comfyui-boot:cu130-slim-v2` |  |  |  | ✓ |  |  |
