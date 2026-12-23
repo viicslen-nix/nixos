@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
   nixosModules,
@@ -38,6 +39,15 @@ with lib; {
     cores = lib.mkDefault 8;
   };
 
+  # Extra routers, not `host`: existing worktrees still use the `.local` names.
+  virtualisation.oci-containers.containers = genAttrs ["centrifugo" "soketi"] (name: {
+    extraOptions = inputs.self.lib.containers.mkTraefikLabels {
+      name = "${name}-work";
+      host = "${name}.work.mylisterhub.test";
+      service = name;
+    };
+  });
+
   users.users = {
     dostov = {
       isNormalUser = true;
@@ -66,8 +76,11 @@ with lib; {
       extraUpFlags = ["--ssh"];
     };
 
-    # Literal tailnet IP: dnsmasq cannot alias to a MagicDNS name.
-    dnsmasq.settings.address = ["/agents.mylisterhub.test/100.124.134.7"];
+    # Literal tailnet IPs: dnsmasq cannot alias to a MagicDNS name.
+    dnsmasq.settings.address = [
+      "/agents.mylisterhub.test/100.124.134.7"
+      "/home.mylisterhub.test/100.66.178.105"
+    ];
 
     displayManager = {
       defaultSession = "niri";
@@ -191,6 +204,7 @@ with lib; {
 
     programs = {
       mkcert.domains = [
+        "*.work.mylisterhub.test"
         "erpnext.test"
         "selldiam.test"
       ];

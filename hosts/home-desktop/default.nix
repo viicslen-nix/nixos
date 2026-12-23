@@ -28,6 +28,12 @@ with lib; {
       openFirewall = true;
       extraUpFlags = ["--ssh"];
     };
+
+    # Literal tailnet IPs: dnsmasq cannot alias to a MagicDNS name.
+    dnsmasq.settings.address = [
+      "/agents.mylisterhub.test/100.124.134.7"
+      "/work.mylisterhub.test/100.115.96.31"
+    ];
   };
 
   boot = {
@@ -44,9 +50,19 @@ with lib; {
 
   users.users.neoscode.extraGroups = ["dialout"];
 
+  # Extra routers, not `host`: existing worktrees still use the `.local` names.
+  virtualisation.oci-containers.containers = genAttrs ["centrifugo" "soketi"] (name: {
+    extraOptions = inputs.self.lib.containers.mkTraefikLabels {
+      name = "${name}-home";
+      host = "${name}.home.mylisterhub.test";
+      service = name;
+    };
+  });
+
   modules = {
     boot.refind.enable = true;
     hardware.nvidia.latest = true;
+    programs.mkcert.domains = ["*.home.mylisterhub.test"];
 
     desktop = {
       niri.enable = true;

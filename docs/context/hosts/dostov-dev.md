@@ -1,7 +1,13 @@
 # CONTEXT
 
 The `dostov-dev` workstation. Covers the host's `nix.settings` build limits and
-the niri login layout in `home.nix`.
+the niri login layout in `home.nix`, and how its dev sites are opened from other
+machines.
+
+## Dev sites under `*.work.mylisterhub.test`
+
+Sites on this host are opened from `home-desktop` under this zone. It is the
+same setup as `*.home.mylisterhub.test`; the reasoning is in `home-desktop.md`.
 
 ## Build parallelism is capped by RAM, not by core count
 
