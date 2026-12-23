@@ -15,6 +15,12 @@ covers one level only. All hosts share the mkcert CA, so nothing else needs
 trusting. On this host the zone still resolves to `127.0.0.1` through the
 Traefik module's `/.test/` rule.
 
+T3 Code's `tailscale serve` sits on 8443, at
+`https://home-desktop.tailb6b9b6.ts.net:8443`. On its default 443, tailscaled
+answered every Tailnet connection to that port before Traefik saw it and
+refused the dev hostnames with a TLS `internal error`. Testing from this host
+hides that: its own connections to the Tailnet IP go straight to Traefik.
+
 `agents` renamed Centrifugo and Soketi through their `host` option. Here they
 get a second Traefik router instead, because `host` takes one name and the
 existing worktrees' `.env` files still point the browser at `centrifugo.local`
