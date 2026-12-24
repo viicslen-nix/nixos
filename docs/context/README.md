@@ -79,6 +79,12 @@ the index keys on the *repository* name. Find the right-hand side with
   `inputs.dms.packages.<system>.dms-shell`, the flake's own build. When dms needs
   a newer go, `just update-input nixpkgs-unstable`. Once our nixpkgs catches
   up, following `nixpkgs` again drops the second nixpkgs instance.
+- **nixvim** — its plugins track the newest Neovim: on 2026-12-24 tabnv and
+  worktrees.nvim both broke on 0.12.7 while the system's nixpkgs predated
+  0.13.0. Its own pin moves Neovim without moving the system. Bump it with
+  `just update-subflake nixvim`. The plugins from `packages` are still built
+  with the system's nixpkgs. Once that carries 0.13, following `nixpkgs` again
+  drops the duplicate closure.
 
 ## `flake.nix` — other input notes
 

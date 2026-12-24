@@ -159,10 +159,10 @@
       };
     };
 
+    # Leave nixvim on its own nixpkgs — its Neovim version moves ahead of the system's.
     nixvim = {
       url = "path:./flakes/nixvim";
       inputs = {
-        nixpkgs.follows = "nixpkgs";
         packages.follows = "packages";
         treefmt-nix.follows = "treefmt-nix";
       };
