@@ -955,11 +955,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798051916,
-        "narHash": "sha256-0H1AfVipYMxDeBIckqYhP9yRw4SkNWZNhl8orGCOQyo=",
+        "lastModified": 1798139930,
+        "narHash": "sha256-5Q7CUNxbSBdcx3XUjy9FNutkmg5+E+RYAI2DHvHTsds=",
         "owner": "gitura-app",
         "repo": "gitura",
-        "rev": "75548318d37b5f4a48d92cc1d2f863d85442a53f",
+        "rev": "8d01c232d9d87c59b19d5e3198b83f5230479482",
         "type": "github"
       },
       "original": {
