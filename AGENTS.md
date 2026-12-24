@@ -383,7 +383,9 @@ already happened. Treat every heavy Nix invocation as dangerous.
   outdated` compares every one against upstream's latest version — GitHub
   releases, else npm / PyPI / the vendor's own endpoint (`latest_other` in the
   script; extend it there for a new upstream kind). Read-only, uses `gh` +
-  `curl`; `-` = the repo has no matching release, e.g. rev-pinned plugins.
+  `curl`; `-` = the repo has no matching release. A rev-pinned package needs
+  a `<base>-unstable-<date>` version: that suffix is what makes `outdated` and
+  `bump` follow the default branch's newest commit, keeping `<base>`.
   `just bump <attr>` wraps `nix-update --flake`; the attr is the path under
   `by-name/` (`t3code.nightly`, `superset.cli`, bare `coderabbit`). A package
   directory may carry a `nix-update-args` file (one argument per line) that

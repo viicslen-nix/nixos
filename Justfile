@@ -91,7 +91,7 @@ lock-subflake DIR:
   nix flake update --flake "path:{{DIR}}"
   git -C "{{DIR}}" diff --quiet -- flake.lock || git -C "{{DIR}}" commit -q -m "chore: update flake inputs" -- flake.lock
 
-AI_PACKAGES := "ccstatusline coderabbit open-code-review github.copilot-cli github.copilot-desktop nvim.mcp-hub openwiki openwork python.browser-harness python.cdp-use python.fetch-use python.jev-ultrafast python.mempalace superset.cli superset.desktop t3code.app-image t3code.nightly"
+AI_PACKAGES := "ccstatusline coderabbit open-code-review github.copilot-cli github.copilot-desktop nvim.mcp-hub openwiki openwork pi-roam python.browser-harness python.cdp-use python.fetch-use python.jev-ultrafast python.mempalace superset.cli superset.desktop t3code.app-image t3code.nightly"
 
 # Update the AI stack: the ai subflake's inputs (opencode, pi, skill repos),
 # its vendored skills, the AI packages in flakes/packages, and the root
@@ -144,7 +144,7 @@ packages:
 
 # Compare each local package against the latest version upstream (GitHub
 # releases, npm, PyPI, or the vendor's own endpoint)
-# Read-only: no downloads, no file edits — feed the results to `just bump <attr>`
+# Read-only: no file edits — feed the results to `just bump <attr>`
 outdated:
   @cd flakes/packages && just outdated
 
