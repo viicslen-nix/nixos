@@ -110,7 +110,10 @@ identical, so either source gives the same pins. That is what the private
 
 `nh os` builds one system per call (`-H`), so looping `just deploy` built the
 hosts one after another, never in parallel.
-`deploy-all` instead builds every toplevel in a single `nom build`, then passes
+`deploy-all` instead builds every toplevel in a single `nh os build`: the first
+host is nh's own installable, the rest ride along as extra `nix build` arguments
+after `--`. It is not `nom build` because nh renders with its built-in `rom`, so
+nom's output looked different from `just upgrade`. The recipe then passes
 each out-link to `nh os <cmd>` as a store-path installable: nh skips eval and
 build but still copies, shows the dix diff, asks, and activates. nix names the
 links `sys`, `sys-1`, … in installable order (a toplevel has only `out`), which

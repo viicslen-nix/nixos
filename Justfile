@@ -194,7 +194,7 @@ deploy HOST COMMAND='switch' *ARGS:
 
 DEPLOY_HOSTS := "agents home-desktop dostov-dev"
 
-# Build every host in one nom build, then activate each with nh (diff + ask):
+# Build every host in one nh build, then activate each with nh (diff + ask):
 # this machine locally, the rest over SSH. A build failure deploys nothing; a
 # failed activation is reported at the end instead of stopping the rest
 # Usage: just deploy-all [switch|boot|test|build] [HOST...]
@@ -205,8 +205,8 @@ deploy-all COMMAND='switch' *HOSTS:
   hosts=({{ if HOSTS == "" { DEPLOY_HOSTS } else { HOSTS } }})
   out=$(mktemp -d)
   trap 'rm -rf "$out"' EXIT
-  attrs=(); for h in "${hosts[@]}"; do attrs+=("path:.#nixosConfigurations.$h.config.system.build.toplevel"); done
-  nom build --out-link "$out/sys" --accept-flake-config "${attrs[@]}" || exit 1
+  attrs=(); for h in "${hosts[@]:1}"; do attrs+=("path:.#nixosConfigurations.$h.config.system.build.toplevel"); done
+  nh os build "path:." -H "${hosts[0]}" --diff never --out-link "$out/sys" --accept-flake-config -- "${attrs[@]}" || exit 1
   self=$(hostname)
   failed=()
   for i in "${!hosts[@]}"; do
