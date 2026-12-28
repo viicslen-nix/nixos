@@ -49,7 +49,7 @@
               extraFlags = ["--use-angle=vulkan"];
             };
             brave = withArgs prev.brave {
-              features = ["AcceleratedVideoEncoder" "WaylandWindowDecorations"];
+              features = ["AcceleratedVideoEncoder" "WaylandWindowDecorations" "SidebarWebPanel"];
             };
           })
         ];

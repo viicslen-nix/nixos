@@ -23,6 +23,10 @@ passes `AcceleratedVideoDecodeLinuxGL,AcceleratedVideoEncoder,WaylandWindowDecor
 All three put `commandLineArgs` *after* those, so ours wins — which is why each
 `features` list restates the wrapper's own, or they would be lost.
 
+Brave's `SidebarWebPanel` (sites open in the sidebar's panel) has nothing to do
+with NVIDIA. It sits in this list for the same reason: a second
+`--enable-features` elsewhere would drop the VA-API ones.
+
 It must stay `.override { commandLineArgs }`. An outer `symlinkJoin` wrapper
 was tried and broke evaluation: nixpkgs' electron builds from
 `chromium.override { … }).mkDerivation`, and a `symlinkJoin` has neither.
