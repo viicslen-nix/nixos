@@ -46,8 +46,8 @@ if confirm "Copy this repo to /mnt/etc/nixos"; then
 fi
 
 # Every secret is encrypted to this one key; without it nothing decrypts.
-if [ -n "$AGENIX_KEY" ] && confirm "Install '$AGENIX_KEY' as /home/$INSTALL_USER/.ssh/agenix"; then
-  sudo install -D -m 0600 "$AGENIX_KEY" "/mnt/home/$INSTALL_USER/.ssh/agenix"
+if [ -n "$AGENIX_KEY" ] && confirm "Install '$AGENIX_KEY' as /home/$INSTALL_USER/.ssh/agenix-pq"; then
+  sudo install -D -m 0600 "$AGENIX_KEY" "/mnt/home/$INSTALL_USER/.ssh/agenix-pq"
 fi
 
 if confirm "Run nixos-install for '$HOST'"; then

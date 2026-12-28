@@ -195,10 +195,11 @@ in {
       };
     };
 
-    # Encrypt every secret to the portable ~/.ssh/agenix key, never to host keys.
+    # Encrypt every secret to the portable ~/.ssh/agenix-pq key, never to host keys.
     age = {
       identityPaths =
-        map (name: "/home/${name}/.ssh/agenix") (attrNames users)
+        map (name: "/home/${name}/.ssh/agenix-pq") (attrNames users)
+        ++ map (name: "/home/${name}/.ssh/agenix") (attrNames users)
         ++ ["/etc/ssh/ssh_host_ed25519_key"];
 
       # Bare PAT only — no trailing newline, no surrounding syntax.

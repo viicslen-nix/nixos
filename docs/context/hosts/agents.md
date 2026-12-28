@@ -55,7 +55,7 @@ to a workstation's VNC viewer.
 
 None of this is declarative; redo it on a rebuilt container.
 
-- `/home/neoscode/.ssh/agenix`: the portable agenix key every secret is
+- `/home/neoscode/.ssh/agenix-pq`: the portable agenix key every secret is
   encrypted to. Nothing decrypts until it is there.
 - An on-disk `/bin/sh` → `/nix/var/nix/profiles/system/sw/bin/sh`, under
   the envfs mount. `/sbin/init` is a `#!/bin/sh` script, and NixOS's `binsh`

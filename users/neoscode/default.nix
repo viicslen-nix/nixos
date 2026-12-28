@@ -39,7 +39,7 @@ in {
     vivaldi
   ];
 
-  age.identityPaths = ["${osConfig.users.users.${user}.home}/.ssh/agenix"];
+  age.identityPaths = map (key: "${osConfig.users.users.${user}.home}/.ssh/${key}") ["agenix-pq" "agenix"];
 
   home = {
     username = osConfig.users.users.${user}.name;

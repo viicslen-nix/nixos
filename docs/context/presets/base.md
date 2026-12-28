@@ -54,9 +54,17 @@ be in `systemPackages`.
 ## Secrets: one portable key
 
 Every secret is encrypted to one portable key the user carries
-(`~/.ssh/agenix`), never to per-host SSH host keys. That is what keeps a new
+(`~/.ssh/agenix-pq`), never to per-host SSH host keys. That is what keeps a new
 host zero-setup: drop the key in and every secret decrypts, with no
 re-encryption round trip to add the machine as a recipient.
+
+It is a post-quantum age key (`age-keygen -pq`; public half `age1pq1…`), kept
+in 1Password as `agenix-pq`. It replaced an `ssh-ed25519` key in 2026-12: this
+repo is public, so anyone can keep the ciphertext until a quantum computer can
+open it, and age is dropping encryption to the older key types. age refuses to
+mix the two kinds in one file, so a secret moves over whole. Re-encrypting
+leaves the old ciphertext in git history; only rotating a credential retires it.
+The old `~/.ssh/agenix` stays in `identityPaths` as a fallback.
 
 The catch: system agenix decrypts during stage-2 activation, before systemd
 mounts ordinary filesystems. On a host where `/home` is its own subvolume

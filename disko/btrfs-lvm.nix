@@ -1,5 +1,5 @@
 {device}: {
-  # Holds agenix's ~/.ssh/agenix identity; without it boot-time decryption fails.
+  # Holds agenix's ~/.ssh/agenix-pq identity; without it boot-time decryption fails.
   fileSystems."/home".neededForBoot = true;
 
   disko.devices = {

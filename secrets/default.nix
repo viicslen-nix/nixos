@@ -1,17 +1,17 @@
 let
-  sshKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIVQJb4vtkKXIrgE440ywBqMLNKZvbLEbT7G5WEFIvL+";
+  ageKey = "age1pq1dym4dsnfwktqh8px7ernxszz675f3uly8kp0yjzt7q9dgw9a04e3dglsfgk7wcauu93zl9fdp7g48322y0g892wtr88wr5dqwatqql0zfec8zqkmlqf56segmlunwuwp8cmsj52q7alna7mtnzf4lwz8karcswar9xmmfdt8xzcet76mjgnd4fnpuz84nwu5zx5r9t5ew6dujpk2ggjnsgm4fc9rfjvuh8xhtg2fq4wc73zm5gnfqqkt9k20pgdjuk52fpg67mz8elgnxxf3ppya6euze73r04yx3tktre9ff878gef58xqwnd52pejhgs3nw7c62arrd66gqqffqhkpt5gw3v2x8nyzqt9jql3673app33e5ltxkxy49gajr5dcx6v8jylk5myvvjvur2wqxcm9zffusjwhx8upxpkr289lgwymrqayhhzvtftn6a8ffvm6r5mm5qqhrue3cxz2tqvkyuxff63eprqgys9dpvyqj94xn3pk2c598xlp35dd4rvtkpkr4gdpl4jxcd5xzc422jk87ztxdzud6jzedep2d6lcsc26w2vh5cy7z5ztszu9v0hgpsr66ujng6yqcsmtxzyh58ru4wlpzf8vpgxdxn7rl3g6cqv3slvfc74zcucc6qa23v3u8rwq9dqc2qca54qal75krmm6neu7ggunwxlvqetxgcfs22ev8t54nfgqtpaz46f0h9mpvuggj4s7eqtg6zfveds0p2ekwegx8tz6hnwzvhymrjrxwx23stuegtyd39s7cavknujd6lpptgjjjp6093dlzka85sfyzmugp5cct40sp2yczvqqw9efrrpgnhs3xn3nhvl8cty4q54wxyc8ff7fnqnyqmq0hqmlc26qljefkg6hdza0hq82y6l3e8p9ey6ymm48xau5q5ur6sk2w6mf72my5dmyfgva5umxcga0qcz04f6nta2kj90x8zpkn3e7hzw8h6t6dz09cpwerjz2mxyn5gshlh9exu65rj5qy5yzjds2af2ekyayfhvpw8nzy0qmceftc22xlv5tpegz4saw0zk4zc2ana9uqttkhr95gy55v8lt6207sswvv09hcypn5t7zs22j4trxaqxtlc9fdege4um5rpskvuqzag2pm7efgg8vpe3n8panngs0zw9u9xqspjaqzzx45z5h2gcmkqf0fc7g4mg9wugug60qas6066e58e7vahzg5097wej2q3vwwekydnwznw7sf5tygpd9vghrgqeu90tkkl250g6dh3rj77pt63t7f8zeydgx2udeg3heczyvkqfpymxtzn32w32ekg4sywrlj2jpg6xfx2qkwsysyj76ndrfsxsdua99p2xhjqkued87ym8pt7p2tyuc3da6hvw2hz3067ha9d996k5hwp9y9ckefweq62xumg6mlkp8rn5ee7m0gqycjp20xeq2c76gcsn3w0tz545fx3s2pw290wm9jvnfpf06zxxvv6mg4g37p6ak8w8jskckcpupppvg07fvf8vqh2pqzvj4g36qffudvanql7yz5nmzrqsxc0zf33xzdp6hxtvynvc9qww3j82l3yyzq5kq7vqt6x549cww9nw9xaaj67jyszjc2xvgk5akfzvq5eakpu26p7tvnlprpnrz2wxwjshuk4wqvvk2ew35t239487uvwhcc7q93a2u77xzg3ukz2uhug684xchhmvsavemswspjs5pxx4qmxutp9x89758nktrcddt5g77t6vywt6yt4xt83wg9gweqv5s9ctvjvzp07wfguf69su8vfvqa5n7mra62kf3rfccvcsl42wglkaallzmv35cjz379sjlvnwlmt7667vp8dwlyx6kfzq5t7mrv252w5hej4d2yx0vhgvyu2eh45rxe6jn6gst4dg6wclgkhcerzzx8sqekam9";
 in {
-  "restic/env.age".publicKeys = [sshKey];
-  "restic/password.age".publicKeys = [sshKey];
-  "github/runner.age".publicKeys = [sshKey];
+  "restic/env.age".publicKeys = [ageKey];
+  "restic/password.age".publicKeys = [ageKey];
+  "github/runner.age".publicKeys = [ageKey];
   # OpenSSH private key of the 1Password commit-signing key.
-  "github/signing-key.age".publicKeys = [sshKey];
+  "github/signing-key.age".publicKeys = [ageKey];
   # Just the PAT. Both file formats nix needs are shaped from it at
   # activation (see the base preset).
-  "github/nix-token.age".publicKeys = [sshKey];
-  "intelephense/licence.age".publicKeys = [sshKey];
-  "cliproxyapi/api-key.age".publicKeys = [sshKey];
-  "swiftly/api-key.age".publicKeys = [sshKey];
+  "github/nix-token.age".publicKeys = [ageKey];
+  "intelephense/licence.age".publicKeys = [ageKey];
+  "cliproxyapi/api-key.age".publicKeys = [ageKey];
+  "swiftly/api-key.age".publicKeys = [ageKey];
   # Dotenv `BIFROST_VK_PERSONAL=…`: the gateway LXC's Bifrost key for the personal accounts (work's is in the work repo).
-  "bifrost/personal-vk.age".publicKeys = [sshKey];
+  "bifrost/personal-vk.age".publicKeys = [ageKey];
 }

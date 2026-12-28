@@ -2975,11 +2975,11 @@
     "work": {
       "flake": false,
       "locked": {
-        "lastModified": 1796838146,
-        "narHash": "sha256-Vzfa1zKcx2A92ZTyXYmbB8sAeRC5Wpfymz5ID3xGFhA=",
+        "lastModified": 1798484683,
+        "narHash": "sha256-YyOxTtZidOuW7zKpJH7eX1tjzWLC/bSDV6SwhnYOKL8=",
         "owner": "viicslen-nix",
         "repo": "work",
-        "rev": "2d45438f430c976f73ace376a491593c5a751e80",
+        "rev": "9f23f35c9e6b6cb874fcffd6b6ea15f1a03ae137",
         "type": "github"
       },
       "original": {

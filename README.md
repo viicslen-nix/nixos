@@ -119,7 +119,7 @@ each step.
 ## Secrets
 
 [agenix](https://github.com/ryantm/agenix), with every secret encrypted to
-one portable key (`~/.ssh/agenix`), so a new machine only needs that key
+one portable key (`~/.ssh/agenix-pq`), so a new machine only needs that key
 copied in. `just secret <name>` edits one; add its rule to
 `secrets/default.nix` first.
 
