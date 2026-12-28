@@ -163,6 +163,21 @@ in {
           "Extensions.css"
           # "FavouriteTabs.css"
         ];
+        extraMods = {
+          # The TranslateEnabled policy leaves this button in place.
+          "HideTranslate.css" = pkgs.writeText "HideTranslate.css" ''
+            .UrlBar-AddressField .button-toolbar:has(> button[title="Translate Page"]) { display: none; }
+          '';
+        };
+        preferences.vivaldi.toolbars.status = [
+          "Settings"
+          "StatusInfo"
+          "VersionInfo"
+          "AutoHideToggle"
+          "CaptureImages"
+          "TilingToggle"
+          "Zoom"
+        ];
       };
     };
   };

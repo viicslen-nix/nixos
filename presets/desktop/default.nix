@@ -160,6 +160,16 @@ in {
           Path askpass ${config.modules.desktop.askpass}
         '';
       };
+
+      etc."vivaldi/policies/managed/extra.json".text = builtins.toJSON {
+        VivaldiVPNEnabled = false;
+        VivaldiMailClientEnabled = false;
+        VivaldiCalendarClientEnabled = false;
+        VivaldiFeedReaderEnabled = false;
+        VivaldiDirectMatchEnabled = false;
+        SyncDisabled = true;
+        TranslateEnabled = false;
+      };
     };
   };
 }
