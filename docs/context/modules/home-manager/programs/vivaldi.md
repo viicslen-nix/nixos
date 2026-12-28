@@ -52,7 +52,7 @@ no CSS override was needed.
 We went the other way: `FavouriteTabs.css` is out of `cssMods` and the native
 layout does the job, because the two implement the same feature and only the
 mod's version breaks whenever upstream moves the tab DOM. `preferences` stays as
-the mechanism — no caller sets it today.
+the mechanism; `users/neoscode` uses it for the status bar buttons.
 
 That is also why it is a merge into the live
 `Default/Preferences` rather than a generated file: Vivaldi owns that file and
@@ -60,3 +60,16 @@ rewrites it wholesale on exit, so home-manager cannot symlink it. The activation
 snippet therefore skips entirely while Vivaldi is running — a merge landing
 under a live browser is discarded on its next exit, and silently reverting is
 worse than not running.
+
+## `PanelHibernate.js` unloads hidden web panels
+
+Memory Saver was on at its most aggressive level, yet after four days 16 page
+processes were still loaded, holding ~1.6 GB. It does not appear to cover web
+panels. A web panel is an ordinary tab (`webview[tab_id]`), so the mod calls
+`chrome.tabs.discard` on any that has been hidden for 15 minutes, and Vivaldi
+reloads it when it is next opened. On 8.4 this freed ~300 MB from four idle
+panels (Gemini, ChatGPT, NixOS search, Noogle).
+
+It skips panels that are playing sound or hold unsent text. An explicit
+`tabs.discard` bypasses the checks Chromium makes before unloading a tab
+itself, so the mod has to make them.

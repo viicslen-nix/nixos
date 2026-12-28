@@ -288,6 +288,8 @@
           };
 
           xdg.configFile."surfingkeys/config.js".source = ./surfingkeys.js;
+
+          modules.${namespace}.${name}.extraMods."PanelHibernate.js" = ./PanelHibernate.js;
         }
 
         (mkIf (cfg.preferences != {}) {
