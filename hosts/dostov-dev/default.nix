@@ -159,6 +159,19 @@ with lib; {
     wireshark
   ];
 
+  # Not programs.chromium.extraOpts: that would put Chrome and Chromium under policy too.
+  environment.etc."brave/policies/managed/extra.json".text = builtins.toJSON {
+    BraveRewardsDisabled = true;
+    BraveWalletDisabled = true;
+    BraveVPNDisabled = true;
+    BraveNewsDisabled = true;
+    BraveTalkDisabled = true;
+    BraveAIChatEnabled = false;
+    BraveStatsPingEnabled = false;
+    BraveP3AEnabled = false;
+    BraveWebDiscoveryEnabled = false;
+  };
+
   modules = {
     desktop = {
       niri.enable = true;
