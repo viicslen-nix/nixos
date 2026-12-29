@@ -1579,6 +1579,26 @@
         "type": "github"
       }
     },
+    "litura": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798582219,
+        "narHash": "sha256-/CINNKrFSgPnK8adV4Rvnp5BoOegDnBLzYmoHnqtTmU=",
+        "owner": "viicslen",
+        "repo": "litura",
+        "rev": "fd249444b195ab1afd372e37a19f04d1bf7a1381",
+        "type": "github"
+      },
+      "original": {
+        "owner": "viicslen",
+        "repo": "litura",
+        "type": "github"
+      }
+    },
     "llm-agents": {
       "inputs": {
         "bun2nix": "bun2nix_3",
@@ -2422,6 +2442,7 @@
         "ignis": "ignis",
         "lan-mouse": "lan-mouse",
         "laravel-sail": "laravel-sail",
+        "litura": "litura",
         "llm-agents": "llm-agents",
         "nilastia": "nilastia",
         "niri": "niri",

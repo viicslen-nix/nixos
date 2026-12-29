@@ -187,6 +187,10 @@
       url = "github:gitura-app/gitura";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    litura = {
+      url = "github:viicslen/litura";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # Leave ghostty on its own nixpkgs — following ours makes every build a from-source zig build.
     ghostty.url = "github:ghostty-org/ghostty";
     lan-mouse = {

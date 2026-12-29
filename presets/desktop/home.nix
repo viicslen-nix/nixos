@@ -9,6 +9,7 @@
   modules.functionality.defaults.videoPlayer = pkgs.showtime // {desktopFileName = "org.gnome.Showtime";};
 
   home.packages = [
+    pkgs.inputs.litura.default
     (pkgs.writers.writePython3Bin "keyring-unlock" {
         libraries = ps: [ps.dbus-python];
         flakeIgnore = ["E501"];
