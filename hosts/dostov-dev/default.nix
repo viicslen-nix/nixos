@@ -211,6 +211,7 @@ with lib; {
       enable = true;
       org = "FmTod";
       count = 2;
+      repos = ["FmTod2/mylisterhub-cloud-config"];
     };
 
     core.theming.disabledTargets = ["chromium"];

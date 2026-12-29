@@ -3,6 +3,7 @@
     lib,
     pkgs,
     config,
+    inputs,
     ...
   }:
     with lib; let
@@ -11,19 +12,21 @@
 
       cfg = config.modules.${namespace}.${name};
 
+      inherit (inputs.self.lib.containers) idmap;
+
+      mkRunner = i: suffix: {
+        name = "${name}${suffix}";
+        runnerName = "${config.networking.hostName}${suffix}";
+        dataDir = "/var/lib/${name}${suffix}";
+        # shortcut: assumes 8 threads per runner fit the host; podman refuses to start a runner past that.
+        cpuset = "${toString (i * 8)}-${toString (i * 8 + 7)}";
+      };
+
       # Runner 1 keeps the unsuffixed names so its existing registration survives.
-      suffix = i: optionalString (i > 1) "-${toString i}";
-      runners =
-        genList (i: let
-          n = i + 1;
-        in {
-          name = "${name}${suffix n}";
-          runnerName = "${config.networking.hostName}${suffix n}";
-          dataDir = "/var/lib/${name}${suffix n}";
-          # shortcut: assumes count * 8 <= host threads; podman refuses to start a runner past that.
-          cpuset = "${toString (i * 8)}-${toString (i * 8 + 7)}";
-        })
-        cfg.count;
+      orgRunners = genList (i: mkRunner i (optionalString (i > 0) "-${toString (i + 1)}")) cfg.count;
+      # Named after the repo, not numbered: raising `count` must not hand them another runner's registration.
+      repoRunners = imap0 (i: repo: mkRunner (cfg.count + i) "-${replaceStrings ["/"] ["-"] repo}" // {inherit repo;}) cfg.repos;
+      runners = orgRunners ++ repoRunners;
 
       image = "localhost/actions-runner:mlh";
       # Jobs call these from the runner container itself, unlike the hosted runners that ship them.
@@ -54,6 +57,16 @@
           default = 1;
           description = "Number of runners registered from this host, each running one job at a time.";
         };
+
+        repos = mkOption {
+          type = types.listOf (types.strMatching "[^/]+/[^/]+");
+          default = [];
+          example = ["FmTod2/mylisterhub-cloud-config"];
+          description = ''
+            Repositories, in any organization, that each get one extra runner only
+            they can use. These runners have no access to the container engine.
+          '';
+        };
       };
 
       config = mkIf cfg.enable {
@@ -70,8 +83,9 @@
             {
               actions-runner-image = {
                 description = "Build the actions-runner image";
-                before = map (r: "podman-${r.name}.service") runners;
-                requiredBy = map (r: "podman-${r.name}.service") runners;
+                # Org runners only: a changed image unit restarts, and takes every runner requiring it down mid-job.
+                before = map (r: "podman-${r.name}.service") orgRunners;
+                requiredBy = map (r: "podman-${r.name}.service") orgRunners;
                 path = [config.virtualisation.podman.package];
                 serviceConfig = {
                   Type = "oneshot";
@@ -80,35 +94,66 @@
                 script = "podman build --pull=newer -t ${image} ${containerfile}";
               };
             }
-            // listToAttrs (map (r: nameValuePair "podman-${r.name}" {restartTriggers = [containerfile];}) runners);
+            // listToAttrs (map (r:
+              nameValuePair "podman-${r.name}" ({restartTriggers = [containerfile];}
+                // optionalAttrs (r ? repo) {
+                  after = ["actions-runner-image.service"];
+                  requires = ["actions-runner-image.service"];
+                }))
+            runners);
         };
 
         virtualisation.oci-containers.containers = listToAttrs (map (r:
           nameValuePair r.name {
             inherit image;
-            environment = {
-              ORG_NAME = cfg.org;
-              RUNNER_SCOPE = "org";
-              RUNNER_NAME = r.runnerName;
-              LABELS = cfg.labels;
-              CONFIGURED_ACTIONS_RUNNER_FILES_DIR = "/runner/config";
-              DISABLE_AUTOMATIC_DEREGISTRATION = "true";
-              # Must match the host path: service and action containers are siblings on the host engine.
-              RUNNER_WORKDIR = "${r.dataDir}/work";
-            };
+            environment =
+              {
+                RUNNER_NAME = r.runnerName;
+                LABELS = cfg.labels;
+                CONFIGURED_ACTIONS_RUNNER_FILES_DIR = "/runner/config";
+                DISABLE_AUTOMATIC_DEREGISTRATION = "true";
+                # Must match the host path: service and action containers are siblings on the host engine.
+                RUNNER_WORKDIR = "${r.dataDir}/work";
+              }
+              // (
+                if r ? repo
+                then {
+                  RUNNER_SCOPE = "repo";
+                  REPO_URL = "https://github.com/${r.repo}";
+                }
+                else {
+                  RUNNER_SCOPE = "org";
+                  ORG_NAME = cfg.org;
+                }
+              );
             # RUNNER_TOKEN=<registration token>; only read on first registration.
             environmentFiles = ["${r.dataDir}/token.env"];
-            volumes = [
-              "/run/podman/podman.sock:/var/run/docker.sock"
-              "${r.dataDir}/config:/runner/config"
-              "${r.dataDir}/work:${r.dataDir}/work"
-            ];
-            extraOptions = [
-              # Job services publish on the host; steps reach them via 127.0.0.1.
-              "--network=host"
-              "--memory=4g"
+            volumes =
+              if r ? repo
+              then [
+                "${r.dataDir}/config:/runner/config${idmap config}"
+                "${r.dataDir}/work:${r.dataDir}/work${idmap config}"
+              ]
+              else [
+                "/run/podman/podman.sock:/var/run/docker.sock"
+                "${r.dataDir}/config:/runner/config"
+                "${r.dataDir}/work:${r.dataDir}/work"
+              ];
+            extraOptions = let
+              memory =
+                if r ? repo
+                then "2g"
+                else "4g";
+            in [
+              # Org job services publish on the host; steps reach them via 127.0.0.1.
+              "--network=${
+                if r ? repo
+                then "local"
+                else "host"
+              }"
+              "--memory=${memory}"
               # Equal to --memory: no swap, so a runaway job is OOM-killed instead of thrashing the host.
-              "--memory-swap=4g"
+              "--memory-swap=${memory}"
               # A cpuset, not --cpus: ParaTest sizes `pest --parallel` from CPU affinity, and 32 workers overrun --memory.
               "--cpuset-cpus=${r.cpuset}"
             ];

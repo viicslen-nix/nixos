@@ -203,8 +203,8 @@ again with it.
 
 ## actions-runner
 
-A self-hosted GitHub Actions runner registered to the `FmTod` org, added when
-both the GitHub-hosted and Blacksmith budgets ran out. It is the last fallback:
+Self-hosted GitHub Actions runners registered to the `FmTod` org, added when
+both the GitHub-hosted and Blacksmith budgets ran out. They are the last fallback:
 the `mylisterhub-status` Cloudflare Worker checks usage every 15 minutes, and
 once a free tier passes 90% it sets the org variables `HOSTED_RUNNER_OVERRIDE`
 / `BLACKSMITH_RUNNER_OVERRIDE` that every FmTod `runs-on` reads, moving jobs
@@ -259,3 +259,43 @@ threads: 32 workers of ~230 MB each overran the 4 GB cap on every Pest job.
 swap, and three runners pushing jobs into swap thrashed the whole desktop for
 minutes before each OOM kill. Now an oversized job dies at once. `count` went
 from 3 to 2 on `dostov-dev` for the same reason.
+
+### Repo-scoped runners (`repos`)
+
+`FmTod2` ran out of free GitHub minutes too, but its jobs include production
+deploys, so its runner is registered on one repository instead of the org. On
+the free plan an org has only the Default runner group, and that is open to
+every private repo in `FmTod2` (about 30, one with an outside collaborator).
+GitHub enforces the repository scope at registration, with no setting on their
+side to keep right. The price is one runner per repo: add `OWNER/REPO` to the
+**end** of `repos`, because the position picks the cpuset slice.
+
+They differ from the org runners because nothing in `mylisterhub-cloud-config`
+uses `services:` or builds an image:
+
+- No engine socket, so a job is not root on this host, and `settings.userns`
+  applies. The config and work bind mounts carry `:idmap` for that. A repo that
+  builds images (`mylisterhub-admin-app` and the two landing repos do) cannot
+  use one of these as it stands.
+- The `local` network instead of the host's. The default `podman0` bridge would
+  be worse: it is a trusted firewall interface.
+- 2 GB instead of 4. Under that cap `ansible-lint`, the heaviest CI step, peaked
+  at about 215 MB.
+
+They are named after the repo, not numbered, so that raising `count` cannot
+hand one another runner's data directory. `/var/lib/actions-runner-3` still
+exists on `dostov-dev`, from when `count` was 3, with an `FmTod` registration
+in it.
+
+They pull in `actions-runner-image` from their own side. Listing them in that
+unit's `before`/`requiredBy` would change it, and restarting it stops every
+runner that requires it, in the middle of whatever job they run. The same goes
+for the `Containerfile`: an edit restarts all runners.
+
+The runner outlives its jobs, so whatever a job leaves in `$HOME` is there for
+the next one: a second `helm plugin install` fails with `plugin already
+exists`, and a kubeconfig in `~/.kube` stays readable. Workflows that run here
+should keep both under `$RUNNER_TEMP`, which the runner empties for each job.
+`kubectl` and `helm` are not in the image; workflows install them.
+
+Register with `just register-runner OWNER/REPO`.
