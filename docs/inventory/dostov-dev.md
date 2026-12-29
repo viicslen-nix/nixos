@@ -319,14 +319,16 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | `virtualisation.containers` | `modules/nixos/programs/podman`, `nixos/modules/virtualisation/podman` |
 | `virtualisation.podman` | `modules/nixos/programs/podman`, `nixos/modules/virtualisation/oci-containers.nix` |
 
-### Containers (14)
+### Containers (17)
 
 | Container | Image | Source |
 | --- | --- | --- |
 | actions-runner | `localhost/actions-runner:mlh` | `modules/nixos/containers/actions-runner` |
 | actions-runner-2 | `localhost/actions-runner:mlh` | `modules/nixos/containers/actions-runner` |
+| actions-runner-FmTod2-mylisterhub-cloud-config | `localhost/actions-runner:mlh` | `modules/nixos/containers/actions-runner` |
 | buggregator | `ghcr.io/buggregator/server:latest` | `modules/nixos/containers/buggregator` |
 | centrifugo | `centrifugo/centrifugo:latest` | `modules/nixos/containers/centrifugo` |
+| centrifugo | `centrifugo/centrifugo:latest` | `hosts/dostov-dev` |
 | homarr | `ghcr.io/ajnart/homarr:latest` | `modules/nixos/containers/homarr` |
 | macos-sequoia | `localhost/dockurr-macos:16a5b470cdd6` | `modules/nixos/features/macos-vm` |
 | macos-tahoe | `localhost/dockurr-macos:16a5b470cdd6` | `modules/nixos/features/macos-vm` |
@@ -335,6 +337,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | qdrant | `qdrant/qdrant:latest` | `modules/nixos/containers/qdrant` |
 | redis | `redis:alpine` | `modules/nixos/containers/redis` |
 | soketi | `quay.io/soketi/soketi:latest-16-alpine` | `modules/nixos/containers/soketi` |
+| soketi | `quay.io/soketi/soketi:latest-16-alpine` | `hosts/dostov-dev` |
 | traefik | `traefik:latest` | `modules/nixos/containers/traefik` |
 | vitess | `vitess/vttestserver:mysql84` | `modules/nixos/containers/vitess` |
 
@@ -374,10 +377,10 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | atlas | 1.4.0 | `presets/dev/home.nix` |
 | awscli2 | 2.36.31 | `presets/dev/home.nix` |
 | bc | 1.08.2 | `presets/dev/home.nix` |
-| blacksmith | 0.5.3 | `presets/dev/home.nix` |
+| blacksmith | 0.7.242 | `presets/dev/home.nix` |
 | bun | 1.4.5 | `presets/dev/home.nix` |
 | cf | 1.0.0-rc.7 | `presets/dev/home.nix` |
-| claude-desktop | 19.39161.7 | `presets/dev/home.nix` |
+| claude-desktop | 20.3155.1 | `presets/dev/home.nix` |
 | cloudflared | 2026.11.1 | `presets/dev/home.nix` |
 | cmake | 4.5.0 | `presets/dev/home.nix` |
 | composer | 2.11.3 | `presets/dev/home.nix` |
@@ -392,7 +395,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | git-carve-submodule |  | `presets/dev/home.nix` |
 | github-copilot-desktop | 1.8.0 | `presets/dev/home.nix` |
 | github-desktop | 3.6.6 | `presets/dev/home.nix` |
-| gitura | 2.10.1 | `presets/dev/home.nix` |
+| gitura | 2.14.0 | `presets/dev/home.nix` |
 | glab | 1.135.0 | `presets/dev/home.nix` |
 | gnumake | 4.4.1 | `presets/dev/home.nix` |
 | go | 1.27.4 | `presets/dev/home.nix` |
@@ -402,7 +405,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | kubectl | 1.37.3 | `presets/dev/home.nix` |
 | kubernetes-helm | 4.3.3 | `presets/dev/home.nix` |
 | laravel-cli | 0.5.5 | `presets/dev/home.nix` |
-| laravel-cloud-cli | 0.8.11 | `presets/dev/home.nix` |
+| laravel-cloud-cli | 0.8.19 | `presets/dev/home.nix` |
 | lazygit | 0.66.3 | `presets/dev/home.nix` |
 | lens-desktop | 2026.11.261430 | `presets/dev/home.nix` |
 | nix-alien | 0.1.0+git_a9d3619 | `presets/dev/home.nix` |
@@ -410,7 +413,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | node-gyp | 13.1.0 | `presets/dev/home.nix` |
 | nodejs | 22.24.0 | `presets/dev/home.nix` |
 | odiff |  | `presets/dev/home.nix` |
-| opencode-desktop | 2.6.6 | `presets/dev/home.nix` |
+| opencode-desktop | 2.6.7 | `presets/dev/home.nix` |
 | opus-tools | 0.2 | `presets/dev/home.nix` |
 | opusfile | 0.12 | `presets/dev/home.nix` |
 | opustags | 1.10.1 | `presets/dev/home.nix` |
@@ -418,9 +421,9 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | php-with-extensions | 8.5.13 | `presets/dev/home.nix` |
 | pkg-config-wrapper | 0.29.2 | `presets/dev/home.nix` |
 | postman | 12.20.1 | `presets/dev/home.nix` |
-| pun | 0.4.12 | `presets/dev/home.nix` |
+| pun | 0.5.1 | `presets/dev/home.nix` |
 | python3 | 3.14.10 | `presets/dev/home.nix` |
-| responsively | 2.0.0 | `presets/dev/home.nix` |
+| responsively | 2.0.1 | `presets/dev/home.nix` |
 | sublime-merge | 2132 | `presets/dev/home.nix` |
 | tuicr | 0.31.0 | `presets/dev/home.nix` |
 | uv | 0.13.10 | `presets/dev/home.nix` |
@@ -456,14 +459,14 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | ghostty | 1.4.1-dev+3ffe84d-nix | `modules/home-manager/functionality/defaults` |
 | nautilus | 51.1 | `modules/home-manager/functionality/defaults` |
 | showtime | 50.0 | `modules/home-manager/functionality/defaults` |
-| vivaldi-custom-ui | 8.4.4254.33 | `modules/home-manager/functionality/defaults` |
+| vivaldi-custom-ui | 8.4.4255.6 | `modules/home-manager/functionality/defaults` |
 | vscode | 1.150.0 | `modules/home-manager/functionality/defaults` |
 | krr | 1.31.3 | `modules/home-manager/programs/krr` |
 | eza | 0.23.5 | `modules/home-manager/programs/sesh` |
 | sesh | 2.34.0 | `modules/home-manager/programs/sesh` |
 | sesh-list |  | `modules/home-manager/programs/sesh` |
 | tinkerwell | 4.19.0 | `modules/home-manager/programs/tinkerwell` |
-| vivaldi-custom-ui | 8.4.4254.33 | `modules/home-manager/programs/vivaldi` |
+| vivaldi-custom-ui | 8.4.4255.6 | `modules/home-manager/programs/vivaldi` |
 | chromium | 159.0.8154.58 | `modules/home-manager/programs/webapps` |
 | webapp-manage |  | `modules/home-manager/programs/webapps` |
 | webapp-whatsapp |  | `modules/home-manager/programs/webapps` |
@@ -476,8 +479,8 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | coderabbit | 1.20261221.1 | `flakes/ai/hmModules/ai` |
 | jev |  | `flakes/ai/hmModules/ai` |
 | mcp-gateway | 3.5.1 | `flakes/ai/hmModules/ai` |
-| mempalace | 3.12.0 | `flakes/ai/hmModules/ai` |
-| open-code-review | 1.15.0 | `flakes/ai/hmModules/ai` |
+| mempalace | 3.12.1 | `flakes/ai/hmModules/ai` |
+| open-code-review | 1.15.4 | `flakes/ai/hmModules/ai` |
 | openwiki | 0.11.0 | `flakes/ai/hmModules/ai` |
 | agy |  | `flakes/ai/hmModules/ai/proxy.nix` |
 | agy-direct |  | `flakes/ai/hmModules/ai/proxy.nix` |
@@ -488,10 +491,10 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | ocr |  | `flakes/ai/hmModules/ai/proxy.nix` |
 | opencode-default |  | `flakes/ai/hmModules/opencode/v2.nix` |
 | opencode2 |  | `flakes/ai/hmModules/opencode/v2.nix` |
-| pi-roam-wrapped | 1.10.0-build.202612211633 | `flakes/ai/hmModules/pi` |
+| pi-roam-wrapped | 1.12.0-build.202612251826 | `flakes/ai/hmModules/pi` |
 | webapp-pi-roam |  | `flakes/ai/hmModules/pi` |
 | t3 |  | `flakes/ai/hmModules/t3code` |
-| t3code | 0.1.18-nightly.20261222.6627 | `flakes/ai/hmModules/t3code` |
+| t3code | 0.1.19-nightly.20261228.6924 | `flakes/ai/hmModules/t3code` |
 | hunkdiff | 0.24.1 | `flakes/home/modules/hunk` |
 | jujutsu | 0.48.0 | `flakes/home/modules/jujutsu` |
 | lazyjj | 0.6.1 | `flakes/home/modules/jujutsu` |
@@ -532,14 +535,14 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | dummy-xdg-mime-dirs1 |  | `modules/misc/xdg/mime.nix` |
 | dummy-xdg-mime-dirs2 |  | `modules/misc/xdg/mime.nix` |
 | shared-mime-info | 2.5.1 | `modules/misc/xdg/mime.nix` |
-| antigravity-cli | 1.6.1 | `modules/programs/antigravity-cli.nix` |
+| antigravity-cli | 1.6.4 | `modules/programs/antigravity-cli.nix` |
 | atuin | 18.26.0 | `modules/programs/atuin.nix` |
 | bash-interactive | 5.3p20 | `modules/programs/bash.nix` |
 | btop | 1.4.8 | `modules/programs/btop.nix` |
 | carapace | 1.8.5 | `modules/programs/carapace.nix` |
-| vivaldi-custom-ui | 8.4.4254.33 | `modules/programs/chromium.nix` |
-| claude-code | 2.1.354 | `modules/programs/claude-code` |
-| codex | 0.179.0 | `modules/programs/codex` |
+| vivaldi-custom-ui | 8.4.4255.6 | `modules/programs/chromium.nix` |
+| claude-code | 2.1.358 | `modules/programs/claude-code` |
+| codex | 0.180.0 | `modules/programs/codex` |
 | direnv | 2.38.2 | `modules/programs/direnv.nix` |
 | fish | 4.9.3 | `modules/programs/fish.nix` |
 | hm-session-vars.fish |  | `modules/programs/fish.nix` |
