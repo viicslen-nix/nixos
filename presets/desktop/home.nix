@@ -8,15 +8,6 @@
   # getDesktopFileName would fall back to `showtime.desktop`.
   modules.functionality.defaults.videoPlayer = pkgs.showtime // {desktopFileName = "org.gnome.Showtime";};
 
-  # 1Password writes this file only for the browsers it knows.
-  xdg.dataFile."litura/NativeMessagingHosts/com.1password.1password.json".text = builtins.toJSON {
-    name = "com.1password.1password";
-    description = "1Password BrowserSupport";
-    path = "/run/wrappers/bin/1Password-BrowserSupport";
-    type = "stdio";
-    allowed_origins = ["chrome-extension://aeblfdkhhhdcdjpifhhbdiojplfjncoa/"];
-  };
-
   home.packages = [
     pkgs.inputs.litura.default
     (pkgs.writers.writePython3Bin "keyring-unlock" {

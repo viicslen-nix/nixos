@@ -44,6 +44,12 @@
           default = [];
           description = "The list of browsers to allow 1Password to open";
         };
+        nativeMessagingDirs = mkOption {
+          type = types.listOf types.str;
+          default = [];
+          example = ["litura"];
+          description = "Chromium user data directories, relative to `$XDG_DATA_HOME`, of browsers 1Password does not register itself with";
+        };
       };
 
       config = mkIf cfg.enable (mkMerge [
@@ -88,7 +94,20 @@
               GSM_SKIP_SSH_AGENT_WORKAROUND = "1";
             };
 
-            xdg.enable = mkDefault true;
+            xdg = {
+              enable = mkDefault true;
+              dataFile = listToAttrs (map (dir:
+                nameValuePair "${dir}/NativeMessagingHosts/com.1password.1password.json" {
+                  text = builtins.toJSON {
+                    name = "com.1password.1password";
+                    description = "1Password BrowserSupport";
+                    path = "${config.security.wrapperDir}/1Password-BrowserSupport";
+                    type = "stdio";
+                    allowed_origins = ["chrome-extension://aeblfdkhhhdcdjpifhhbdiojplfjncoa/"];
+                  };
+                })
+              cfg.nativeMessagingDirs);
+            };
 
             # A short delay lets the shell's tray come up before 1Password registers its icon.
             home.autostart = mkIf cfg.autostart [

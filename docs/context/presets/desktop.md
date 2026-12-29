@@ -20,16 +20,6 @@ module is enabled by import (`mkEnabledOption`), so a host with a hand-rolled
 (writes `/etc/1password/custom_allowed_browsers`), so the user file cannot set
 it, and its default is empty, which would break the Vivaldi/Zen extension.
 
-## Litura needs two things for 1Password
-
-`custom_allowed_browsers` only decides whether 1Password accepts a browser that
-connects. The browser also needs a native-messaging manifest to find
-1Password, and 1Password writes that only into the profiles of browsers it
-knows. Litura looks in its own data directory,
-`$XDG_DATA_HOME/litura/NativeMessagingHosts` (tested 2026-12-29 with a dummy
-host), so `home.nix` puts the manifest there. The origin in it is the stable
-1Password extension.
-
 ## The nixpkgs-wayland overlay is desktop-scoped
 
 `inputs.nixpkgs-wayland.overlay` supplies bleeding-edge Wayland packages

@@ -114,6 +114,7 @@ in {
             "litura"
             "ChatGPT"
           ];
+          nativeMessagingDirs = ["litura"];
         };
       };
     };
