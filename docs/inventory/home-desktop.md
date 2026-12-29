@@ -352,7 +352,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 
 ## User `neoscode`
 
-### Packages (207)
+### Packages (208)
 
 | Package | Version | Source |
 | --- | --- | --- |
@@ -369,6 +369,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | slurp | +a3998d3 | `presets/desktop` |
 | sqlite | 3.54.0 | `presets/desktop` |
 | keyring-unlock |  | `presets/desktop/home.nix` |
+| litura | 0.1.0 | `presets/desktop/home.nix` |
 | act | 0.2.99 | `presets/dev/home.nix` |
 | atlas | 1.4.0 | `presets/dev/home.nix` |
 | awscli2 | 2.36.31 | `presets/dev/home.nix` |

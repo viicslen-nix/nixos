@@ -138,6 +138,7 @@ Packages declared in this repo; upstream module defaults are in the per-host fil
 | libinput | `presets/desktop` |  | S | S | S | S |  |
 | libnotify | `presets/desktop` |  | H | H | H | H |  |
 | libsecret | `presets/base` | S | S | S | S | S | S |
+| litura | `presets/desktop/home.nix` |  | H | H | H | H |  |
 | lsd | `presets/base` | S | S | S | S | S | S |
 | lshw | `presets/base` | S | S | S | S | S | S |
 | luakit | `presets/personal/home.nix` |  | H | H | H |  |  |
