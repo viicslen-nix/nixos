@@ -1586,11 +1586,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798583875,
-        "narHash": "sha256-TIJ75lVhgl01RITTbJgZXBrradUnG9tTTLW85PY0L94=",
+        "lastModified": 1798651317,
+        "narHash": "sha256-f8c3eI2QZg0+zPTWlntu5T2O7Dkj+bWYi1velMoeKbE=",
         "owner": "viicslen",
         "repo": "litura",
-        "rev": "66a16c19f47861319b3fb54470c59c54d5069696",
+        "rev": "843b76015f202e0c76821fb885c9f0b0e64facbd",
         "type": "github"
       },
       "original": {
