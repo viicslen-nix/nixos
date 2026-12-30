@@ -11,4 +11,9 @@
       menu-button-border-radius = lib.hm.gvariant.mkTuple [true 10];
     };
   };
+
+  services.tailscale-systray = {
+    enable = true;
+    theme = "dark:nobg";
+  };
 }
