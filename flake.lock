@@ -955,11 +955,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798477637,
-        "narHash": "sha256-FTrbtKPdOOhYABIR/2/InrfBFXmGGwfDr9964wn+umQ=",
+        "lastModified": 1798660691,
+        "narHash": "sha256-W61Zw/zu5AX04UlhzwpkM2M2LJrJnRIM1zSKYYYSa3M=",
         "owner": "gitura-app",
         "repo": "gitura",
-        "rev": "5ae5df21ecd9b2d9cc433aba3bf2d3c044c827d5",
+        "rev": "1cd74bfbcc7b43e7de472a0e048dbf37716ec02b",
         "type": "github"
       },
       "original": {
@@ -1586,11 +1586,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798651317,
-        "narHash": "sha256-f8c3eI2QZg0+zPTWlntu5T2O7Dkj+bWYi1velMoeKbE=",
+        "lastModified": 1798657880,
+        "narHash": "sha256-mr2PshvzZmbtHk2AMgR75qPR5AxyBX5yw4/u0Wdk1uI=",
         "owner": "viicslen",
         "repo": "litura",
-        "rev": "843b76015f202e0c76821fb885c9f0b0e64facbd",
+        "rev": "10094f34e61d8c442819423dce2f9ceb906cb626",
         "type": "github"
       },
       "original": {
