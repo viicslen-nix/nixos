@@ -21,6 +21,17 @@ with lib; let
         --run 'mkdir -p "$CODEX_HOME"'
     '';
   };
+
+  # Hermes keeps its state in ~/.hermes unless HERMES_HOME says otherwise.
+  hermes-desktop = pkgs.symlinkJoin {
+    name = "hermes-desktop-${pkgs.inputs.llm-agents.hermes-desktop.version}";
+    paths = [pkgs.inputs.llm-agents.hermes-desktop];
+    nativeBuildInputs = [pkgs.makeWrapper];
+    postBuild = ''
+      wrapProgram $out/bin/hermes-desktop \
+        --run 'export HERMES_HOME="''${HERMES_HOME:-''${XDG_DATA_HOME:-$HOME/.local/share}/hermes}"'
+    '';
+  };
 in {
   imports = [inputs.ai.homeManagerModules.ai];
 
@@ -47,6 +58,7 @@ in {
       discord
       ferdium
       chatgpt
+      hermes-desktop
       (mkWebApp {
         name = "gemini";
         url = "https://gemini.google.com/agent";

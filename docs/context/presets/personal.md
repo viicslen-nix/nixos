@@ -60,3 +60,11 @@ so the app opened signed in to CLIProxyAPI. Logging out had no effect, because
 the provider comes from the config, not from a login. The wrapper points the app
 at `$XDG_CONFIG_HOME/codex-desktop` instead, which gives it a clean config and its own ChatGPT
 login. The cost is that it doesn't see the Nix-managed MCP servers, hooks or skills.
+
+## Why `hermes-desktop` is wrapped
+
+It comes from `llm-agents`, because nixpkgs doesn't have it. Hermes keeps its
+config, sessions and memory in `~/.hermes` unless `HERMES_HOME` is set, so the
+wrapper defaults that to `$XDG_DATA_HOME/hermes`. The `hermes` CLI isn't
+installed; if it is added later it needs the same `HERMES_HOME`, or it starts
+with separate state.
