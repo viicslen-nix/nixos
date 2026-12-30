@@ -437,7 +437,7 @@ Only those enabled from this repo.
 | `services.seatd` | `hosts/lenovo-legion-go` |  |  |  |  | S |  |
 | `services.supergfxd` | `modules/nixos/hardware/asus` |  | S |  |  |  |  |
 | `services.tailscale` | `hosts/agents`, `hosts/asus-zephyrus-gu603`, `hosts/dostov-dev`, `hosts/home-desktop` | S | S | S | S |  |  |
-| `services.tailscale-systray` | `hosts/dostov-dev/home.nix`, `hosts/home-desktop/home.nix` |  |  | H | H |  |  |
+| `services.tailscale-systray` | `hosts/asus-zephyrus-gu603/home.nix`, `hosts/dostov-dev/home.nix`, `hosts/home-desktop/home.nix` |  | H | H | H |  |  |
 | `services.tlp` | `modules/nixos/services/power-management` |  | S | S | S | S |  |
 | `services.trayscale` | `hosts/dostov-dev/home.nix` |  |  | H |  |  |  |
 | `services.upower` | `modules/nixos/services/power-management` |  | S | S | S | S |  |

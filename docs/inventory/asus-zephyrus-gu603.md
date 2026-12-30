@@ -655,11 +655,12 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | `programs.zoxide` | `flakes/home/modules/profile` |
 | `programs.zsh` | `flakes/home/modules/zsh` |
 
-### Services (1)
+### Services (2)
 
 | Option | Enabled by |
 | --- | --- |
 | `services.flameshot` | `presets/personal/home.nix` |
+| `services.tailscale-systray` | `hosts/asus-zephyrus-gu603/home.nix` |
 
 ### Units (6)
 
