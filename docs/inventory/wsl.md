@@ -202,7 +202,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | atlas | 1.4.0 | `presets/dev/home.nix` |
 | awscli2 | 2.36.31 | `presets/dev/home.nix` |
 | bc | 1.08.2 | `presets/dev/home.nix` |
-| blacksmith | 0.7.242 | `presets/dev/home.nix` |
+| blacksmith | 0.7.249 | `presets/dev/home.nix` |
 | bun | 1.4.5 | `presets/dev/home.nix` |
 | cf | 1.0.0-rc.7 | `presets/dev/home.nix` |
 | cloudflared | 2026.11.1 | `presets/dev/home.nix` |
@@ -215,7 +215,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | generate-cert |  | `presets/dev/home.nix` |
 | gh-dash | 4.27.0 | `presets/dev/home.nix` |
 | git-carve-submodule |  | `presets/dev/home.nix` |
-| gitura-bridge | 2.14.0 | `presets/dev/home.nix` |
+| gitura-bridge | 2.15.0 | `presets/dev/home.nix` |
 | glab | 1.135.0 | `presets/dev/home.nix` |
 | gnumake | 4.4.1 | `presets/dev/home.nix` |
 | go | 1.27.4 | `presets/dev/home.nix` |
@@ -237,7 +237,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | perl5.42.3-Percona-Toolkit | 3.7.1-4 | `presets/dev/home.nix` |
 | php-with-extensions | 8.5.13 | `presets/dev/home.nix` |
 | pkg-config-wrapper | 0.29.2 | `presets/dev/home.nix` |
-| pun | 0.5.1 | `presets/dev/home.nix` |
+| pun | 0.5.3 | `presets/dev/home.nix` |
 | python3 | 3.14.10 | `presets/dev/home.nix` |
 | tuicr | 0.31.0 | `presets/dev/home.nix` |
 | uv | 0.13.10 | `presets/dev/home.nix` |
@@ -250,7 +250,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | yazi | 26.9.1 | `presets/personal/home.nix` |
 | antigravity |  | `presets/ai/home.nix` |
 | pi |  | `presets/ai/home.nix` |
-| krr | 1.31.3 | `modules/home-manager/programs/krr` |
+| krr | 2.0.0 | `modules/home-manager/programs/krr` |
 | eza | 0.23.5 | `modules/home-manager/programs/sesh` |
 | sesh | 2.34.0 | `modules/home-manager/programs/sesh` |
 | sesh-list |  | `modules/home-manager/programs/sesh` |
@@ -259,7 +259,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | coderabbit | 1.20261221.1 | `flakes/ai/hmModules/ai` |
 | mcp-gateway | 3.5.1 | `flakes/ai/hmModules/ai` |
 | mempalace | 3.12.1 | `flakes/ai/hmModules/ai` |
-| open-code-review | 1.15.4 | `flakes/ai/hmModules/ai` |
+| open-code-review | 1.15.6 | `flakes/ai/hmModules/ai` |
 | openwiki | 0.11.0 | `flakes/ai/hmModules/ai` |
 | agy |  | `flakes/ai/hmModules/ai/proxy.nix` |
 | agy-direct |  | `flakes/ai/hmModules/ai/proxy.nix` |
@@ -272,7 +272,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | opencode2 |  | `flakes/ai/hmModules/opencode/v2.nix` |
 | pi-roam-wrapped | 1.12.0-build.202612251826 | `flakes/ai/hmModules/pi` |
 | t3 |  | `flakes/ai/hmModules/t3code` |
-| t3code | 0.1.19-nightly.20261228.6924 | `flakes/ai/hmModules/t3code` |
+| t3code | 0.1.19-nightly.20261230.7032 | `flakes/ai/hmModules/t3code` |
 | hunkdiff | 0.24.1 | `flakes/home/modules/hunk` |
 | jujutsu | 0.48.0 | `flakes/home/modules/jujutsu` |
 | lazyjj | 0.6.1 | `flakes/home/modules/jujutsu` |
@@ -293,7 +293,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | dummy-xdg-mime-dirs1 |  | `modules/misc/xdg/mime.nix` |
 | dummy-xdg-mime-dirs2 |  | `modules/misc/xdg/mime.nix` |
 | shared-mime-info | 2.5.1 | `modules/misc/xdg/mime.nix` |
-| antigravity-cli | 1.6.4 | `modules/programs/antigravity-cli.nix` |
+| antigravity-cli | 1.6.5 | `modules/programs/antigravity-cli.nix` |
 | atuin | 18.26.0 | `modules/programs/atuin.nix` |
 | bash-interactive | 5.3p20 | `modules/programs/bash.nix` |
 | btop | 1.4.8 | `modules/programs/btop.nix` |
