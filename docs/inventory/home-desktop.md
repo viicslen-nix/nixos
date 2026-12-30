@@ -352,7 +352,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 
 ## User `neoscode`
 
-### Packages (208)
+### Packages (209)
 
 | Package | Version | Source |
 | --- | --- | --- |
@@ -369,7 +369,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | slurp | +a3998d3 | `presets/desktop` |
 | sqlite | 3.54.0 | `presets/desktop` |
 | keyring-unlock |  | `presets/desktop/home.nix` |
-| litura | 0.2.0 | `presets/desktop/home.nix` |
+| litura | 0.3.0 | `presets/desktop/home.nix` |
 | act | 0.2.99 | `presets/dev/home.nix` |
 | atlas | 1.4.0 | `presets/dev/home.nix` |
 | awscli2 | 2.36.31 | `presets/dev/home.nix` |
@@ -392,7 +392,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | git-carve-submodule |  | `presets/dev/home.nix` |
 | github-copilot-desktop | 1.8.0 | `presets/dev/home.nix` |
 | github-desktop | 3.6.6 | `presets/dev/home.nix` |
-| gitura | 2.15.0 | `presets/dev/home.nix` |
+| gitura | 2.15.1 | `presets/dev/home.nix` |
 | glab | 1.135.0 | `presets/dev/home.nix` |
 | gnumake | 4.4.1 | `presets/dev/home.nix` |
 | go | 1.27.4 | `presets/dev/home.nix` |
@@ -435,6 +435,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | drawing | 1.0.2 | `presets/personal/home.nix` |
 | drawio | 32.6.10 | `presets/personal/home.nix` |
 | ferdium | 7.2.3 | `presets/personal/home.nix` |
+| hermes-desktop | 1.1.2 | `presets/personal/home.nix` |
 | kooha | 2.3.1 | `presets/personal/home.nix` |
 | legcord | 1.3.1 | `presets/personal/home.nix` |
 | luakit | 2.4.0 | `presets/personal/home.nix` |

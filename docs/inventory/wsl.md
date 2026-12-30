@@ -215,7 +215,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | generate-cert |  | `presets/dev/home.nix` |
 | gh-dash | 4.27.0 | `presets/dev/home.nix` |
 | git-carve-submodule |  | `presets/dev/home.nix` |
-| gitura-bridge | 2.15.0 | `presets/dev/home.nix` |
+| gitura-bridge | 2.15.1 | `presets/dev/home.nix` |
 | glab | 1.135.0 | `presets/dev/home.nix` |
 | gnumake | 4.4.1 | `presets/dev/home.nix` |
 | go | 1.27.4 | `presets/dev/home.nix` |

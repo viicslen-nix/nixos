@@ -109,6 +109,7 @@ Packages declared in this repo; upstream module defaults are in the per-host fil
 | goverlay | `modules/nixos/functionality/gaming` |  | S |  | S |  |  |
 | graphviz | `presets/dev/home.nix` | H | H | H | H |  | H |
 | headsetcontrol | `hosts/home-desktop/home.nix` |  |  |  | H |  |  |
+| hermes-desktop | `presets/personal/home.nix` |  | H | H | H |  |  |
 | heroic | `modules/nixos/functionality/gaming` |  | S |  | S |  |  |
 | hunkdiff | `flakes/home/modules/hunk` | H | H | H | H |  | H |
 | hunspell | `presets/desktop` |  | S | S | S | S |  |
