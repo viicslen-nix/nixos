@@ -275,8 +275,7 @@ uses `services:` or builds an image:
 
 - No engine socket, so a job is not root on this host, and `settings.userns`
   applies. The config and work bind mounts carry `:idmap` for that. A repo that
-  builds images (`mylisterhub-admin-app` and the two landing repos do) cannot
-  use one of these as it stands.
+  builds images needs `engineRepos` instead.
 - The `local` network instead of the host's. The default `podman0` bridge would
   be worse: it is a trusted firewall interface.
 - 2 GB instead of 4. Under that cap `ansible-lint`, the heaviest CI step, peaked
@@ -299,3 +298,15 @@ should keep both under `$RUNNER_TEMP`, which the runner empties for each job.
 `kubectl` and `helm` are not in the image; workflows install them.
 
 Register with `just register-runner OWNER/REPO`.
+
+### Repo-scoped runners with the engine (`engineRepos`)
+
+`mylisterhub-admin-app` builds its image in CI, so its runner gets what the org
+runners get: the engine socket, the host network and 4 GB. Everyone who can
+push to such a repo is root on this host. That is why it is not an org runner:
+`FmTod2` has an outside collaborator with write access to other repos, the two
+landing ones included, and those must not be listed here while that is so.
+
+Their cpuset slices come after those of `repos`. Two org runners, one repo and
+one engine repo take all 32 threads of `dostov-dev`, so another runner needs a
+smaller slice first.

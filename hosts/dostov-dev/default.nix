@@ -212,6 +212,7 @@ with lib; {
       org = "FmTod";
       count = 2;
       repos = ["FmTod2/mylisterhub-cloud-config"];
+      engineRepos = ["FmTod2/mylisterhub-admin-app"];
     };
 
     core.theming.disabledTargets = ["chromium"];

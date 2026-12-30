@@ -25,8 +25,10 @@
       # Runner 1 keeps the unsuffixed names so its existing registration survives.
       orgRunners = genList (i: mkRunner i (optionalString (i > 0) "-${toString (i + 1)}")) cfg.count;
       # Named after the repo, not numbered: raising `count` must not hand them another runner's registration.
-      repoRunners = imap0 (i: repo: mkRunner (cfg.count + i) "-${replaceStrings ["/"] ["-"] repo}" // {inherit repo;}) cfg.repos;
+      repoRunners = imap0 (i: repo: mkRunner (cfg.count + i) "-${replaceStrings ["/"] ["-"] repo}" // {inherit repo;}) (cfg.repos ++ cfg.engineRepos);
       runners = orgRunners ++ repoRunners;
+      # Jobs with the engine socket are root on this host.
+      hasEngine = r: !(r ? repo) || elem r.repo cfg.engineRepos;
 
       image = "localhost/actions-runner:mlh";
       # Jobs call these from the runner container itself, unlike the hosted runners that ship them.
@@ -65,6 +67,16 @@
           description = ''
             Repositories, in any organization, that each get one extra runner only
             they can use. These runners have no access to the container engine.
+          '';
+        };
+
+        engineRepos = mkOption {
+          type = types.listOf (types.strMatching "[^/]+/[^/]+");
+          default = [];
+          example = ["FmTod2/mylisterhub-admin-app"];
+          description = ''
+            Like `repos`, but with access to the container engine, for repositories
+            that build images. Everyone who can push to one is root on this host.
           '';
         };
       };
@@ -129,27 +141,27 @@
             # RUNNER_TOKEN=<registration token>; only read on first registration.
             environmentFiles = ["${r.dataDir}/token.env"];
             volumes =
-              if r ? repo
+              if hasEngine r
               then [
-                "${r.dataDir}/config:/runner/config${idmap config}"
-                "${r.dataDir}/work:${r.dataDir}/work${idmap config}"
-              ]
-              else [
                 "/run/podman/podman.sock:/var/run/docker.sock"
                 "${r.dataDir}/config:/runner/config"
                 "${r.dataDir}/work:${r.dataDir}/work"
+              ]
+              else [
+                "${r.dataDir}/config:/runner/config${idmap config}"
+                "${r.dataDir}/work:${r.dataDir}/work${idmap config}"
               ];
             extraOptions = let
               memory =
-                if r ? repo
-                then "2g"
-                else "4g";
+                if hasEngine r
+                then "4g"
+                else "2g";
             in [
-              # Org job services publish on the host; steps reach them via 127.0.0.1.
+              # Job services publish on the host; steps reach them via 127.0.0.1.
               "--network=${
-                if r ? repo
-                then "local"
-                else "host"
+                if hasEngine r
+                then "host"
+                else "local"
               }"
               "--memory=${memory}"
               # Equal to --memory: no swap, so a runaway job is OOM-killed instead of thrashing the host.

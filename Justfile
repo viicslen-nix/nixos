@@ -269,7 +269,7 @@ tmux-push HOST NAME='':
 
 # (Re-)register one of this host's actions-runner containers: drops its saved
 # registration, writes a fresh token and restarts it. Run within the hour.
-# Usage: just register-runner [RUNNER] [ORG]  (RUNNER is 1..count, or OWNER/REPO for one of `repos`)
+# Usage: just register-runner [RUNNER] [ORG]  (RUNNER is 1..count, or OWNER/REPO for one of `repos` or `engineRepos`)
 register-runner RUNNER='1' ORG='FmTod':
   #!/usr/bin/env bash
   set -euo pipefail
