@@ -88,8 +88,9 @@ Two details of that script:
 
 - It carries `deps = ["agenix"]` (agenix's empty marker script) and guards with
   `if` rather than an early `exit`. Activation snippets are concatenated into
-  one script, so exiting here would skip every snippet after it. That script
-  runs under `set -e`.
+  one script, so exiting here would skip every snippet after it. A failing
+  command does not: an `ERR` trap records it and the script carries on. Never
+  `set -e` in a snippet; it would stay on for all the later ones.
 - `shapeToken` writes then renames, creating the temp file `0400` and only then
   relaxing the mode, so no reader ever catches a partial or briefly
   over-permissive token.

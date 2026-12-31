@@ -65,8 +65,8 @@ already happened. Treat every heavy Nix invocation as dangerous.
   every time.
 - **A subflake has context in two places.** `flakes/<x>` keeps its own
   `docs/context/` (and sometimes an `AGENTS.md`) the same way, and what matters
-  from this repo's side is here in `docs/context/flakes/<x>.md` and
-  `docs/context/flakes/README.md`. Read both.
+  from this repo's side is here in `docs/context/flakes/README.md` and, for the
+  subflakes that have one, `docs/context/flakes/<x>.md`. Read both sides.
 - **Context goes in `docs/context/`, not in the code.** Write the *why* in the
   file mirroring the directory it concerns — the repo root included —
   creating it when a directory earns one. A `<dir>.md` becomes
