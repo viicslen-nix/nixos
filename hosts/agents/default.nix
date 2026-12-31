@@ -36,7 +36,11 @@ in {
   # One build at a time: t3code's vite build alone nearly fills the container's 8G.
   nix.settings.max-jobs = 1;
 
-  programs.nh.flake = flake;
+  programs = {
+    nh.flake = flake;
+    # Not modules.programs.ld: its desktop library list has no use on a headless box.
+    nix-ld.enable = true;
+  };
   environment.sessionVariables.NH_FLAKE = flake;
 
   system.autoUpgrade = {
