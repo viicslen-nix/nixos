@@ -357,7 +357,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 
 ## User `neoscode`
 
-### Packages (214)
+### Packages (215)
 
 | Package | Version | Source |
 | --- | --- | --- |
@@ -374,7 +374,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | slurp | +a3998d3 | `presets/desktop` |
 | sqlite | 3.54.0 | `presets/desktop` |
 | keyring-unlock |  | `presets/desktop/home.nix` |
-| litura | 0.3.0 | `presets/desktop/home.nix` |
+| litura | 0.3.1 | `presets/desktop/home.nix` |
 | act | 0.2.99 | `presets/dev/home.nix` |
 | atlas | 1.4.0 | `presets/dev/home.nix` |
 | awscli2 | 2.36.31 | `presets/dev/home.nix` |
@@ -382,7 +382,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | blacksmith | 0.7.249 | `presets/dev/home.nix` |
 | bun | 1.4.5 | `presets/dev/home.nix` |
 | cf | 1.0.0-rc.7 | `presets/dev/home.nix` |
-| claude-desktop | 20.10192.0 | `presets/dev/home.nix` |
+| claude-desktop | 20.10192.1 | `presets/dev/home.nix` |
 | cloudflared | 2026.11.1 | `presets/dev/home.nix` |
 | cmake | 4.5.0 | `presets/dev/home.nix` |
 | composer | 2.11.3 | `presets/dev/home.nix` |
@@ -397,12 +397,13 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | git-carve-submodule |  | `presets/dev/home.nix` |
 | github-copilot-desktop | 1.8.0 | `presets/dev/home.nix` |
 | github-desktop | 3.6.6 | `presets/dev/home.nix` |
-| gitura | 2.15.1 | `presets/dev/home.nix` |
+| gitura | 2.16.0 | `presets/dev/home.nix` |
 | glab | 1.135.0 | `presets/dev/home.nix` |
 | gnumake | 4.4.1 | `presets/dev/home.nix` |
 | go | 1.27.4 | `presets/dev/home.nix` |
 | gosec | 2.30.0 | `presets/dev/home.nix` |
 | graphviz | 15.1.1 | `presets/dev/home.nix` |
+| imagemagick | 7.1.2-36 | `presets/dev/home.nix` |
 | insomnia | 13.3.1 | `presets/dev/home.nix` |
 | kubectl | 1.37.3 | `presets/dev/home.nix` |
 | kubernetes-helm | 4.3.3 | `presets/dev/home.nix` |
@@ -415,7 +416,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | node-gyp | 13.1.0 | `presets/dev/home.nix` |
 | nodejs | 22.24.0 | `presets/dev/home.nix` |
 | odiff |  | `presets/dev/home.nix` |
-| opencode-desktop | 2.6.7 | `presets/dev/home.nix` |
+| opencode-desktop | 2.7.0 | `presets/dev/home.nix` |
 | opus-tools | 0.2 | `presets/dev/home.nix` |
 | opusfile | 0.12 | `presets/dev/home.nix` |
 | opustags | 1.10.1 | `presets/dev/home.nix` |
@@ -424,7 +425,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | pkg-config-wrapper | 0.29.2 | `presets/dev/home.nix` |
 | postman | 12.20.1 | `presets/dev/home.nix` |
 | pun | 0.5.3 | `presets/dev/home.nix` |
-| python3 | 3.14.10 | `presets/dev/home.nix` |
+| python3 | 3.14.10-env | `presets/dev/home.nix` |
 | responsively | 2.0.1 | `presets/dev/home.nix` |
 | sublime-merge | 2132 | `presets/dev/home.nix` |
 | tuicr | 0.31.0 | `presets/dev/home.nix` |
@@ -483,7 +484,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | jev |  | `flakes/ai/hmModules/ai` |
 | mcp-gateway | 3.5.1 | `flakes/ai/hmModules/ai` |
 | mempalace | 3.12.1 | `flakes/ai/hmModules/ai` |
-| open-code-review | 1.15.6 | `flakes/ai/hmModules/ai` |
+| open-code-review | 1.15.7 | `flakes/ai/hmModules/ai` |
 | openwiki | 0.11.0 | `flakes/ai/hmModules/ai` |
 | agy |  | `flakes/ai/hmModules/ai/proxy.nix` |
 | agy-direct |  | `flakes/ai/hmModules/ai/proxy.nix` |
@@ -497,7 +498,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | pi-roam-wrapped | 1.12.0-build.202612251826 | `flakes/ai/hmModules/pi` |
 | webapp-pi-roam |  | `flakes/ai/hmModules/pi` |
 | t3 |  | `flakes/ai/hmModules/t3code` |
-| t3code | 0.1.19-nightly.20261230.7032 | `flakes/ai/hmModules/t3code` |
+| t3code | 0.1.19-nightly.20261231.7085 | `flakes/ai/hmModules/t3code` |
 | hunkdiff | 0.24.1 | `flakes/home/modules/hunk` |
 | jujutsu | 0.48.0 | `flakes/home/modules/jujutsu` |
 | lazyjj | 0.6.1 | `flakes/home/modules/jujutsu` |
@@ -538,7 +539,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | dummy-xdg-mime-dirs1 |  | `modules/misc/xdg/mime.nix` |
 | dummy-xdg-mime-dirs2 |  | `modules/misc/xdg/mime.nix` |
 | shared-mime-info | 2.5.1 | `modules/misc/xdg/mime.nix` |
-| antigravity-cli | 1.6.5 | `modules/programs/antigravity-cli.nix` |
+| antigravity-cli | 1.6.7 | `modules/programs/antigravity-cli.nix` |
 | atuin | 18.26.0 | `modules/programs/atuin.nix` |
 | bash-interactive | 5.3p20 | `modules/programs/bash.nix` |
 | btop | 1.4.8 | `modules/programs/btop.nix` |

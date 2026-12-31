@@ -419,7 +419,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | slurp | +a3998d3 | `presets/desktop` |
 | sqlite | 3.54.0 | `presets/desktop` |
 | keyring-unlock |  | `presets/desktop/home.nix` |
-| litura | 0.3.0 | `presets/desktop/home.nix` |
+| litura | 0.3.1 | `presets/desktop/home.nix` |
 | 1password | 8.12.48 | `modules/home-manager/functionality/defaults` |
 | ghostty | 1.4.1-dev+3ffe84d-nix | `modules/home-manager/functionality/defaults` |
 | nautilus | 51.1 | `modules/home-manager/functionality/defaults` |
