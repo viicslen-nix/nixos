@@ -4,8 +4,9 @@
 configured. `backend` picks the engine; `nvidiaSupport`, `storageDriver` and
 `allowTcpPorts` are engine-agnostic and read by whichever of
 `programs.docker` / `programs.podman` is active. Both program modules default
-their `enable` to `backend == "<self>"`, so importing both is safe and a host
-flips one option — that is what the `work` preset does.
+their `enable` to `backend == "<self>"`, so importing both is safe (the `dev`
+preset does) and a host flips one option. Don't add a per-engine `enable = true`
+or duplicate a knob onto `programs.<engine>`.
 
 Only `networkInterface` stayed per-module, because the value genuinely differs
 (`docker0` vs `podman0`).
@@ -35,6 +36,20 @@ socket-activated and depending on it just started the API for no reason.
 Switching a host's `backend` is not a data migration: podman starts from an
 empty `/var/lib/containers/storage`, so images, volumes and the `local` network
 are all recreated on first boot.
+
+## Writing a container module
+
+The helpers are `inputs.self.lib.containers`: `mkHostOption`, `mkMkcertDomains`,
+`mkTraefikLabels` and `idmap`. A container module takes an `inputs` argument and
+`inherit`s from it.
+
+- A named volume is written `"name:/path${idmap config}"`, never with a literal
+  `:idmap`: Docker rejects that mode and the container never starts.
+- `mkTraefikLabels` deliberately omits `--network=local` so a container needing
+  other flags first (local-ai's `--device`) can order them: write
+  `extraOptions = ["--network=local"] ++ mkTraefikLabels {…};`.
+- Label **order** is part of the systemd unit, so if you extend
+  `mkTraefikLabels`, append rather than reorder.
 
 ## What the docker → podman switch actually broke
 

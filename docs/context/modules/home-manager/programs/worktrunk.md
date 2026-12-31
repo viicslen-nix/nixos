@@ -16,7 +16,8 @@ on PATH.
 
 ## The session is `{{ repo }}@{{ branch | sanitize }}`
 
-Three places derive the name and `parts/checks.nix` pins them together: the
+Three places derive the name and `parts/checks.nix` (`checks.worktrunk-tmux`)
+pins them together, along with the worktree path and workmux staying disabled: the
 `tmux` alias creates it, `pre-remove` kills it, and `dashboard.sh`'s jq derives
 it for the mux column and the close/remove bindings. Qualified by repo so two
 repos' `main` do not collide. `sanitize` is worktrunk's filter — `/` and `\`
@@ -28,6 +29,8 @@ Targets are always `=name`: a bare tmux target prefix-matches, so `repo@feat`
 would resolve to `repo@feat-x`.
 
 ## `pre-remove` never kills its own session
+
+Don't kill a tmux session from inside a `wt` hook without checking `#S` first.
 
 The pre-workmux hook killed unconditionally. From a shell inside the session
 being removed that kills `wt` in the middle of its hooks — the same failure

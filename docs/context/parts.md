@@ -92,7 +92,15 @@ so this covers home-manager modules too.
 
 Caveat: modules exported via `flake.modules.*` now assume this extension. An
 outside consumer importing them must extend their lib the same way, or reach
-the helpers directly at `inputs.viicslen-lib.lib.options`.
+the helpers directly at `inputs.viicslen-lib.lib.options`; nixpkgs explicitly
+advises against extending `lib` when modules are shared.
+
+A host with `kind = "home"` and a `user` is a **home host**: a non-NixOS machine
+that gets only `hosts/<name>/home.nix` plus each preset's `home.nix`, as a
+standalone `homeConfigurations."<user>@<name>"` instead of a
+`nixosConfigurations` entry. There is no `osConfig`, so only presets whose
+`home.nix` never reads it work there, today just `ai`. There are no home hosts
+today; `hosts.nix` keeps the path.
 
 ## `inventory/`
 
@@ -197,6 +205,27 @@ imports = with nixosModules; [hardware.nvidia programs.docker];
 A directory that is both a module and a namespace (`containers/default.nix`,
 which declares the settings its children read) is reachable as
 `<namespace>.base`.
+
+Each entry is wrapped with a `key` (`nixos:<name>` / `homeManager:<name>`) so two
+presets can import the same module: the module system only dedupes imports by
+`key`, and the flake-parts wrappers carry none, so without it a double import
+fails with `option … is already declared`.
+
+The `home` subflake's modules (zsh, tmux, git, …, shared with the nix-on-droid
+phone config, `viicslen-nix/android`) are routed through
+`flake.modules.homeManager` here, so they stay `homeModules.programs.<name>`.
+Keep that routing: definitions merge deepest-first, and wrapping them any other
+way reorders `home.packages` and lets stylix's tmux/nushell colours win over
+ours. `users/neoscode` imports its `profile` (aliases, fzf/zoxide/direnv, commit
+identity, `preferXdgDirectories`) directly.
+
+flake-parts normalises module outputs: entries in `flake.nixosModules` /
+`flake.homeManagerModules` get wrapped into `{_class; _file; imports;}`. Code that
+treats an attrset value as "a category of modules" will destructure that wrapper
+and feed the literal string `"nixos"` into an `imports` list; the error is
+`string 'nixos' doesn't represent an absolute path`, and the trace points at
+`lib/modules.nix`, never at the real culprit. Pass raw module lists around via
+`_module.args` instead.
 
 Convention: a path component starting with `_` is skipped, for helpers that are
 not modules (e.g. `services/impermanence/_presets`, whose `default.nix` takes a
