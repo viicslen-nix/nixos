@@ -102,8 +102,8 @@ in {
           + ''
             [[ -n $CLAUDECODE ]] && setopt NO_NOMATCH NO_EQUALS SH_WORD_SPLIT
           '')
-        # Must render after the alias block.
-        (lib.mkAfter "[[ -n $CLAUDECODE ]] && unalias -a")
+        # Must render after the alias block. `-t 1` spares tmux panes that inherited CLAUDECODE.
+        (lib.mkAfter "[[ -n $CLAUDECODE && ! -t 1 ]] && unalias -a")
       ];
     };
 

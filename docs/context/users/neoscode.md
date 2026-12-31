@@ -38,4 +38,7 @@ zsh-only and bash already behaves this way by default.
 It also drops every alias there. Claude Code copies them into its shell, where
 `ss` started `sesh-sessions` instead of listing sockets, so a port check
 reported a busy port as free, and a helper function named `s` or `c` failed to
-parse. `mkAfter` puts the line below home-manager's alias block.
+parse. `mkAfter` puts the line below home-manager's alias block. A tmux server
+that Claude Code starts passes `$CLAUDECODE` on to every later pane, so the
+line runs only when stdout is not a terminal, which holds for the shell Claude
+Code copies its environment from.
