@@ -97,11 +97,14 @@ in {
     bash.initExtra = reattachWayland;
 
     zsh = {
-      initContent =
-        reattachWayland
-        + ''
-          [[ -n $CLAUDECODE ]] && setopt NO_NOMATCH NO_EQUALS SH_WORD_SPLIT
-        '';
+      initContent = lib.mkMerge [
+        (reattachWayland
+          + ''
+            [[ -n $CLAUDECODE ]] && setopt NO_NOMATCH NO_EQUALS SH_WORD_SPLIT
+          '')
+        # Must render after the alias block. `-t 1` spares tmux panes that inherited CLAUDECODE.
+        (lib.mkAfter "[[ -n $CLAUDECODE && ! -t 1 ]] && unalias -a")
+      ];
     };
 
     helix.enable = true;

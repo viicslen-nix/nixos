@@ -8,8 +8,8 @@ The story behind the overlays in this directory. They are exported by
 - **`flake-inputs`** — for every flake input, aliases `pkgs.inputs.${flake}` to
   `inputs.${flake}.packages.${pkgs.system}` or
   `inputs.${flake}.legacyPackages.${pkgs.system}`.
-- **`additions`** — brings the custom packages from the `pkgs` directory in as
-  `pkgs.local`.
+- **`additions`** — brings this flake's own `packages` (the `packages` subflake,
+  re-exported by `parts/packages.nix`) in as `pkgs.local`.
 - **`unstable-packages` / `stable-packages`** — make the unstable and stable
   nixpkgs sets (declared in the flake inputs) reachable as `pkgs.unstable` and
   `pkgs.stable`.

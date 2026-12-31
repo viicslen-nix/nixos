@@ -124,7 +124,9 @@ in {
       # vite+ ("The Unified Toolchain for the Web"); binary is `vp`.
       # Not in nixpkgs — reached through omniflake's index.
       pkgs.inputs.nix-vite-plus.default
-      python3
+      # Agents crop and convert screenshots with these.
+      (python3.withPackages (ps: [ps.pillow ps.pyyaml]))
+      imagemagick
       uv
       go
       gosec

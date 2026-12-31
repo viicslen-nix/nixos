@@ -88,7 +88,9 @@ Two details of that script:
 
 - It carries `deps = ["agenix"]` (agenix's empty marker script) and guards with
   `if` rather than an early `exit`. Activation snippets are concatenated into
-  one script, so exiting here would skip every snippet after it.
+  one script, so exiting here would skip every snippet after it. A failing
+  command does not: an `ERR` trap records it and the script carries on. Never
+  `set -e` in a snippet; it would stay on for all the later ones.
 - `shapeToken` writes then renames, creating the temp file `0400` and only then
   relaxing the mode, so no reader ever catches a partial or briefly
   over-permissive token.
@@ -96,8 +98,9 @@ Two details of that script:
 The two formats exist because the two consumers read different environments:
 
 - `/run/nix-daemon-env` (`0400 root`) — `pkgs.fetchurl` reads its
-  `impureEnvVars` from the **nix-daemon's** environment, not your shell's. This
-  is the only way a fixed-output derivation can authenticate to a private
+  `impureEnvVars` from the **nix-daemon's** environment, so exporting
+  `GITHUB_TOKEN` in your shell does nothing for it. This is the only way
+  a fixed-output derivation can authenticate to a private
   GitHub release asset.
 - `/run/nix-access-tokens` (`0440 users`) — flake *inputs* are the mirror
   image: fetched by the client process, which never sees the daemon's

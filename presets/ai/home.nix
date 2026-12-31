@@ -15,7 +15,7 @@
   # first 15), so keep them. Only the shell scan is skipped — SQL and
   # path-traversal scans still run on these keys.
   xdg.configFile."mcp-gateway/firewall.env".text = ''
-    MCP_GATEWAY_FIREWALL_SKIP_KEYS=description,body,summary,content,message,prompt,comment,comment_body,title,rationale,context,notes,rollback,ac,acceptance_criteria,sql,text,old_string,new_string,code
+    MCP_GATEWAY_FIREWALL_SKIP_KEYS=description,body,summary,content,message,prompt,comment,comment_body,title,rationale,context,notes,rollback,ac,acceptance_criteria,sql,text,old_string,new_string,code,logql,body_md,intro_md,detail,why
   '';
 
   programs = {

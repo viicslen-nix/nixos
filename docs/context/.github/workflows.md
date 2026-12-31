@@ -1,4 +1,23 @@
-# Why the cache is shaped this way
+# CONTEXT
+
+## GitHub enforces the repo's security settings
+
+Actions run only when pinned to a full commit SHA
+(`uses: owner/repo@<sha> # vX.Y.Z`), and only GitHub's own actions plus
+`cachix/*` and `jlumbroso/free-disk-space` are allowed; adding a new third-party
+action means adding it to the allowlist too. Every workflow declares
+`permissions: contents: read`, so widen it per job, never repo-wide.
+
+The `main` ruleset here and in every subflake repo (signed commits, linear
+history, no force-push or deletion, PR plus passing checks) binds everyone except
+the owner's admin role, which bypasses it, so direct pushes still work.
+
+## Caching a package
+
+To cache one, add its name to `.github/cache-allowlist` — free software
+only, since the cache is public. The match is on the derivation name, followed by
+`-<version>`, among what the hosts would build. Don't add per-subflake cache CI;
+the next sections say why.
 
 garnix used to build and cache the hosts; it [shut
 down](https://garnix.io/blog/shutting-down/) in July 2026, after which every

@@ -8,10 +8,12 @@ Before `rootCA` was wired up this workstation had three mkcert CAs: the one
 unused pair in `secrets/mkcert`. Traefik served certs from the second while the
 browser trusted only the first, so every `*.test` container was "insecure".
 
-The shared CA is split by what it is: `rootCA.pem` is public and sits plain in
-`secrets/mkcert/` so it can be a store path, which `security.pki.certificateFiles`
+The shared CA is in the private `work` input, and the `work` preset wires it into
+`modules.programs.mkcert.rootCA`. It is split by what it is: `rootCA.pem` is
+public and sits plain in that repo's `secrets/mkcert/` so it can be a store path,
+which `security.pki.certificateFiles`
 needs (the bundle is built at build time — a `/run/agenix/…` path cannot be
-read in the sandbox). Only the key is age-encrypted. The service copies both
+read in the sandbox). Only the key is age-encrypted (`rootCA-key.age`). The service copies both
 under `certDir/ca` because mkcert expects cert and key side by side in `CAROOT`.
 
 ## Chromium and Electron do not read /etc/ssl

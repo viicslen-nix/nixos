@@ -114,6 +114,7 @@ Packages declared in this repo; upstream module defaults are in the per-host fil
 | hunkdiff | `flakes/home/modules/hunk` | H | H | H | H |  | H |
 | hunspell | `presets/desktop` |  | S | S | S | S |  |
 | hunspell-dict-en-us-wordlist | `presets/desktop` |  | S | S | S | S |  |
+| imagemagick | `presets/dev/home.nix` | H | H | H | H |  | H |
 | insomnia | `presets/dev/home.nix` |  | H | H | H |  |  |
 | iptables | `hosts/dostov-dev` |  |  | S |  |  |  |
 | jc | `presets/base` | S | S | S | S | S | S |
@@ -390,7 +391,7 @@ Only those enabled from this repo.
 | `programs.mcp` | `flakes/ai/hmModules/ai` | H | H | H | H |  | H |
 | `programs.nh` | `presets/base` | S | S | S | S | S | S |
 | `programs.niri` | `presets/desktop` |  | S | S | S |  |  |
-| `programs.nix-ld` | `modules/nixos/programs/ld` |  | S | S | S | S |  |
+| `programs.nix-ld` | `hosts/agents`, `modules/nixos/programs/ld` | S | S | S | S | S |  |
 | `programs.nushell` | `flakes/home/modules/nushell` | H | H | H | H | H | H |
 | `programs.opencode2` | `flakes/ai/hmModules/opencode/v2.nix` | H | H | H | H |  | H |
 | `programs.pi.coding-agent` | `presets/ai/home.nix` | H | H | H | H |  | H |
