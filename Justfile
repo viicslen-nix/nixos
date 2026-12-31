@@ -17,7 +17,12 @@ check-file FILE *ARGS:
 
 # Run the format and lint checks CI runs, without editing (`just fmt` fixes what it can)
 lint:
-  systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 nix build --no-link -L .#checks.x86_64-linux.treefmt .#checks.x86_64-linux.pre-commit
+  #!/usr/bin/env bash
+  set -euo pipefail
+  git ls-files --others --exclude-standard | sed 's/^/not checked until `git add`: /' >&2
+  cap=(systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0)
+  "${cap[@]}" true 2>/dev/null || cap=(env GC_MAXIMUM_HEAP_SIZE=8G)
+  "${cap[@]}" nix build --no-link -L .#checks.x86_64-linux.treefmt .#checks.x86_64-linux.pre-commit
 
 # Format the nix files in this repo
 fmt PATH='.' *ARGS:
