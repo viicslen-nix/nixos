@@ -207,6 +207,7 @@ in {
         "skills/gitura-grill"
         "skills/gitura-guided-review"
         "skills/gitura-inbox"
+        "skills/gitura-review-replies"
       ];
     };
     t3code = {
