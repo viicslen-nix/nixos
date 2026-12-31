@@ -71,3 +71,8 @@ None of this is declarative; redo it on a rebuilt container.
   `modules.programs.gh.user`: with it set, home-manager links `hosts.yml` read-only
   into the store and gh cannot write the token. git (and T3's clone and PR
   tools) authenticate through gh's credential helper.
+- `~/.config/docker/config.json` with an empty `https://index.docker.io/v1/`
+  entry under `auths` (0600). Without a config there, the Docker CLI picks
+  `docker-credential-secretservice`, which has no keyring on this box, and even
+  public pulls fail with `error getting credentials`. It must be in
+  `$DOCKER_CONFIG`, not `~/.docker`.
