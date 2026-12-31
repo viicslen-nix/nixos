@@ -34,3 +34,8 @@ When `$CLAUDECODE` is set, zsh switches to bash-like word splitting and
 globbing (`NO_NOMATCH NO_EQUALS SH_WORD_SPLIT`) so that agent-written commands
 behave the way they would in bash. Only zsh gets the line, because `setopt` is
 zsh-only and bash already behaves this way by default.
+
+It also drops every alias there. Claude Code copies them into its shell, where
+`ss` started `sesh-sessions` instead of listing sockets, so a port check
+reported a busy port as free, and a helper function named `s` or `c` failed to
+parse. `mkAfter` puts the line below home-manager's alias block.
