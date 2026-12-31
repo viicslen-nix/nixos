@@ -13,7 +13,7 @@
         // {default = true;};
     };
 
-    # herdr installs the hook script into $HOME itself; this only wires it up.
+    # `herdr integration install` puts the script there by hand, so a host may not have it.
     config.programs.claude-code.settings = lib.mkIf (cfg.enable && cfg.enableClaudeIntegration) {
       hooks.SessionStart = [
         {
@@ -21,7 +21,7 @@
           hooks = [
             {
               type = "command";
-              command = "bash '${config.programs.claude-code.configDir}/hooks/herdr-agent-state.sh' session";
+              command = "f='${config.programs.claude-code.configDir}/hooks/herdr-agent-state.sh'; [ ! -e \"$f\" ] || bash \"$f\" session";
               timeout = 10;
             }
           ];
