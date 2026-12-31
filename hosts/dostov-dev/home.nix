@@ -54,6 +54,12 @@ in {
 
   modules.functionality.defaults.mailClient = config.modules.programs.thunderbird.finalPackage;
 
+  modules.programs.t3code.serve = {
+    tailscaleServe = true;
+    # Not 443: tailscaled would take it from Traefik for every Tailnet client.
+    tailscaleServePort = 8443;
+  };
+
   programs = {
     niri.settings = lib.mkIf osConfig.programs.niri.enable {
       # Keys set the order: niri-flake creates workspaces sorted by key.

@@ -50,6 +50,8 @@ with lib; {
       enable = true;
       openFirewall = true;
       extraUpFlags = ["--ssh"];
+      # `tailscale serve` from the t3code user service needs operator rights.
+      extraSetFlags = ["--operator=neoscode"];
     };
   };
 

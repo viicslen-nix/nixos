@@ -12,6 +12,12 @@
     };
   };
 
+  modules.programs.t3code.serve = {
+    tailscaleServe = true;
+    # Not 443: tailscaled would take it from Traefik for every Tailnet client.
+    tailscaleServePort = 8443;
+  };
+
   services.tailscale-systray = {
     enable = true;
     theme = "dark:nobg";

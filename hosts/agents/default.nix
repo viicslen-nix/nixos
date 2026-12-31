@@ -21,6 +21,8 @@ in {
   services.tailscale = {
     enable = true;
     extraUpFlags = ["--ssh"];
+    # `tailscale serve` from the t3code user service needs operator rights.
+    extraSetFlags = ["--operator=neoscode"];
   };
 
   modules = {
