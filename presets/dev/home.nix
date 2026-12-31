@@ -204,7 +204,7 @@ in {
         args = ["mcp" "--server" gituraServer];
       };
       skills = inputs.self.lib.skills.selectFromInput inputs.gitura [
-        "skills/gitura-design-grill"
+        "skills/gitura-grill"
         "skills/gitura-guided-review"
         "skills/gitura-inbox"
       ];
