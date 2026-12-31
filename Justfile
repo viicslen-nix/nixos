@@ -15,9 +15,9 @@ repl *ARGS:
 check-file FILE *ARGS:
   nix-instantiate --parse-only {{FILE}} {{ARGS}}
 
-# Report deadnix and statix findings without editing (`just fmt` fixes what it can)
-lint PATH='.':
-  nix shell nixpkgs#deadnix nixpkgs#statix -c sh -c 'deadnix --fail --exclude flakes -- {{PATH}} && statix check --ignore "flakes/**" {{PATH}}'
+# Run the format and lint checks CI runs, without editing (`just fmt` fixes what it can)
+lint:
+  systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 nix build --no-link -L .#checks.x86_64-linux.treefmt .#checks.x86_64-linux.pre-commit
 
 # Format the nix files in this repo
 fmt PATH='.' *ARGS:
