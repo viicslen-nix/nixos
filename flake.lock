@@ -955,11 +955,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798665362,
-        "narHash": "sha256-8qABIH1oHGw1YpKgUr/hBgwukhz8ijHXMnaAdSGyWEU=",
+        "lastModified": 1798748763,
+        "narHash": "sha256-Il4nzOzk0hMyaagKEDMBanoVGs5DsTOw4NAKQp/v0uw=",
         "owner": "gitura-app",
         "repo": "gitura",
-        "rev": "c623b8d80b3c086ae089f9109f0ee9408dd27fdb",
+        "rev": "b765de3be20d873c7e6d8c7c10a7daed848dc428",
         "type": "github"
       },
       "original": {
@@ -1609,11 +1609,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798603979,
-        "narHash": "sha256-uYNxu3HWOX0GzMJNvDzgvmCrnIJzj2/y29p1T5or6q0=",
+        "lastModified": 1798744791,
+        "narHash": "sha256-pUZrRu5XXlzrbaMy7pj47J10VEsgbP374POQPfXY8wo=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "d4e4fd67b8c300be9b78c478fc98297132bc0f2f",
+        "rev": "5cab84837bbe27d9b88f10c19511ba8479690e66",
         "type": "github"
       },
       "original": {
@@ -2251,11 +2251,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1798638336,
-        "narHash": "sha256-JMSsbt+5vl7tJbAl2aJQYx99n5GGzxwSUk91iD3vYLM=",
+        "lastModified": 1798748501,
+        "narHash": "sha256-i+RChrP1CKyELcPJHgqv3bJjAXOC9fYZ2XXdg0QYTRg=",
         "owner": "anomalyco",
         "repo": "opencode",
-        "rev": "0898f2ba2d2fbef5e0e216e021fbd3f7cc633c02",
+        "rev": "01ee7cf710543236645e8c0f50318d85ad8d8ff2",
         "type": "github"
       },
       "original": {
@@ -2315,11 +2315,11 @@
         "nixpkgs-x86_64-darwin": "nixpkgs-x86_64-darwin"
       },
       "locked": {
-        "lastModified": 1798562311,
-        "narHash": "sha256-q5D0pgrfJWzZTcv2XTUFjJNf2Af8m3Z9UdBC9qddZKo=",
+        "lastModified": 1798734698,
+        "narHash": "sha256-4NsXNjWuXIDa+k/0r6BmP0H8QiwvAzzAqMvh1WncpyI=",
         "owner": "lukasl-dev",
         "repo": "pi.nix",
-        "rev": "7eaf8a97766c2e17d6c18c4001b011f2f6233cb1",
+        "rev": "105620fdc30b4f5ffde6cd87cef4f84aefdbc86d",
         "type": "github"
       },
       "original": {
@@ -2960,11 +2960,11 @@
     "typesafe-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1792791651,
-        "narHash": "sha256-aQ7HheEFLarcil4jYIKn/FUIVOnw1JCoh0dYXZHTJ0E=",
+        "lastModified": 1798694304,
+        "narHash": "sha256-g5WjhN94xZntivPnpL86fESOzm+YhAop+ClwetOKTz0=",
         "owner": "typesafe-ai",
         "repo": "skills",
-        "rev": "302eea662c54bca6730873fe245bec1d69ebc23d",
+        "rev": "d8e0c1cf5c4f896804ce8498ea2a989af1aacdac",
         "type": "github"
       },
       "original": {
