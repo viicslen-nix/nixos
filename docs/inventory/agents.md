@@ -193,7 +193,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 
 ## User `neoscode`
 
-### Packages (125)
+### Packages (126)
 
 | Package | Version | Source |
 | --- | --- | --- |
@@ -209,6 +209,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | composer | 2.11.3 | `presets/dev/home.nix` |
 | delta | 0.23.0 | `presets/dev/home.nix` |
 | devbox | 0.22.0 | `presets/dev/home.nix` |
+| diffbandit | 0.3.0 | `presets/dev/home.nix` |
 | gcc | 16.2.0 | `presets/dev/home.nix` |
 | gcc-wrapper | 13.5.0 | `presets/dev/home.nix` |
 | generate-cert |  | `presets/dev/home.nix` |
@@ -225,7 +226,6 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | kubernetes-helm | 4.3.3 | `presets/dev/home.nix` |
 | laravel-cli | 0.5.5 | `presets/dev/home.nix` |
 | laravel-cloud-cli | 0.8.19 | `presets/dev/home.nix` |
-| lazygit | 0.66.3 | `presets/dev/home.nix` |
 | nix-alien | 0.1.0+git_a9d3619 | `presets/dev/home.nix` |
 | nix-init | 0.3.7 | `presets/dev/home.nix` |
 | node-gyp | 13.1.0 | `presets/dev/home.nix` |
@@ -313,6 +313,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | hstr | 3.3 | `modules/programs/hstr.nix` |
 | jujutsu | 0.48.0 | `modules/programs/jujutsu.nix` |
 | k9s | 0.60.0 | `modules/programs/k9s.nix` |
+| lazygit | 0.66.3 | `modules/programs/lazygit.nix` |
 | nushell | 0.117.0 | `modules/programs/nushell.nix` |
 | starship | 1.27.0 | `modules/programs/starship.nix` |
 | tmux | 3.8 | `modules/programs/tmux.nix` |
@@ -362,7 +363,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | `modules.programs.worktrunk` | `modules/home-manager/programs/worktrunk` |
 | `modules.programs.zsh` | `flakes/home/modules/zsh` |
 
-### Programs (30)
+### Programs (31)
 
 | Option | Enabled by |
 | --- | --- |
@@ -386,6 +387,7 @@ Sources are the files that defined each entry. Paths outside this repo are upstr
 | `programs.hunk` | `flakes/home/modules/hunk` |
 | `programs.jujutsu` | `flakes/home/modules/jujutsu` |
 | `programs.k9s` | `modules/home-manager/programs/k9s` |
+| `programs.lazygit` | `presets/dev/home.nix` |
 | `programs.mcp` | `flakes/ai/hmModules/ai` |
 | `programs.nushell` | `flakes/home/modules/nushell` |
 | `programs.opencode2` | `flakes/ai/hmModules/opencode/v2.nix` |

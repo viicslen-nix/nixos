@@ -72,6 +72,7 @@ Packages declared in this repo; upstream module defaults are in the per-host fil
 | delta | `presets/dev/home.nix` | H | H | H | H |  | H |
 | dev-shell | `presets/base` | S | S | S | S | S | S |
 | devbox | `presets/dev/home.nix` | H | H | H | H |  | H |
+| diffbandit | `presets/dev/home.nix` | H | H | H | H |  | H |
 | discord | `presets/personal/home.nix` |  | H | H | H |  |  |
 | dive | `modules/nixos/programs/podman` |  |  | S | S |  |  |
 | dix | `presets/base` | S | S | S | S | S | S |
@@ -133,7 +134,6 @@ Packages declared in this repo; upstream module defaults are in the per-host fil
 | kubernetes-helm | `presets/dev/home.nix` | H | H | H | H |  | H |
 | laravel-cli | `presets/dev/home.nix` | H | H | H | H |  | H |
 | laravel-cloud-cli | `presets/dev/home.nix` | H | H | H | H |  | H |
-| lazygit | `presets/dev/home.nix` | H | H | H | H |  | H |
 | lazyjj | `flakes/home/modules/jujutsu` | H | H | H | H | H | H |
 | legcord | `presets/personal/home.nix` |  | H | H | H |  |  |
 | lens-desktop | `presets/dev/home.nix` |  | H | H | H |  |  |
@@ -189,6 +189,7 @@ Packages declared in this repo; upstream module defaults are in the per-host fil
 | opusfile | `presets/dev/home.nix` | H | H | H | H |  | H |
 | opustags | `presets/dev/home.nix` | H | H | H | H |  | H |
 | orca-slicer | `hosts/home-desktop/home.nix` |  |  |  | H |  |  |
+| orca-slicer-nightly | `hosts/home-desktop/home.nix` |  |  |  | H |  |  |
 | perl5.42.3-Percona-Toolkit | `presets/dev/home.nix` | H | H | H | H |  | H |
 | php-with-extensions | `presets/dev/home.nix` | H | H | H | H |  | H |
 | pi | `presets/ai/home.nix` | H | H | H | H |  | H |
@@ -387,6 +388,7 @@ Only those enabled from this repo.
 | `programs.jujutsu` | `flakes/home/modules/jujutsu` | H | H | H | H | H | H |
 | `programs.k9s` | `modules/home-manager/programs/k9s` | H | H | H | H |  | H |
 | `programs.kitty` | `modules/home-manager/programs/kitty` |  | H | H | H | H |  |
+| `programs.lazygit` | `presets/dev/home.nix` | H | H | H | H |  | H |
 | `programs.localsend` | `presets/personal` |  | S | S | S |  |  |
 | `programs.mcp` | `flakes/ai/hmModules/ai` | H | H | H | H |  | H |
 | `programs.nh` | `presets/base` | S | S | S | S | S | S |
