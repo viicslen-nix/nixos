@@ -1,20 +1,22 @@
 {pkgs, ...}: let
   # DMABUF: WebKitGTK's DMA-BUF renderer leaves the Device tab blank on NVIDIA.
   # DPI_SCALE: Orca sizes its whole UI from the GTK font, which stylix sets to 12pt.
-  orca-slicer = pkgs.symlinkJoin {
-    name = "orca-slicer-${pkgs.orca-slicer.version}";
-    paths = [pkgs.orca-slicer];
-    nativeBuildInputs = [pkgs.makeWrapper];
-    postBuild = ''
-      wrapProgram $out/bin/orca-slicer \
-        --set WEBKIT_DISABLE_DMABUF_RENDERER 1 \
-        --set GDK_DPI_SCALE 0.75
-    '';
-  };
+  wrapOrca = package:
+    pkgs.symlinkJoin {
+      inherit (package) name;
+      paths = [package];
+      nativeBuildInputs = [pkgs.makeWrapper];
+      postBuild = ''
+        wrapProgram $out/bin/${package.meta.mainProgram} \
+          --set WEBKIT_DISABLE_DMABUF_RENDERER 1 \
+          --set GDK_DPI_SCALE 0.75
+      '';
+    };
 in {
   home.packages = with pkgs; [
     rpi-imager
-    orca-slicer
+    (wrapOrca orca-slicer)
+    (wrapOrca pkgs.inputs.packages.orca-slicer.nightly)
     platformio
     local.betterbird
     whatsapp-electron

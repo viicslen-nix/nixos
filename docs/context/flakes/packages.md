@@ -48,6 +48,8 @@ a second pass with `--system aarch64-linux`.
 
 `just bump-all` sweeps every package carrying a src hash and lists the ones it
 couldn't resolve; `just bump-outdated` bumps exactly what `just outdated` flags.
+A package with a `manual-bump` file is never flagged: `orca-slicer.nightly` is a
+long compile, so `just update` must not move it.
 
 Upstreams with no forge:
 
