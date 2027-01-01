@@ -43,14 +43,51 @@ in {
     path = "${config.xdg.configHome}/intelephense/global/licence.txt";
   };
 
-  # mkAfter keeps it after the shared zsh module's fzf-tab.
-  programs.zsh.plugins = lib.mkAfter [
-    {
-      name = "laravel-sail";
-      src = inputs.laravel-sail;
-      file = "laravel-sail.plugin.zsh";
-    }
-  ];
+  programs = {
+    # mkAfter keeps it after the shared zsh module's fzf-tab.
+    zsh.plugins = lib.mkAfter [
+      {
+        name = "laravel-sail";
+        src = inputs.laravel-sail;
+        file = "laravel-sail.plugin.zsh";
+      }
+    ];
+
+    git.settings = {
+      commit.gpgSign = true;
+      gpg.format = "ssh";
+      diff.tool = "diffbandit";
+      merge.tool = "diffbandit";
+      difftool = {
+        prompt = false;
+        diffbandit.cmd = ''diffbandit diff "$LOCAL" "$REMOTE"'';
+      };
+      # Never set trustExitCode: quitting an unresolved merge exits 0.
+      mergetool.diffbandit.cmd = ''diffbandit merge "$BASE" "$LOCAL" "$REMOTE" "$MERGED"'';
+    };
+
+    jujutsu.settings.merge-tools.diffbandit = {
+      diff-args = ["diff" "$left" "$right"];
+      edit-args = ["edit" "$left" "$right"];
+      merge-args = ["merge" "$base" "$left" "$right" "$output"];
+    };
+
+    lazygit = {
+      enable = true;
+      settings.git.diffRenderers = [
+        {
+          name = "diffbandit";
+          colorArg = "never";
+          # --cells: 0.3.0 prints Kitty graphics as text inside lazygit.
+          command = "diffbandit pager --cells --{{colorScheme}} --width={{width}}";
+        }
+        {
+          type = "rawGit";
+          name = "default";
+        }
+      ];
+    };
+  };
 
   home = {
     file."Projects/AGENTS.md".source = ./projects-AGENTS.md;
@@ -138,12 +175,12 @@ in {
       opustags
 
       # Git
-      lazygit
       delta
       glab
       gh-dash
       act
       pkgs.inputs.tuicr.default
+      pkgs.inputs.packages.diffbandit
       pkgs.inputs.packages.scripts.git-carve-submodule
 
       # Nix
@@ -189,11 +226,6 @@ in {
       pkgs.inputs.llm-agents.opencode-desktop
       pkgs.inputs.packages.github.copilot-desktop
     ];
-
-  programs.git.settings = {
-    commit.gpgSign = true;
-    gpg.format = "ssh";
-  };
 
   modules.programs = {
     shellProfile.signingKey = osConfig.age.secrets.git-signing-key.path;

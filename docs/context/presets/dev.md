@@ -21,8 +21,8 @@ holds what is not tied to an employer, so `work` keeps only employer access and
 
 A package a module already installs is not listed here too: `vscode-fhs` is
 `users/neoscode`'s `defaults.editor`, `gh` is `programs.gh`, `hunk` is
-`programs.hunk`, `antigravity-cli` is `programs.antigravity-cli`, `meld` is the
-jujutsu module's.
+`programs.hunk`, `lazygit` is `programs.lazygit`, `antigravity-cli` is
+`programs.antigravity-cli`, `meld` is the jujutsu module's.
 `just inventory --dupes` shows any that creep back.
 
 ## `home.packages` is not `systemPackages`
@@ -34,6 +34,22 @@ plain `buildEnv`, and the same pair fails the build there. Moving a package from
 an eval. That is why only `gcc13` is listed: base's default `gcc` and work's
 `gcc13` both ship `bin/gcc`, and gcc 13 was the one that won in the system
 profile.
+
+## diffbandit sits beside hunk and meld
+
+hunk stays git's pager and meld jujutsu's default editor. diffbandit is what
+`git difftool`, `git mergetool` and lazygit's diff pane use, and jj reaches it
+with `--tool diffbandit`.
+
+Upstream's README sets `mergetool.diffbandit.trustExitCode = true`. Don't: in
+0.3.0, quitting with the conflict unresolved exits 0, so git stages the file as
+resolved. Without it git sees the file is unchanged and asks. jj makes that
+check itself.
+
+lazygit gets `--cells` because 0.3.0 sends its Kitty graphics to the pty lazygit
+gives the pager, where they show up as text. Upstream fixed this after 0.3.0
+(`05c6688fa2`), so the flag can go with the next release. The README on `main`
+also documents themes, `config.toml` and shell completions that 0.3.0 lacks.
 
 ## t3code
 
